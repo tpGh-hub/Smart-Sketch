@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SmartSketch document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "original",
+    "processed",
+    "configuration"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "original": {
+      "type": "object",
+      "required": [
+        "version",
+        "canvas",
+        "strokes"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "canvas": {
+          "type": "object",
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "const": 1000
+            },
+            "height": {
+              "const": 600
+            }
+          }
+        },
+        "strokes": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "points"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "points": {
+                "type": "array",
+                "maxItems": 100000,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "t": {
+                      "type": "number",
+                      "description": "Milliseconds since stroke start; optional for imported legacy data."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "processed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "strokes"
+      ],
+      "properties": {
+        "format": {
+          "const": "svg-path"
+        },
+        "strokes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceStrokeId",
+              "d"
+            ],
+            "properties": {
+              "sourceStrokeId": {
+                "type": "string"
+              },
+              "d": {
+                "type": "string",
+                "description": "SVG path in original canvas coordinates; M/L commands preserve the processed polyline."
+              }
+            }
+          }
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "parameters",
+        "recognitionLabels"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "auto",
+            "ma",
+            "sg",
+            "hybrid"
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "required": [
+            "maxDisplacement"
+          ],
+          "properties": {
+            "maxDisplacement": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Maximum allowed deviation in logical canvas pixels."
+            }
+          },
+          "additionalProperties": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "recognitionLabels": {
+          "type": "array",
+          "description": "Empty until recognition labels exist; export does not infer labels.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceStrokeId",
+              "label"
+            ],
+            "properties": {
+              "sourceStrokeId": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "original": {
+    "version": 1,
+    "canvas": {
+      "width": 1000,
+      "height": 600
+    },
+    "title": "Nét chuột",
+    "strokes": [
+      {
+        "id": "stroke-1792671164288-0",
+        "points": [
+          {
+            "x": 100,
+            "y": 100,
+            "t": 0
+          },
+          {
+            "x": 200,
+            "y": 150,
+            "t": 100
+          }
+        ],
+        "anchors": []
+      }
+    ],
+    "junctions": []
+  },
+  "processed": {
+    "format": "svg-path",
+    "strokes": [
+      {
+        "sourceStrokeId": "stroke-1792671164288-0",
+        "d": "M 100 100 L 200 150"
+      }
+    ]
+  },
+  "configuration": {
+    "method": "auto",
+    "parameters": {
+      "spacing": 2,
+      "strength": 1,
+      "windowSize": 7,
+      "maxDisplacement": 6,
+      "strawThreshold": 0.95,
+      "lineThreshold": 0.95,
+      "outlierSigma": 6,
+      "allowFlagged": false
+    },
+    "recognitionLabels": []
+  }
+}

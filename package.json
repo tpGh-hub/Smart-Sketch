@@ -1,0 +1,16 @@
+{
+  "name": "smartsketch-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "bench": "node scripts/benchmark.mjs",
+    "eval:e1": "node scripts/eval_e1.mjs",
+    "eval:e3": "node scripts/eval_e3.mjs",
+    "eval:e4": "node scripts/eval_e4.mjs",
+    "download:quickdraw": "node scripts/download_quickdraw.mjs"
+  }
+}

@@ -1,0 +1,5855 @@
+{
+  "measuredAt": "2026-10-21T14:30:19.789Z",
+  "node": "v22.20.0",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "logicalCpus": 24
+  },
+  "notes": "3 warmups + 20 runs. Pipeline only, including diagnostic detector for all methods; excludes metrics/render/transfer. Synthetic fixtures, no human pilot. Memory is process heap, not per-method peak.",
+  "cases": [
+    {
+      "name": "corners",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 3.4472999999999985,
+            "p95": 4.411300000000011,
+            "max": 5.069400000000002,
+            "samples": [
+              5.069400000000002,
+              4.411300000000011,
+              3.3033999999999963,
+              4.190100000000001,
+              3.4472999999999985,
+              3.4660999999999973,
+              3.2996000000000123,
+              3.0885999999999996,
+              3.8105999999999938,
+              2.8355999999999995,
+              3.6746000000000123,
+              4.22760000000001,
+              3.082499999999996,
+              3.2680000000000007,
+              3.9972999999999956,
+              4.1063000000000045,
+              2.8893000000000058,
+              3.2028000000000247,
+              3.1454999999999984,
+              3.824299999999994
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.7680000000000007,
+            "p95": 1.7246000000000095,
+            "max": 1.7327999999999975,
+            "samples": [
+              1.7246000000000095,
+              1.7327999999999975,
+              1.3351000000000113,
+              0.7823999999999955,
+              0.8166999999999973,
+              0.7661999999999978,
+              0.73599999999999,
+              0.7475000000000023,
+              1.6254000000000133,
+              0.7713999999999999,
+              0.732200000000006,
+              0.7680000000000007,
+              0.7212999999999852,
+              0.7270000000000039,
+              0.794700000000006,
+              1.0757000000000119,
+              0.7510999999999797,
+              0.7271000000000072,
+              0.8266000000000133,
+              0.7212000000000103
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.7283999999999935,
+            "p95": 0.9566000000000088,
+            "max": 1.0578000000000145,
+            "samples": [
+              0.7283999999999935,
+              0.6998999999999853,
+              0.6988000000000056,
+              0.6953000000000031,
+              0.726099999999974,
+              1.0578000000000145,
+              0.7412999999999954,
+              0.7164999999999964,
+              0.7189999999999941,
+              0.7062999999999988,
+              0.7494000000000085,
+              0.7449999999999761,
+              0.9358000000000004,
+              0.7456999999999994,
+              0.726399999999984,
+              0.7421999999999969,
+              0.7991000000000099,
+              0.7365999999999815,
+              0.7145999999999901,
+              0.9566000000000088
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.754099999999994,
+            "p95": 1.0511999999999944,
+            "max": 1.1642000000000223,
+            "samples": [
+              0.7475000000000023,
+              0.7396999999999991,
+              1.1642000000000223,
+              0.7635999999999967,
+              0.7461000000000126,
+              0.754099999999994,
+              0.7354000000000269,
+              0.7398000000000025,
+              0.7416999999999803,
+              0.9410000000000025,
+              0.7576999999999998,
+              0.8067999999999813,
+              0.8496000000000095,
+              0.8785000000000025,
+              0.772199999999998,
+              1.0511999999999944,
+              0.7418999999999869,
+              0.7043999999999926,
+              0.7154999999999916,
+              0.7571999999999832
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.5232030507023637,
+              "deviationMax": 4.776593004675266,
+              "endpointError": 0,
+              "groundTruthRmse": 0.5871299356858282,
+              "rawGroundTruthRmse": 0.5479640977809539,
+              "roughness": 0.00871730728841422,
+              "length": 1411.2404950262924,
+              "rawLength": 1434.7106597644781,
+              "corner": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              },
+              "cornerDrift": 4.776593004675266,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.5232030507023637,
+          "deviationMax": 4.776593004675266,
+          "endpointError": 0,
+          "groundTruthRmse": 0.5871299356858282,
+          "rawGroundTruthRmse": 0.5479640977809539,
+          "roughness": 0.00871730728841422,
+          "cornerDrift": 4.776593004675266,
+          "cornerF1": 0.75,
+          "cornerCounts": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 226,
+          "sampledPoints": 719,
+          "outputPoints": 719,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 7.8504000000000005,
+          "metricsMs": 3.5919999999999987
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.2066377661201466,
+              "deviationMax": 1.8148076662389325,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4464983884902182,
+              "rawGroundTruthRmse": 0.5479640977809539,
+              "roughness": 0.014489070633080062,
+              "length": 1423.612182177361,
+              "rawLength": 1434.7106597644781,
+              "corner": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              },
+              "cornerDrift": 1.8148076662389325,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.2066377661201466,
+          "deviationMax": 1.8148076662389325,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4464983884902182,
+          "rawGroundTruthRmse": 0.5479640977809539,
+          "roughness": 0.014489070633080062,
+          "cornerDrift": 1.8148076662389325,
+          "cornerF1": 0.75,
+          "cornerCounts": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 226,
+          "sampledPoints": 719,
+          "outputPoints": 719,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.1713000000000022,
+          "metricsMs": 1.6557999999999993
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.16736553349621075,
+              "deviationMax": 1.42533893580035,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4326023931128723,
+              "rawGroundTruthRmse": 0.5479640977809539,
+              "roughness": 0.015037930461647215,
+              "length": 1426.9954466193271,
+              "rawLength": 1434.7106597644781,
+              "corner": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              },
+              "cornerDrift": 1.42533893580035,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.16736553349621075,
+          "deviationMax": 1.42533893580035,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4326023931128723,
+          "rawGroundTruthRmse": 0.5479640977809539,
+          "roughness": 0.015037930461647215,
+          "cornerDrift": 1.42533893580035,
+          "cornerF1": 0.75,
+          "cornerCounts": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 226,
+          "sampledPoints": 722,
+          "outputPoints": 722,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.173399999999994,
+          "metricsMs": 1.4519999999999982
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.16736553349621075,
+              "deviationMax": 1.42533893580035,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4326023931128723,
+              "rawGroundTruthRmse": 0.5479640977809539,
+              "roughness": 0.015037930461647215,
+              "length": 1426.9954466193271,
+              "rawLength": 1434.7106597644781,
+              "corner": {
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              },
+              "cornerDrift": 1.42533893580035,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.16736553349621075,
+          "deviationMax": 1.42533893580035,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4326023931128723,
+          "rawGroundTruthRmse": 0.5479640977809539,
+          "roughness": 0.015037930461647215,
+          "cornerDrift": 1.42533893580035,
+          "cornerF1": 0.75,
+          "cornerCounts": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 226,
+          "sampledPoints": 722,
+          "outputPoints": 722,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 12.221600000000002,
+          "metricsMs": 1.8375999999999948
+        }
+      }
+    },
+    {
+      "name": "line",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 1.952699999999993,
+            "p95": 2.3811999999999784,
+            "max": 2.5871999999999957,
+            "samples": [
+              2.5871999999999957,
+              2.2972000000000037,
+              2.1754999999999995,
+              1.8902999999999963,
+              1.9787000000000035,
+              2.0574000000000012,
+              1.8104000000000156,
+              2.2043000000000177,
+              1.952699999999993,
+              1.9209999999999923,
+              2.3811999999999784,
+              1.9232000000000085,
+              2.258699999999976,
+              1.868300000000005,
+              1.9317999999999813,
+              2.2882000000000176,
+              1.872399999999999,
+              2.1903999999999826,
+              1.8920999999999992,
+              1.9028000000000134
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.6639999999999873,
+            "p95": 0.8455000000000155,
+            "max": 0.9453000000000316,
+            "samples": [
+              0.771000000000015,
+              0.7756999999999721,
+              0.703200000000038,
+              0.8340999999999781,
+              0.7925999999999931,
+              0.8455000000000155,
+              0.6274000000000228,
+              0.6336999999999762,
+              0.6410000000000196,
+              0.7327999999999975,
+              0.6304999999999836,
+              0.6280999999999608,
+              0.9453000000000316,
+              0.6163999999999987,
+              0.640700000000038,
+              0.6639999999999873,
+              0.6172000000000253,
+              0.620399999999961,
+              0.7220000000000368,
+              0.8394000000000119
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.5821000000000254,
+            "p95": 0.751199999999983,
+            "max": 0.7521999999999593,
+            "samples": [
+              0.6560999999999808,
+              0.7456999999999994,
+              0.5879999999999654,
+              0.5815000000000055,
+              0.6662000000000035,
+              0.751199999999983,
+              0.571899999999971,
+              0.5935999999999808,
+              0.6175999999999817,
+              0.5828999999999951,
+              0.5821000000000254,
+              0.5715999999999894,
+              0.5581999999999994,
+              0.7521999999999593,
+              0.674699999999973,
+              0.5582999999999743,
+              0.5577000000000112,
+              0.5690999999999917,
+              0.5690999999999917,
+              0.5726999999999975
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.6072000000000344,
+            "p95": 0.8193999999999733,
+            "max": 0.8280000000000314,
+            "samples": [
+              0.6611000000000331,
+              0.6072000000000344,
+              0.5908000000000015,
+              0.63900000000001,
+              0.6014000000000124,
+              0.8193999999999733,
+              0.5991999999999962,
+              0.6437999999999988,
+              0.6592999999999734,
+              0.6492999999999824,
+              0.6175999999999817,
+              0.6478999999999928,
+              0.7099000000000046,
+              0.8280000000000314,
+              0.5995999999999526,
+              0.5835999999999899,
+              0.572400000000016,
+              0.5890999999999735,
+              0.5791000000000395,
+              0.5999999999999659
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 1.0079871542151222,
+              "deviationMax": 2.586112952562288,
+              "endpointError": 0,
+              "groundTruthRmse": 1.0606553264937513,
+              "rawGroundTruthRmse": 1.7392211494416023,
+              "roughness": 0.026573947658746898,
+              "length": 802.2972581542717,
+              "rawLength": 920.5233959996856,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 1.0079871542151222,
+          "deviationMax": 2.586112952562288,
+          "endpointError": 0,
+          "groundTruthRmse": 1.0606553264937513,
+          "rawGroundTruthRmse": 1.7392211494416023,
+          "roughness": 0.026573947658746898,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 241,
+          "sampledPoints": 462,
+          "outputPoints": 462,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7913000000000068,
+          "metricsMs": 0.7130999999999972
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.7983974577125356,
+              "deviationMax": 2.1997912755354845,
+              "endpointError": 0,
+              "groundTruthRmse": 1.2071644873531073,
+              "rawGroundTruthRmse": 1.7392211494416023,
+              "roughness": 0.051253143044279886,
+              "length": 810.4556238141272,
+              "rawLength": 920.5233959996856,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.7983974577125356,
+          "deviationMax": 2.1997912755354845,
+          "endpointError": 0,
+          "groundTruthRmse": 1.2071644873531073,
+          "rawGroundTruthRmse": 1.7392211494416023,
+          "roughness": 0.051253143044279886,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 241,
+          "sampledPoints": 462,
+          "outputPoints": 462,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 1.0533000000000072,
+          "metricsMs": 0.6756000000000029
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.7983974577125356,
+              "deviationMax": 2.1997912755354845,
+              "endpointError": 0,
+              "groundTruthRmse": 1.2071644873531073,
+              "rawGroundTruthRmse": 1.7392211494416023,
+              "roughness": 0.051253143044279886,
+              "length": 810.4556238141272,
+              "rawLength": 920.5233959996856,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.7983974577125356,
+          "deviationMax": 2.1997912755354845,
+          "endpointError": 0,
+          "groundTruthRmse": 1.2071644873531073,
+          "rawGroundTruthRmse": 1.7392211494416023,
+          "roughness": 0.051253143044279886,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 241,
+          "sampledPoints": 462,
+          "outputPoints": 462,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7229999999999848,
+          "metricsMs": 0.6946000000000083
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.7983974577125356,
+              "deviationMax": 2.1997912755354845,
+              "endpointError": 0,
+              "groundTruthRmse": 1.2071644873531073,
+              "rawGroundTruthRmse": 1.7392211494416023,
+              "roughness": 0.051253143044279886,
+              "length": 810.4556238141272,
+              "rawLength": 920.5233959996856,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.7983974577125356,
+          "deviationMax": 2.1997912755354845,
+          "endpointError": 0,
+          "groundTruthRmse": 1.2071644873531073,
+          "rawGroundTruthRmse": 1.7392211494416023,
+          "roughness": 0.051253143044279886,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 241,
+          "sampledPoints": 462,
+          "outputPoints": 462,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.5816000000000088,
+          "metricsMs": 0.6898999999999944
+        }
+      }
+    },
+    {
+      "name": "jagged",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 11.075000000000045,
+            "p95": 13.017600000000016,
+            "max": 17.966999999999985,
+            "samples": [
+              17.966999999999985,
+              13.017600000000016,
+              10.645899999999983,
+              11.348000000000013,
+              11.134800000000041,
+              11.133899999999983,
+              11.610600000000034,
+              10.92629999999997,
+              10.192799999999977,
+              12.297599999999989,
+              10.825499999999977,
+              10.759500000000003,
+              11.600299999999947,
+              11.075000000000045,
+              11.963500000000067,
+              10.900899999999979,
+              10.685500000000047,
+              11.34719999999993,
+              10.766399999999976,
+              10.451000000000022
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 3.3746000000001004,
+            "p95": 3.63370000000009,
+            "max": 3.7618999999999687,
+            "samples": [
+              3.2338999999999487,
+              3.519800000000032,
+              3.5965999999999667,
+              3.4805000000000064,
+              3.1961000000000013,
+              3.3922000000000025,
+              3.3806999999999334,
+              3.3383999999999787,
+              3.1738000000000284,
+              3.2912000000000035,
+              3.7618999999999687,
+              3.63370000000009,
+              3.377399999999966,
+              3.3746000000001004,
+              3.317700000000059,
+              3.2291999999999916,
+              3.3460999999999785,
+              3.395900000000097,
+              3.416500000000042,
+              3.31350000000009
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 3.3489000000000715,
+            "p95": 3.838000000000079,
+            "max": 3.8955000000000837,
+            "samples": [
+              3.732599999999934,
+              3.3590999999998985,
+              3.8955000000000837,
+              3.347099999999955,
+              3.2756999999999152,
+              3.5440999999999576,
+              3.1160999999999603,
+              3.443899999999985,
+              3.7019000000000233,
+              3.660199999999918,
+              3.1806000000000267,
+              3.2631999999999834,
+              3.451599999999985,
+              3.3211000000000013,
+              3.1141999999999825,
+              3.838000000000079,
+              3.384900000000016,
+              3.3489000000000715,
+              3.0878999999999905,
+              3.305099999999925
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 3.323600000000056,
+            "p95": 3.7158000000000584,
+            "max": 3.807299999999941,
+            "samples": [
+              3.349999999999909,
+              3.4020000000000437,
+              3.3105999999999085,
+              3.550700000000006,
+              3.3733000000000857,
+              3.302000000000021,
+              3.2835000000000036,
+              3.0625,
+              3.807299999999941,
+              3.4016000000000304,
+              3.278099999999995,
+              3.1340000000000146,
+              3.198699999999917,
+              3.323600000000056,
+              3.3146000000000413,
+              3.6019999999999754,
+              3.119699999999966,
+              3.7158000000000584,
+              3.6929999999999836,
+              3.5506000000000313
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 1.1469987208044445,
+              "deviationMax": 1.6392418338568506,
+              "endpointError": 0,
+              "groundTruthRmse": 0.06852862981989945,
+              "rawGroundTruthRmse": 1.4962546758031678,
+              "roughness": 0.030991143770750695,
+              "length": 802.0821361572196,
+              "rawLength": 1440.0094076346697,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 2.869696631893729,
+              "deviationMax": 4.113288010616444,
+              "endpointError": 0,
+              "groundTruthRmse": 0.48091569774161336,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6565298672521985,
+              "length": 957.9424609626018,
+              "rawLength": 2905.5459936819516,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 2.8561644403145383,
+              "deviationMax": 4.088815673936933,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4634060294024926,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6303686361049591,
+              "length": 971.4550080408685,
+              "rawLength": 2906.093240746821,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 2.2909532643375705,
+          "deviationMax": 4.113288010616444,
+          "endpointError": 0,
+          "groundTruthRmse": 0.3376167856546685,
+          "rawGroundTruthRmse": 2.82625883207265,
+          "roughness": 0.4392965490426361,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 3
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 1203,
+          "sampledPoints": 3631,
+          "outputPoints": 3631,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 4.288300000000049,
+          "metricsMs": 4.65870000000001
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 1.0474175748153447,
+              "deviationMax": 1.5079553763425368,
+              "endpointError": 0,
+              "groundTruthRmse": 0.10943576703170194,
+              "rawGroundTruthRmse": 1.4962546758031678,
+              "roughness": 0.1462072765102582,
+              "length": 807.1191760309393,
+              "rawLength": 1440.0094076346697,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8623628358535493,
+              "deviationMax": 2.8906371820726235,
+              "endpointError": 0,
+              "groundTruthRmse": 0.585976548134431,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6974634325566093,
+              "length": 1019.85190436254,
+              "rawLength": 2905.5459936819516,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8541358324585115,
+              "deviationMax": 2.8919494092078053,
+              "endpointError": 0,
+              "groundTruthRmse": 0.5901890027635428,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6768115374131877,
+              "length": 1033.1156787012499,
+              "rawLength": 2906.093240746821,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 1.5879720810424685,
+          "deviationMax": 2.8919494092078053,
+          "endpointError": 0,
+          "groundTruthRmse": 0.42853377264322523,
+          "rawGroundTruthRmse": 2.82625883207265,
+          "roughness": 0.5068274154933518,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 3
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 1203,
+          "sampledPoints": 3631,
+          "outputPoints": 3631,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 5.301499999999976,
+          "metricsMs": 4.365799999999979
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 1.0474175748153447,
+              "deviationMax": 1.5079553763425368,
+              "endpointError": 0,
+              "groundTruthRmse": 0.10943576703170194,
+              "rawGroundTruthRmse": 1.4962546758031678,
+              "roughness": 0.1462072765102582,
+              "length": 807.1191760309393,
+              "rawLength": 1440.0094076346697,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8494454740061708,
+              "deviationMax": 2.8906370909481893,
+              "endpointError": 0,
+              "groundTruthRmse": 0.6256800191039394,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.687828291683695,
+              "length": 1041.0667991194982,
+              "rawLength": 2905.5459936819516,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8419647319434482,
+              "deviationMax": 2.891773799837218,
+              "endpointError": 0,
+              "groundTruthRmse": 0.632432251666119,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6683413120026266,
+              "length": 1054.5253025012498,
+              "rawLength": 2906.093240746821,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 1.5796092602549878,
+          "deviationMax": 2.891773799837218,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4558493459339202,
+          "rawGroundTruthRmse": 2.82625883207265,
+          "roughness": 0.5007922933988599,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 3
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 1203,
+          "sampledPoints": 3634,
+          "outputPoints": 3634,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 4.543099999999924,
+          "metricsMs": 4.666499999999985
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 1.0474175748153447,
+              "deviationMax": 1.5079553763425368,
+              "endpointError": 0,
+              "groundTruthRmse": 0.10943576703170194,
+              "rawGroundTruthRmse": 1.4962546758031678,
+              "roughness": 0.1462072765102582,
+              "length": 807.1191760309393,
+              "rawLength": 1440.0094076346697,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8494454740061708,
+              "deviationMax": 2.8906370909481893,
+              "endpointError": 0,
+              "groundTruthRmse": 0.6256800191039394,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.687828291683695,
+              "length": 1041.0667991194982,
+              "rawLength": 2905.5459936819516,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.8419647319434482,
+              "deviationMax": 2.891773799837218,
+              "endpointError": 0,
+              "groundTruthRmse": 0.632432251666119,
+              "rawGroundTruthRmse": 3.4912609102073917,
+              "roughness": 0.6683413120026266,
+              "length": 1054.5253025012498,
+              "rawLength": 2906.093240746821,
+              "corner": {
+                "tp": 0,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 1.5796092602549878,
+          "deviationMax": 2.891773799837218,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4558493459339202,
+          "rawGroundTruthRmse": 2.82625883207265,
+          "roughness": 0.5007922933988599,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 3
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 1203,
+          "sampledPoints": 3634,
+          "outputPoints": 3634,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 14.164499999999975,
+          "metricsMs": 3.4418000000000006
+        }
+      }
+    },
+    {
+      "name": "curve",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 2.132600000000025,
+            "p95": 2.459500000000048,
+            "max": 2.973899999999958,
+            "samples": [
+              1.9467999999999392,
+              2.1797000000000253,
+              1.911200000000008,
+              2.188000000000102,
+              1.949100000000044,
+              2.973899999999958,
+              2.1084999999999354,
+              2.3360999999999876,
+              1.8771000000000413,
+              2.2555999999999585,
+              1.8812999999998965,
+              2.2256999999999607,
+              2.273300000000063,
+              2.459500000000048,
+              1.9807000000000698,
+              2.2812999999999874,
+              2.132600000000025,
+              1.9308000000000902,
+              2.1516000000000304,
+              2.0592000000000326
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.6918999999999187,
+            "p95": 0.97849999999994,
+            "max": 1.0603000000000975,
+            "samples": [
+              0.6619999999999209,
+              0.658800000000042,
+              0.6579000000000406,
+              0.6782000000000608,
+              1.0603000000000975,
+              0.7171000000000731,
+              0.7074000000000069,
+              0.7078999999999951,
+              0.6884000000000015,
+              0.6843000000000075,
+              0.6863999999999351,
+              0.8248999999999569,
+              0.691599999999994,
+              0.6900000000000546,
+              0.6989000000000942,
+              0.7038000000000011,
+              0.6918999999999187,
+              0.97849999999994,
+              0.6954000000000633,
+              0.7138999999999669
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.692899999999895,
+            "p95": 0.8881000000000085,
+            "max": 1.0010999999999513,
+            "samples": [
+              0.6908000000000811,
+              0.8881000000000085,
+              0.8185000000000855,
+              0.692899999999895,
+              0.6675999999999931,
+              0.6671999999999798,
+              0.6760000000000446,
+              1.0010999999999513,
+              0.6668999999999414,
+              0.658800000000042,
+              0.7122999999999138,
+              0.6589000000000169,
+              0.8426999999999225,
+              0.7686999999999671,
+              0.8228000000000293,
+              0.7067000000000689,
+              0.6806000000000267,
+              0.7290000000000418,
+              0.6843999999999824,
+              0.7065000000000055
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.6362000000000307,
+            "p95": 0.7930000000000064,
+            "max": 0.8621000000000549,
+            "samples": [
+              0.6268000000000029,
+              0.6182000000000016,
+              0.6894999999999527,
+              0.6351000000000795,
+              0.7930000000000064,
+              0.61749999999995,
+              0.6272999999999911,
+              0.6317000000000235,
+              0.6340000000000146,
+              0.6402000000000498,
+              0.8621000000000549,
+              0.6449999999999818,
+              0.6362000000000307,
+              0.6244000000000369,
+              0.6132999999999811,
+              0.6699999999999591,
+              0.6414999999999509,
+              0.7919999999999163,
+              0.6457000000000335,
+              0.6589999999999918
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.30022398396607247,
+              "deviationMax": 0.8865858244136082,
+              "endpointError": 0,
+              "groundTruthRmse": 0.31849568870947886,
+              "rawGroundTruthRmse": 0.4780464731124172,
+              "roughness": 0.00807564289414301,
+              "length": 991.3620246146718,
+              "rawLength": 1004.0640869438978,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.30022398396607247,
+          "deviationMax": 0.8865858244136082,
+          "endpointError": 0,
+          "groundTruthRmse": 0.31849568870947886,
+          "rawGroundTruthRmse": 0.4780464731124172,
+          "roughness": 0.00807564289414301,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 301,
+          "sampledPoints": 504,
+          "outputPoints": 504,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7522999999999911,
+          "metricsMs": 0.6433999999999287
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.23917532911821632,
+              "deviationMax": 0.6926950537756901,
+              "endpointError": 0,
+              "groundTruthRmse": 0.33544101237090884,
+              "rawGroundTruthRmse": 0.4780464731124172,
+              "roughness": 0.013807323107570962,
+              "length": 992.3440463474897,
+              "rawLength": 1004.0640869438978,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.23917532911821632,
+          "deviationMax": 0.6926950537756901,
+          "endpointError": 0,
+          "groundTruthRmse": 0.33544101237090884,
+          "rawGroundTruthRmse": 0.4780464731124172,
+          "roughness": 0.013807323107570962,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 301,
+          "sampledPoints": 504,
+          "outputPoints": 504,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.685799999999972,
+          "metricsMs": 0.6142999999999574
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.23917532911821632,
+              "deviationMax": 0.6926950537756901,
+              "endpointError": 0,
+              "groundTruthRmse": 0.33544101237090884,
+              "rawGroundTruthRmse": 0.4780464731124172,
+              "roughness": 0.013807323107570962,
+              "length": 992.3440463474897,
+              "rawLength": 1004.0640869438978,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.23917532911821632,
+          "deviationMax": 0.6926950537756901,
+          "endpointError": 0,
+          "groundTruthRmse": 0.33544101237090884,
+          "rawGroundTruthRmse": 0.4780464731124172,
+          "roughness": 0.013807323107570962,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 301,
+          "sampledPoints": 504,
+          "outputPoints": 504,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.6777999999999338,
+          "metricsMs": 0.6354999999999791
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.23917532911821632,
+              "deviationMax": 0.6926950537756901,
+              "endpointError": 0,
+              "groundTruthRmse": 0.33544101237090884,
+              "rawGroundTruthRmse": 0.4780464731124172,
+              "roughness": 0.013807323107570962,
+              "length": 992.3440463474897,
+              "rawLength": 1004.0640869438978,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.23917532911821632,
+          "deviationMax": 0.6926950537756901,
+          "endpointError": 0,
+          "groundTruthRmse": 0.33544101237090884,
+          "rawGroundTruthRmse": 0.4780464731124172,
+          "roughness": 0.013807323107570962,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 301,
+          "sampledPoints": 504,
+          "outputPoints": 504,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.125599999999963,
+          "metricsMs": 0.6385000000000218
+        }
+      }
+    },
+    {
+      "name": "detail",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 2.610400000000027,
+            "p95": 3.1136000000000195,
+            "max": 3.1329000000000633,
+            "samples": [
+              2.544300000000021,
+              2.7232999999999947,
+              2.5908000000000584,
+              2.580400000000054,
+              3.1329000000000633,
+              2.671299999999974,
+              2.759900000000016,
+              2.5802999999999656,
+              2.7543999999999187,
+              2.9343999999999824,
+              2.628400000000056,
+              2.6762999999999693,
+              2.477800000000002,
+              2.5942999999999756,
+              2.610400000000027,
+              2.4067999999999756,
+              3.1136000000000195,
+              2.552500000000009,
+              2.6900000000000546,
+              2.485300000000052
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.8371999999999389,
+            "p95": 1.048799999999801,
+            "max": 1.1061999999999443,
+            "samples": [
+              0.7952999999999975,
+              0.8326000000001841,
+              1.007899999999836,
+              0.8429999999998472,
+              0.8478999999999814,
+              0.837500000000091,
+              0.8371999999999389,
+              1.048799999999801,
+              0.8396000000000186,
+              0.8121000000001004,
+              0.8191999999999098,
+              0.8309000000001561,
+              1.1061999999999443,
+              0.8297000000000025,
+              0.8354000000001633,
+              0.886199999999917,
+              0.8869000000001961,
+              1.0108999999999924,
+              0.7710999999999331,
+              0.7826000000000022
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.8651999999999589,
+            "p95": 1.1338999999998123,
+            "max": 1.1889000000001033,
+            "samples": [
+              0.9891999999999825,
+              0.8330000000000837,
+              0.8114000000000487,
+              0.7888000000000375,
+              0.8051000000000386,
+              1.0462999999999738,
+              0.9382999999997992,
+              0.9315999999998894,
+              0.8818999999998596,
+              0.7948999999998705,
+              1.1889000000001033,
+              0.8639000000000578,
+              0.8809000000001106,
+              0.8768999999999778,
+              0.899900000000116,
+              1.1338999999998123,
+              0.8003000000001066,
+              0.8227999999999156,
+              0.8651999999999589,
+              0.8589999999999236
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.8706999999999425,
+            "p95": 1.1234000000001743,
+            "max": 1.462500000000091,
+            "samples": [
+              0.8259000000000469,
+              0.8483999999998559,
+              0.8211999999998625,
+              0.9953000000000429,
+              0.8252999999999702,
+              0.8809999999998581,
+              0.8682000000001153,
+              0.8966000000000349,
+              1.049099999999953,
+              0.8629000000000815,
+              0.8782000000001062,
+              0.886299999999892,
+              0.8795999999999822,
+              1.1234000000001743,
+              0.8706999999999425,
+              0.8312000000000808,
+              0.8476000000000568,
+              0.8423000000000229,
+              1.462500000000091,
+              0.873299999999972
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 1.1908891412216656,
+              "deviationMax": 2.21735736838755,
+              "endpointError": 0,
+              "groundTruthRmse": 1.1885135412538193,
+              "rawGroundTruthRmse": 0.23902323655620455,
+              "roughness": 0.04916799695225346,
+              "length": 908.8090883373756,
+              "rawLength": 976.052719117053,
+              "corner": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": 0.7741406931327484,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 1.3476382046096493,
+              "deviationMax": 3.856946079199339,
+              "endpointError": 0,
+              "groundTruthRmse": 1.3476382046096493,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.017503370977726515,
+              "length": 225.4119315425242,
+              "rawLength": 238,
+              "corner": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "cornerDrift": 3.856946079199339,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 1.2692636729156574,
+          "deviationMax": 3.856946079199339,
+          "endpointError": 0,
+          "groundTruthRmse": 1.2680758729317343,
+          "rawGroundTruthRmse": 0.11951161827810228,
+          "roughness": 0.03333568396498999,
+          "cornerDrift": 3.856946079199339,
+          "cornerF1": 0.5714285714285714,
+          "cornerCounts": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": 0.7741406931327484,
+          "rawPoints": 382,
+          "sampledPoints": 610,
+          "outputPoints": 610,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8841999999999643,
+          "metricsMs": 0.870900000000006
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.1581603211079437,
+              "deviationMax": 0.566696303579831,
+              "endpointError": 0,
+              "groundTruthRmse": 0.2072673379947967,
+              "rawGroundTruthRmse": 0.23902323655620455,
+              "roughness": 0.052778341720500006,
+              "length": 967.9619164269287,
+              "rawLength": 976.052719117053,
+              "corner": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": 0.9911116397328442,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.3272228898244208,
+              "deviationMax": 1.3845447463792655,
+              "endpointError": 0,
+              "groundTruthRmse": 0.3272228898244208,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.02245427395510188,
+              "length": 234.07034605555708,
+              "rawLength": 238,
+              "corner": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "cornerDrift": 1.3845447463792655,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.24269160546618226,
+          "deviationMax": 1.3845447463792655,
+          "endpointError": 0,
+          "groundTruthRmse": 0.26724511390960876,
+          "rawGroundTruthRmse": 0.11951161827810228,
+          "roughness": 0.03761630783780094,
+          "cornerDrift": 1.3845447463792655,
+          "cornerF1": 0.5714285714285714,
+          "cornerCounts": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": 0.9911116397328442,
+          "rawPoints": 382,
+          "sampledPoints": 610,
+          "outputPoints": 610,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8381999999999152,
+          "metricsMs": 1.2621000000000322
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.15472229718514924,
+              "deviationMax": 0.5185819893919528,
+              "endpointError": 0,
+              "groundTruthRmse": 0.2045245919599636,
+              "rawGroundTruthRmse": 0.23902323655620455,
+              "roughness": 0.05279685006107832,
+              "length": 968.2710470437505,
+              "rawLength": 976.052719117053,
+              "corner": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": 0.9896634896961612,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.16520366445088353,
+              "deviationMax": 1.3845447463792655,
+              "endpointError": 0,
+              "groundTruthRmse": 0.16520366445088353,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.021817704285566526,
+              "length": 236.2237845955479,
+              "rawLength": 238,
+              "corner": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "cornerDrift": 1.3845447463792655,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.15996298081801638,
+          "deviationMax": 1.3845447463792655,
+          "endpointError": 0,
+          "groundTruthRmse": 0.18486412820542356,
+          "rawGroundTruthRmse": 0.11951161827810228,
+          "roughness": 0.037307277173322426,
+          "cornerDrift": 1.3845447463792655,
+          "cornerF1": 0.5714285714285714,
+          "cornerCounts": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": 0.9896634896961612,
+          "rawPoints": 382,
+          "sampledPoints": 612,
+          "outputPoints": 612,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.911899999999946,
+          "metricsMs": 0.8414000000000215
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.15472229718514924,
+              "deviationMax": 0.5185819893919528,
+              "endpointError": 0,
+              "groundTruthRmse": 0.2045245919599636,
+              "rawGroundTruthRmse": 0.23902323655620455,
+              "roughness": 0.05279685006107832,
+              "length": 968.2710470437505,
+              "rawLength": 976.052719117053,
+              "corner": {
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": 0.9896634896961612,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.16520366445088353,
+              "deviationMax": 1.3845447463792655,
+              "endpointError": 0,
+              "groundTruthRmse": 0.16520366445088353,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.021817704285566526,
+              "length": 236.2237845955479,
+              "rawLength": 238,
+              "corner": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "cornerDrift": 1.3845447463792655,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.15996298081801638,
+          "deviationMax": 1.3845447463792655,
+          "endpointError": 0,
+          "groundTruthRmse": 0.18486412820542356,
+          "rawGroundTruthRmse": 0.11951161827810228,
+          "roughness": 0.037307277173322426,
+          "cornerDrift": 1.3845447463792655,
+          "cornerF1": 0.5714285714285714,
+          "cornerCounts": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": 0.9896634896961612,
+          "rawPoints": 382,
+          "sampledPoints": 612,
+          "outputPoints": 612,
+          "corners": 4,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.648499999999899,
+          "metricsMs": 0.7450999999999794
+        }
+      }
+    },
+    {
+      "name": "sampling",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 2.7693000000001575,
+            "p95": 3.274900000000116,
+            "max": 3.8208000000001903,
+            "samples": [
+              2.776399999999967,
+              2.8618000000001302,
+              2.605000000000018,
+              2.300700000000006,
+              2.7079000000001088,
+              2.945600000000013,
+              2.7917999999999665,
+              2.995200000000068,
+              2.741800000000012,
+              3.003600000000006,
+              2.73070000000007,
+              3.118099999999913,
+              3.8208000000001903,
+              2.7693000000001575,
+              2.876500000000078,
+              2.269999999999982,
+              2.655300000000125,
+              2.394600000000082,
+              2.7690999999999804,
+              3.274900000000116
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.7563000000000102,
+            "p95": 0.9707000000000789,
+            "max": 1.1458999999999833,
+            "samples": [
+              0.8615999999999531,
+              1.1458999999999833,
+              0.8153999999999542,
+              0.8424999999999727,
+              0.8352999999999611,
+              0.7659000000001015,
+              0.9262999999998556,
+              0.7563000000000102,
+              0.759499999999889,
+              0.7218000000000302,
+              0.692600000000084,
+              0.9166999999999916,
+              0.7022999999999229,
+              0.6895999999999276,
+              0.6847999999999956,
+              0.6808000000000902,
+              0.9707000000000789,
+              0.7096999999998843,
+              0.6734999999998763,
+              0.7005000000001473
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.751700000000028,
+            "p95": 1.0114000000000942,
+            "max": 1.1240000000000236,
+            "samples": [
+              0.7798000000000229,
+              0.8141000000000531,
+              0.751700000000028,
+              0.7598000000000411,
+              1.0114000000000942,
+              0.7481999999999971,
+              0.7182999999999993,
+              0.7335000000000491,
+              0.6968999999999141,
+              0.8911999999997988,
+              0.7961999999999989,
+              0.6879999999998745,
+              0.7274999999999636,
+              0.6917000000000826,
+              1.1240000000000236,
+              0.7734000000000378,
+              0.7549000000001342,
+              0.6714999999999236,
+              0.6712999999999738,
+              0.935799999999972
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.7018999999997959,
+            "p95": 0.8935999999998785,
+            "max": 1.0616999999999734,
+            "samples": [
+              0.7790999999999713,
+              0.7601000000001932,
+              0.8147999999998774,
+              0.6751000000001568,
+              0.6930999999999585,
+              0.7346000000000004,
+              0.7071000000000822,
+              0.8935999999998785,
+              0.6847999999999956,
+              0.6873000000000502,
+              0.6880000000001019,
+              0.6864000000000487,
+              0.7786999999998443,
+              0.7018999999997959,
+              0.6730999999999767,
+              0.6829000000000178,
+              0.6876999999999498,
+              1.0616999999999734,
+              0.7636999999999716,
+              0.8423000000000229
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.07429801308925783,
+              "deviationMax": 0.14040508573705093,
+              "endpointError": 0,
+              "groundTruthRmse": 0.07429801308925783,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.0029203418338377943,
+              "length": 911.612475435345,
+              "rawLength": 911.8559471914084,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.07715017727131253,
+              "deviationMax": 0.2259211888948393,
+              "endpointError": 0,
+              "groundTruthRmse": 0.07715017727131253,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.0029193507105757755,
+              "length": 911.5292031293745,
+              "rawLength": 911.8140036185401,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.07572409518028518,
+          "deviationMax": 0.2259211888948393,
+          "endpointError": 0,
+          "groundTruthRmse": 0.07572409518028518,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.002919846272206785,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 302,
+          "sampledPoints": 914,
+          "outputPoints": 914,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8020999999998821,
+          "metricsMs": 0.7974999999999,
+          "samplingRmse": 0.04280737543546044
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.006482836448876899,
+              "deviationMax": 0.01809438679015504,
+              "endpointError": 0,
+              "groundTruthRmse": 0.006482836448876899,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.0029201882464842954,
+              "length": 911.8394717689729,
+              "rawLength": 911.8559471914084,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01877488810881274,
+              "deviationMax": 0.08720477728786946,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01877488810881274,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.002951850481168869,
+              "length": 911.7569814011381,
+              "rawLength": 911.8140036185401,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.01262886227884482,
+          "deviationMax": 0.08720477728786946,
+          "endpointError": 0,
+          "groundTruthRmse": 0.01262886227884482,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0029360193638265824,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 302,
+          "sampledPoints": 914,
+          "outputPoints": 914,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 4.343399999999974,
+          "metricsMs": 2.687099999999873,
+          "samplingRmse": 0.042818111266459666
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.006482836448876899,
+              "deviationMax": 0.01809438679015504,
+              "endpointError": 0,
+              "groundTruthRmse": 0.006482836448876899,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.0029201882464842954,
+              "length": 911.8394717689729,
+              "rawLength": 911.8559471914084,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01877488810881274,
+              "deviationMax": 0.08720477728786946,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01877488810881274,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.002951850481168869,
+              "length": 911.7569814011381,
+              "rawLength": 911.8140036185401,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.01262886227884482,
+          "deviationMax": 0.08720477728786946,
+          "endpointError": 0,
+          "groundTruthRmse": 0.01262886227884482,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0029360193638265824,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 302,
+          "sampledPoints": 914,
+          "outputPoints": 914,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 1.687900000000127,
+          "metricsMs": 1.2028000000000247,
+          "samplingRmse": 0.042818111266459666
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.006482836448876899,
+              "deviationMax": 0.01809438679015504,
+              "endpointError": 0,
+              "groundTruthRmse": 0.006482836448876899,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.0029201882464842954,
+              "length": 911.8394717689729,
+              "rawLength": 911.8559471914084,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01877488810881274,
+              "deviationMax": 0.08720477728786946,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01877488810881274,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.002951850481168869,
+              "length": 911.7569814011381,
+              "rawLength": 911.8140036185401,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.01262886227884482,
+          "deviationMax": 0.08720477728786946,
+          "endpointError": 0,
+          "groundTruthRmse": 0.01262886227884482,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0029360193638265824,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 302,
+          "sampledPoints": 914,
+          "outputPoints": 914,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 6.845900000000029,
+          "metricsMs": 1.5948000000000775,
+          "samplingRmse": 0.042818111266459666
+        }
+      }
+    },
+    {
+      "name": "outlier",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 0.9782000000000153,
+            "p95": 1.3117999999999483,
+            "max": 1.6139000000000578,
+            "samples": [
+              1.6139000000000578,
+              1.1275000000000546,
+              1.0299999999999727,
+              0.8026999999999589,
+              0.9188999999998941,
+              1.0683999999998832,
+              0.9782000000000153,
+              1.0880999999999403,
+              1.3117999999999483,
+              1.04300000000012,
+              1.0336999999999534,
+              1.1274999999998272,
+              1.282799999999952,
+              0.9150999999999385,
+              0.768500000000131,
+              0.9029000000000451,
+              0.7599999999999909,
+              0.8058000000000902,
+              0.7665999999999258,
+              0.9153000000001157
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.2499000000000251,
+            "p95": 0.6203000000000429,
+            "max": 0.6792000000000371,
+            "samples": [
+              0.25099999999997635,
+              0.24720000000002074,
+              0.24579999999991742,
+              0.24459999999999127,
+              0.2596000000000913,
+              0.2499000000000251,
+              0.35979999999995016,
+              0.27670000000011896,
+              0.24659999999994398,
+              0.24310000000014043,
+              0.2420999999999367,
+              0.6792000000000371,
+              0.6203000000000429,
+              0.43679999999994834,
+              0.4136000000000877,
+              0.24450000000001637,
+              0.24510000000009313,
+              0.24050000000011096,
+              0.5844999999999345,
+              0.2828999999999269
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.24939999999992324,
+            "p95": 0.3427999999998974,
+            "max": 0.42410000000018044,
+            "samples": [
+              0.23959999999988213,
+              0.24230000000011387,
+              0.24939999999992324,
+              0.23949999999990723,
+              0.24659999999994398,
+              0.24440000000004147,
+              0.42410000000018044,
+              0.27880000000004657,
+              0.282799999999952,
+              0.29549999999994725,
+              0.30470000000013897,
+              0.25909999999998945,
+              0.26109999999994216,
+              0.26900000000000546,
+              0.2541000000001077,
+              0.2438999999999396,
+              0.2438999999999396,
+              0.3427999999998974,
+              0.23820000000000618,
+              0.23839999999995598
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.24559999999996762,
+            "p95": 0.3427999999998974,
+            "max": 0.40300000000002,
+            "samples": [
+              0.23919999999998254,
+              0.2566999999999098,
+              0.27710000000001855,
+              0.24509999999986576,
+              0.24500000000011823,
+              0.40300000000002,
+              0.2563000000000102,
+              0.2420999999999367,
+              0.24710000000004584,
+              0.24700000000007094,
+              0.24909999999999854,
+              0.241800000000012,
+              0.24850000000014916,
+              0.2441999999998643,
+              0.2475000000001728,
+              0.24559999999996762,
+              0.3427999999998974,
+              0.2443999999998141,
+              0.24279999999998836,
+              0.2396000000001095
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 9.169493006161778,
+              "rawGroundTruthRmse": 9.169493006161778,
+              "roughness": 0.005854968404828873,
+              "length": 1052.1230478062257,
+              "rawLength": 1052.1230478062257,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 800,
+              "rawLength": 800,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": 4.584746503080889,
+          "rawGroundTruthRmse": 4.584746503080889,
+          "roughness": 0.0029274842024144365,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 351,
+          "sampledPoints": 351,
+          "outputPoints": 351,
+          "corners": 0,
+          "fallbackCount": 2,
+          "flags": 4,
+          "pipelineMs": 0.4964999999999691,
+          "metricsMs": 0.4910000000002128
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 9.169493006161778,
+              "rawGroundTruthRmse": 9.169493006161778,
+              "roughness": 0.005854968404828873,
+              "length": 1052.1230478062257,
+              "rawLength": 1052.1230478062257,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 800,
+              "rawLength": 800,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": 4.584746503080889,
+          "rawGroundTruthRmse": 4.584746503080889,
+          "roughness": 0.0029274842024144365,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 351,
+          "sampledPoints": 351,
+          "outputPoints": 351,
+          "corners": 0,
+          "fallbackCount": 2,
+          "flags": 4,
+          "pipelineMs": 0.3305000000000291,
+          "metricsMs": 0.37760000000002947
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 9.169493006161778,
+              "rawGroundTruthRmse": 9.169493006161778,
+              "roughness": 0.005854968404828873,
+              "length": 1052.1230478062257,
+              "rawLength": 1052.1230478062257,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 800,
+              "rawLength": 800,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": 4.584746503080889,
+          "rawGroundTruthRmse": 4.584746503080889,
+          "roughness": 0.0029274842024144365,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 351,
+          "sampledPoints": 351,
+          "outputPoints": 351,
+          "corners": 0,
+          "fallbackCount": 2,
+          "flags": 4,
+          "pipelineMs": 0.33609999999998763,
+          "metricsMs": 0.39079999999989923
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 9.169493006161778,
+              "rawGroundTruthRmse": 9.169493006161778,
+              "roughness": 0.005854968404828873,
+              "length": 1052.1230478062257,
+              "rawLength": 1052.1230478062257,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 800,
+              "rawLength": 800,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": 4.584746503080889,
+          "rawGroundTruthRmse": 4.584746503080889,
+          "roughness": 0.0029274842024144365,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 351,
+          "sampledPoints": 351,
+          "outputPoints": 351,
+          "corners": 0,
+          "fallbackCount": 2,
+          "flags": 4,
+          "pipelineMs": 1.1774000000000342,
+          "metricsMs": 0.3751999999999498
+        }
+      }
+    },
+    {
+      "name": "endpoints",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 1.1766999999999825,
+            "p95": 1.7976000000001022,
+            "max": 1.8545999999998912,
+            "samples": [
+              1.8545999999998912,
+              1.4873000000000047,
+              1.621499999999969,
+              1.7976000000001022,
+              1.665100000000166,
+              1.4622999999999138,
+              1.3432000000000244,
+              1.0993999999998323,
+              1.321999999999889,
+              1.0251000000000658,
+              1.1603999999999814,
+              1.1766999999999825,
+              1.2807000000000244,
+              1.0640000000000782,
+              1.0334000000000287,
+              1.1376000000000204,
+              1.276600000000144,
+              1.0378000000000611,
+              1.0527999999999338,
+              1.0346999999999298
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.3403000000000702,
+            "p95": 0.39640000000008513,
+            "max": 0.5210999999999331,
+            "samples": [
+              0.3503000000000611,
+              0.3451000000000022,
+              0.39640000000008513,
+              0.38560000000006767,
+              0.355199999999968,
+              0.3485000000000582,
+              0.37760000000002947,
+              0.33159999999998035,
+              0.3403000000000702,
+              0.5210999999999331,
+              0.34159999999997126,
+              0.3309999999999036,
+              0.3224999999999909,
+              0.3224999999999909,
+              0.32770000000004984,
+              0.3220000000001164,
+              0.3246999999998934,
+              0.32799999999997453,
+              0.32749999999987267,
+              0.34410000000002583
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.32750000000010004,
+            "p95": 0.5962999999999283,
+            "max": 0.7411999999999352,
+            "samples": [
+              0.32559999999989486,
+              0.3227999999999156,
+              0.32780000000002474,
+              0.3219000000001415,
+              0.3223000000000411,
+              0.7411999999999352,
+              0.5962999999999283,
+              0.5634999999999764,
+              0.5283000000001721,
+              0.3488999999999578,
+              0.35380000000009204,
+              0.4593999999999596,
+              0.32750000000010004,
+              0.32749999999987267,
+              0.32600000000002183,
+              0.3222000000000662,
+              0.3249000000000706,
+              0.330600000000004,
+              0.3269999999999982,
+              0.32829999999989923
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.3913000000000011,
+            "p95": 0.697800000000143,
+            "max": 0.8540000000000418,
+            "samples": [
+              0.5088999999998123,
+              0.3573999999998705,
+              0.4187000000001717,
+              0.3708999999998923,
+              0.5850000000000364,
+              0.43259999999986576,
+              0.41190000000005966,
+              0.4873999999999796,
+              0.46699999999987085,
+              0.36790000000019063,
+              0.3632000000000062,
+              0.3913000000000011,
+              0.5210999999999331,
+              0.3706999999999425,
+              0.3634999999999309,
+              0.35760000000004766,
+              0.3646000000001095,
+              0.3569999999999709,
+              0.697800000000143,
+              0.8540000000000418
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 3.6055512754639896,
+              "rawLength": 3.6055512754639896,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.2047323153047658,
+              "deviationMax": 0.2276267050088836,
+              "endpointError": 0,
+              "groundTruthRmse": 0.2047323153047658,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.010020511367040942,
+              "length": 626.9406921460765,
+              "rawLength": 628.2467593889558,
+              "corner": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.04094646306095316,
+          "deviationMax": 0.2276267050088836,
+          "endpointError": 0,
+          "groundTruthRmse": 0.04094646306095316,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0020041022734081882,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "labeled": 5
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 129,
+          "sampledPoints": 321,
+          "outputPoints": 321,
+          "corners": 7,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 1.4327000000002954,
+          "metricsMs": 1.3010000000001583
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 3.6055512754639896,
+              "rawLength": 3.6055512754639896,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01715595771184714,
+              "deviationMax": 0.030765346680781576,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01715595771184714,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.00991909445649958,
+              "length": 628.1647439637989,
+              "rawLength": 628.2467593889558,
+              "corner": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.003431191542369428,
+          "deviationMax": 0.030765346680781576,
+          "endpointError": 0,
+          "groundTruthRmse": 0.003431191542369428,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.001983818891299916,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "labeled": 5
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 129,
+          "sampledPoints": 321,
+          "outputPoints": 321,
+          "corners": 7,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7686000000003332,
+          "metricsMs": 0.8976999999999862
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 3.6055512754639896,
+              "rawLength": 3.6055512754639896,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01655508843120562,
+              "deviationMax": 0.030765346680799267,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01655508843120562,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.009919054702061,
+              "length": 628.1672615763664,
+              "rawLength": 628.2467593889558,
+              "corner": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.0033110176862411237,
+          "deviationMax": 0.030765346680799267,
+          "endpointError": 0,
+          "groundTruthRmse": 0.0033110176862411237,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0019838109404122,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "labeled": 5
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 129,
+          "sampledPoints": 324,
+          "outputPoints": 324,
+          "corners": 7,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.5221000000003642,
+          "metricsMs": 0.36570000000006075
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 3.6055512754639896,
+              "rawLength": 3.6055512754639896,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": 0,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0,
+              "length": 0,
+              "rawLength": 0,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.01655508843120562,
+              "deviationMax": 0.030765346680799267,
+              "endpointError": 0,
+              "groundTruthRmse": 0.01655508843120562,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.009919054702061,
+              "length": 628.1672615763664,
+              "rawLength": 628.2467593889558,
+              "corner": {
+                "tp": 0,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": 0,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.0033110176862411237,
+          "deviationMax": 0.030765346680799267,
+          "endpointError": 0,
+          "groundTruthRmse": 0.0033110176862411237,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.0019838109404122,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "labeled": 5
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 129,
+          "sampledPoints": 324,
+          "outputPoints": 324,
+          "corners": 7,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.732800000000907,
+          "metricsMs": 0.7405999999998585
+        }
+      }
+    },
+    {
+      "name": "junction",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 1.7720999999999094,
+            "p95": 2.0812000000000808,
+            "max": 2.286299999999983,
+            "samples": [
+              1.9001000000000658,
+              1.6425000000001546,
+              1.8712000000000444,
+              1.5793999999998505,
+              1.9088999999999032,
+              1.7720999999999094,
+              1.580299999999852,
+              1.9204000000001997,
+              2.003099999999904,
+              2.286299999999983,
+              1.7197000000001026,
+              1.7043999999998505,
+              1.7967999999998483,
+              1.5907999999999447,
+              1.8956000000000586,
+              1.7014999999998963,
+              1.5960999999999785,
+              1.703800000000001,
+              1.8647000000000844,
+              2.0812000000000808
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.5313000000001011,
+            "p95": 0.7679000000000542,
+            "max": 1.0615999999999985,
+            "samples": [
+              0.6078999999999724,
+              0.521199999999908,
+              0.677199999999857,
+              0.5499999999999545,
+              0.5235000000000127,
+              0.5141000000000986,
+              0.5250999999998385,
+              0.5209999999999582,
+              0.5274999999999181,
+              0.5292000000001735,
+              0.6319999999998345,
+              0.5244000000000142,
+              0.5221999999998843,
+              0.5483999999999014,
+              0.6331000000000131,
+              0.7679000000000542,
+              0.6134999999999309,
+              1.0615999999999985,
+              0.6751999999999043,
+              0.5313000000001011
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.578899999999976,
+            "p95": 0.7681999999999789,
+            "max": 0.7798999999999978,
+            "samples": [
+              0.573799999999892,
+              0.7681999999999789,
+              0.6404999999999745,
+              0.6332999999999629,
+              0.6290999999998803,
+              0.7285000000001673,
+              0.5787000000000262,
+              0.578899999999976,
+              0.5461999999999989,
+              0.7798999999999978,
+              0.5780000000002019,
+              0.5226000000000113,
+              0.578899999999976,
+              0.6477999999999611,
+              0.6268999999999778,
+              0.5735999999999422,
+              0.6796999999999116,
+              0.5483999999999014,
+              0.5541999999998097,
+              0.6270999999999276
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.6046000000001186,
+            "p95": 0.8815000000001874,
+            "max": 0.929300000000012,
+            "samples": [
+              0.5850000000000364,
+              0.8815000000001874,
+              0.6159000000000106,
+              0.6140000000000327,
+              0.6552999999998974,
+              0.5877000000000407,
+              0.620200000000068,
+              0.6058000000000447,
+              0.929300000000012,
+              0.6096000000000004,
+              0.5928999999998723,
+              0.6078999999999724,
+              0.5821000000000822,
+              0.587500000000091,
+              0.6041999999999916,
+              0.6826000000000931,
+              0.5875999999998385,
+              0.6046000000001186,
+              0.5768000000000484,
+              0.5871999999999389
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.2931745400851243,
+              "deviationMax": 0.8987375619172272,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4292774364238011,
+              "rawGroundTruthRmse": 0.6032877215623986,
+              "roughness": 0.00555569654830285,
+              "length": 760.1894683836728,
+              "rawLength": 764.5893666084513,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.4037492946954234,
+              "deviationMax": 0.9662870545612628,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4048592934560771,
+              "rawGroundTruthRmse": 0.6514589981178299,
+              "roughness": 0.010346762331380602,
+              "length": 280.15586188075594,
+              "rawLength": 284.62286165243967,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.3484619173902739,
+          "deviationMax": 0.9662870545612628,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4170683649399391,
+          "rawGroundTruthRmse": 0.6273733598401143,
+          "roughness": 0.007951229439841726,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": 0.0634671283107831,
+          "amplitudeRatio": null,
+          "rawPoints": 212,
+          "sampledPoints": 528,
+          "outputPoints": 528,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8920000000000528,
+          "metricsMs": 0.7699999999999818
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.1920605411092468,
+              "deviationMax": 0.7540516376765137,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4684921393749336,
+              "rawGroundTruthRmse": 0.6032877215623986,
+              "roughness": 0.011390698053872116,
+              "length": 760.8765479967058,
+              "rawLength": 764.5893666084513,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.2959780657145639,
+              "deviationMax": 0.7984726579626602,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4645058798392144,
+              "rawGroundTruthRmse": 0.6514589981178299,
+              "roughness": 0.017122050940015232,
+              "length": 280.54880968471144,
+              "rawLength": 284.62286165243967,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.24401930341190536,
+          "deviationMax": 0.7984726579626602,
+          "endpointError": 0,
+          "groundTruthRmse": 0.466499009607074,
+          "rawGroundTruthRmse": 0.6273733598401143,
+          "roughness": 0.014256374496943674,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": 0.09191236060444274,
+          "amplitudeRatio": null,
+          "rawPoints": 212,
+          "sampledPoints": 528,
+          "outputPoints": 528,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.9882999999999811,
+          "metricsMs": 0.6086999999999989
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.19017067872513402,
+              "deviationMax": 0.7464654398133461,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4681291045213832,
+              "rawGroundTruthRmse": 0.6032877215623986,
+              "roughness": 0.01167702206278094,
+              "length": 760.8999589692993,
+              "rawLength": 764.5893666084513,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.2959780657145639,
+              "deviationMax": 0.7984726579626602,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4645058798392144,
+              "rawGroundTruthRmse": 0.6514589981178299,
+              "roughness": 0.017122050940015232,
+              "length": 280.54880968471144,
+              "rawLength": 284.62286165243967,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.24307437221984896,
+          "deviationMax": 0.7984726579626602,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4663174921802988,
+          "rawGroundTruthRmse": 0.6273733598401143,
+          "roughness": 0.014399536501398087,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": 0,
+          "amplitudeRatio": null,
+          "rawPoints": 212,
+          "sampledPoints": 529,
+          "outputPoints": 529,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8589999999999236,
+          "metricsMs": 0.8334999999999582
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.19017067872513402,
+              "deviationMax": 0.7464654398133461,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4681291045213832,
+              "rawGroundTruthRmse": 0.6032877215623986,
+              "roughness": 0.01167702206278094,
+              "length": 760.8999589692993,
+              "rawLength": 764.5893666084513,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            {
+              "deviationRms": 0.2959780657145639,
+              "deviationMax": 0.7984726579626602,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4645058798392144,
+              "rawGroundTruthRmse": 0.6514589981178299,
+              "roughness": 0.017122050940015232,
+              "length": 280.54880968471144,
+              "rawLength": 284.62286165243967,
+              "corner": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.24307437221984896,
+          "deviationMax": 0.7984726579626602,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4663174921802988,
+          "rawGroundTruthRmse": 0.6273733598401143,
+          "roughness": 0.014399536501398087,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 2
+          },
+          "junctionGap": 0,
+          "amplitudeRatio": null,
+          "rawPoints": 212,
+          "sampledPoints": 529,
+          "outputPoints": 529,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.7480000000000473,
+          "metricsMs": 0.6527000000000953
+        }
+      }
+    },
+    {
+      "name": "stress",
+      "parameters": {
+        "spacing": 2,
+        "strength": 1,
+        "windowSize": 11,
+        "maxDisplacement": 6,
+        "strawThreshold": 0.95,
+        "lineThreshold": 0.95,
+        "outlierSigma": 6,
+        "allowFlagged": false
+      },
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 57.70650000000023,
+            "p95": 71.16489999999976,
+            "max": 75.11819999999989,
+            "samples": [
+              60.549400000000105,
+              58.19540000000006,
+              59.20479999999998,
+              59.59159999999997,
+              58.824100000000044,
+              59.592699999999695,
+              75.11819999999989,
+              56.18069999999989,
+              57.242899999999736,
+              56.94250000000011,
+              57.70650000000023,
+              56.550700000000234,
+              71.16489999999976,
+              57.46299999999974,
+              58.39250000000038,
+              55.55450000000019,
+              55.40949999999975,
+              55.58120000000008,
+              56.0619999999999,
+              67.20769999999993
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 18.184099999999944,
+            "p95": 19.070999999999913,
+            "max": 19.86290000000008,
+            "samples": [
+              19.86290000000008,
+              16.9992000000002,
+              18.32549999999992,
+              18.89850000000024,
+              17.46210000000019,
+              18.006399999999758,
+              19.070999999999913,
+              17.95640000000003,
+              19.055899999999838,
+              18.603100000000268,
+              18.518999999999778,
+              17.982500000000073,
+              18.184099999999944,
+              17.491099999999733,
+              17.965700000000197,
+              18.21219999999994,
+              17.649399999999787,
+              18.575400000000172,
+              18.848500000000058,
+              17.618600000000242
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 18.04399999999987,
+            "p95": 19.1878999999999,
+            "max": 29.66730000000007,
+            "samples": [
+              17.61369999999988,
+              18.736499999999978,
+              29.66730000000007,
+              19.008899999999812,
+              18.64980000000014,
+              16.487299999999777,
+              18.144500000000335,
+              17.542899999999918,
+              17.333900000000085,
+              19.1878999999999,
+              17.69290000000001,
+              16.954199999999673,
+              17.935100000000148,
+              18.04399999999987,
+              17.11310000000003,
+              18.52350000000024,
+              18.238400000000183,
+              17.457600000000184,
+              18.54230000000007,
+              18.4399999999996
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 18.829400000000533,
+            "p95": 19.83109999999988,
+            "max": 25.957100000000082,
+            "samples": [
+              18.128400000000056,
+              19.09310000000005,
+              18.190300000000207,
+              19.126600000000053,
+              19.20759999999973,
+              18.626900000000205,
+              18.33259999999973,
+              18.687700000000405,
+              19.83109999999988,
+              17.402199999999993,
+              18.6579999999999,
+              25.957100000000082,
+              19.44459999999981,
+              19.155399999999645,
+              19.186899999999696,
+              18.75590000000011,
+              19.240899999999783,
+              18.100399999999354,
+              19.056400000000394,
+              18.829400000000533
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.39775097282250893,
+              "deviationMax": 1.0014054419351466,
+              "endpointError": 0,
+              "groundTruthRmse": 0.39775097282250893,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.03358122125931032,
+              "length": 1819.7088955695926,
+              "rawLength": 6618.371762433212,
+              "corner": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.39775097282250893,
+          "deviationMax": 1.0014054419351466,
+          "endpointError": 0,
+          "groundTruthRmse": 0.39775097282250893,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.03358122125931032,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 10000,
+          "sampledPoints": 3311,
+          "outputPoints": 3311,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 21.423099999999977,
+          "metricsMs": 16.730600000000095
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.4218863324541488,
+              "deviationMax": 1.036237960893847,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4218863324541488,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.06118411576387062,
+              "length": 1822.4043002006597,
+              "rawLength": 6618.371762433212,
+              "corner": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.4218863324541488,
+          "deviationMax": 1.036237960893847,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4218863324541488,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.06118411576387062,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 10000,
+          "sampledPoints": 3311,
+          "outputPoints": 3311,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 19.291099999999915,
+          "metricsMs": 15.395700000000033
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.4203710813429507,
+              "deviationMax": 1.0379799563838175,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4203710813429507,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.07589674249837292,
+              "length": 1825.4485027781236,
+              "rawLength": 6618.371762433212,
+              "corner": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.4203710813429507,
+          "deviationMax": 1.0379799563838175,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4203710813429507,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.07589674249837292,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 10000,
+          "sampledPoints": 3314,
+          "outputPoints": 3314,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 19.953899999999976,
+          "metricsMs": 16.395700000000033
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.4203710813429507,
+              "deviationMax": 1.0379799563838175,
+              "endpointError": 0,
+              "groundTruthRmse": 0.4203710813429507,
+              "rawGroundTruthRmse": 0,
+              "roughness": 0.07589674249837292,
+              "length": 1825.4485027781236,
+              "rawLength": 6618.371762433212,
+              "corner": {
+                "tp": 0,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0,
+                "recall": null,
+                "f1": 0
+              },
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            }
+          ],
+          "deviationRms": 0.4203710813429507,
+          "deviationMax": 1.0379799563838175,
+          "endpointError": 0,
+          "groundTruthRmse": 0.4203710813429507,
+          "rawGroundTruthRmse": 0,
+          "roughness": 0.07589674249837292,
+          "cornerDrift": null,
+          "cornerF1": 0,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "labeled": 1
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 10000,
+          "sampledPoints": 3314,
+          "outputPoints": 3314,
+          "corners": 6,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 60.878799999999956,
+          "metricsMs": 14.87019999999984
+        }
+      }
+    },
+    {
+      "name": "runtime-100",
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 0.9457000000002154,
+            "p95": 1.3154999999997017,
+            "max": 1.374599999999191,
+            "samples": [
+              0.8896999999997206,
+              0.8531999999995605,
+              0.8545000000003711,
+              1.208199999999124,
+              0.868199999999888,
+              0.8683000000000902,
+              0.8577999999997701,
+              1.230199999999968,
+              0.9457000000002154,
+              1.0565999999998894,
+              1.0322999999998501,
+              1.3154999999997017,
+              0.9736000000002605,
+              0.8733999999994921,
+              0.8684000000002925,
+              1.374599999999191,
+              1.01299999999992,
+              0.957300000000032,
+              0.8442999999997483,
+              1.1454000000003361
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.2948999999998705,
+            "p95": 0.5189000000000306,
+            "max": 0.5222999999996318,
+            "samples": [
+              0.2948999999998705,
+              0.36089999999967404,
+              0.29689999999936845,
+              0.32960000000002765,
+              0.29179999999996653,
+              0.2887000000000626,
+              0.2892999999994572,
+              0.5222999999996318,
+              0.2996000000002823,
+              0.3081999999994878,
+              0.3226999999997133,
+              0.2878000000000611,
+              0.31420000000071013,
+              0.28690000000005966,
+              0.2842000000000553,
+              0.28690000000005966,
+              0.3568999999997686,
+              0.28319999999985157,
+              0.28039999999964493,
+              0.5189000000000306
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.31640000000061264,
+            "p95": 0.3838999999998123,
+            "max": 0.724699999999757,
+            "samples": [
+              0.29030000000057044,
+              0.3179999999993015,
+              0.32129999999961,
+              0.3139000000001033,
+              0.31899999999950523,
+              0.31640000000061264,
+              0.28540000000066357,
+              0.2786000000005515,
+              0.724699999999757,
+              0.36189999999987776,
+              0.34950000000026193,
+              0.3522999999995591,
+              0.30789999999979045,
+              0.3838999999998123,
+              0.36120000000028085,
+              0.2897000000002663,
+              0.30050000000028376,
+              0.2874000000001615,
+              0.32769999999982247,
+              0.2921999999998661
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.2952999999997701,
+            "p95": 0.34279999999944266,
+            "max": 0.41409999999996217,
+            "samples": [
+              0.280800000000454,
+              0.27960000000075524,
+              0.28510000000005675,
+              0.28289999999924476,
+              0.3065999999998894,
+              0.283900000000358,
+              0.2844999999997526,
+              0.2860000000000582,
+              0.2952999999997701,
+              0.291599999999562,
+              0.41409999999996217,
+              0.33259999999972933,
+              0.3338999999996304,
+              0.3139000000001033,
+              0.3360000000002401,
+              0.3136999999996988,
+              0.2919000000001688,
+              0.34279999999944266,
+              0.3161000000000058,
+              0.3099999999994907
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.060964672612535985,
+              "deviationMax": 0.11532877687390827,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002474755714762583,
+              "length": 864.6463227266624,
+              "rawLength": 864.8076295597485,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.060964672612535985,
+          "deviationMax": 0.11532877687390827,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002474755714762583,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.2885000000005675,
+          "metricsMs": 0.1995999999999185
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.011222869447853605,
+              "deviationMax": 0.027722809459293507,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002475433433907377,
+              "length": 864.7863241384771,
+              "rawLength": 864.8076295597485,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.011222869447853605,
+          "deviationMax": 0.027722809459293507,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002475433433907377,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.2907999999997628,
+          "metricsMs": 0.46959999999944557
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.011222869447853605,
+              "deviationMax": 0.027722809459293507,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002475433433907377,
+              "length": 864.7863241384771,
+              "rawLength": 864.8076295597485,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.011222869447853605,
+          "deviationMax": 0.027722809459293507,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002475433433907377,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.29020000000036816,
+          "metricsMs": 0.17299999999977445
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.011222869447853605,
+              "deviationMax": 0.027722809459293507,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002475433433907377,
+              "length": 864.7863241384771,
+              "rawLength": 864.8076295597485,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.011222869447853605,
+          "deviationMax": 0.027722809459293507,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002475433433907377,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.8773000000010143,
+          "metricsMs": 0.17709999999988213
+        }
+      }
+    },
+    {
+      "name": "runtime-500",
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 2.5029999999997017,
+            "p95": 2.736300000000483,
+            "max": 3.109299999999166,
+            "samples": [
+              2.215400000000045,
+              2.3456999999998516,
+              2.6900000000005093,
+              2.1896999999999025,
+              2.5844999999999345,
+              2.736300000000483,
+              2.595900000000256,
+              2.415000000000873,
+              2.5029999999997017,
+              3.109299999999166,
+              2.636199999999917,
+              2.683100000000195,
+              2.501600000000508,
+              2.17870000000039,
+              2.7170999999998457,
+              2.5255999999999403,
+              2.3567999999995664,
+              2.323899999999412,
+              2.5521000000007916,
+              2.2213000000001557
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 0.8070000000006985,
+            "p95": 0.9886999999998807,
+            "max": 1.1954999999998108,
+            "samples": [
+              0.7803999999996449,
+              0.8912000000000262,
+              0.8578999999999724,
+              0.8434999999999491,
+              0.8288000000002285,
+              0.7660999999998239,
+              1.1954999999998108,
+              0.8070000000006985,
+              0.8767000000007101,
+              0.7694000000001324,
+              0.9057000000002517,
+              0.7491999999992913,
+              0.7476000000006024,
+              0.75420000000031,
+              0.9886999999998807,
+              0.903400000000147,
+              0.7561000000005151,
+              0.7545000000000073,
+              0.7532000000001062,
+              0.9075999999995474
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 0.765400000000227,
+            "p95": 0.9673000000002503,
+            "max": 1.0963000000001557,
+            "samples": [
+              1.0963000000001557,
+              0.765400000000227,
+              0.9673000000002503,
+              0.8331000000007407,
+              0.866399999999885,
+              0.8912000000000262,
+              0.7172999999993408,
+              0.7709999999997308,
+              0.7173000000002503,
+              0.907999999999447,
+              0.7143999999998414,
+              0.6992000000000189,
+              0.7141999999994368,
+              0.7127000000000407,
+              0.9029000000000451,
+              0.8247999999994136,
+              0.7350000000005821,
+              0.7300000000004729,
+              0.8775999999998021,
+              0.7235000000000582
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 0.7726000000002387,
+            "p95": 1.0430999999998676,
+            "max": 1.2298999999993612,
+            "samples": [
+              1.2298999999993612,
+              0.8864999999996144,
+              0.8545000000003711,
+              0.7557999999999083,
+              0.9112000000004628,
+              0.7393999999994776,
+              0.7331000000003769,
+              0.8233000000000175,
+              1.0430999999998676,
+              0.7433000000000902,
+              0.7332000000005792,
+              0.7250999999996566,
+              0.7452000000002954,
+              0.8557000000000698,
+              0.7726000000002387,
+              0.7762999999995372,
+              0.7363999999997759,
+              0.9886999999998807,
+              0.7439000000003944,
+              0.977100000000064
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.058470875364348404,
+              "deviationMax": 0.09311816170093665,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024808107271449176,
+              "length": 864.6853243483828,
+              "rawLength": 864.8273066097082,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.058470875364348404,
+          "deviationMax": 0.09311816170093665,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024808107271449176,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 500,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7528000000002066,
+          "metricsMs": 0.32070000000021537
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0012654281219727835,
+              "deviationMax": 0.003228266032196324,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024780904000291097,
+              "length": 864.825307693266,
+              "rawLength": 864.8273066097082,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0012654281219727835,
+          "deviationMax": 0.003228266032196324,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024780904000291097,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 500,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 1.1808000000000902,
+          "metricsMs": 0.3063000000001921
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0012654281219727835,
+              "deviationMax": 0.003228266032196324,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024780904000291097,
+              "length": 864.825307693266,
+              "rawLength": 864.8273066097082,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0012654281219727835,
+          "deviationMax": 0.003228266032196324,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024780904000291097,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 500,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 0.7286000000003696,
+          "metricsMs": 0.3018000000001848
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0012654281219727835,
+              "deviationMax": 0.003228266032196324,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024780904000291097,
+              "length": 864.825307693266,
+              "rawLength": 864.8273066097082,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0012654281219727835,
+          "deviationMax": 0.003228266032196324,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024780904000291097,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 500,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.6757000000006883,
+          "metricsMs": 0.3011999999998807
+        }
+      }
+    },
+    {
+      "name": "runtime-2000",
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 8.54320000000007,
+            "p95": 9.711699999999837,
+            "max": 10.174599999999373,
+            "samples": [
+              8.696400000000722,
+              7.826100000000224,
+              9.66229999999996,
+              8.767700000000332,
+              8.571799999999712,
+              10.174599999999373,
+              9.248899999999594,
+              8.145100000000639,
+              9.711699999999837,
+              9.3141999999998,
+              8.702699999999822,
+              7.9935999999997875,
+              7.925399999999172,
+              8.54320000000007,
+              8.142300000000432,
+              8.647100000000137,
+              8.091699999999946,
+              8.206100000000333,
+              8.495200000000295,
+              7.970000000000255
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 2.71979999999985,
+            "p95": 3.0289999999995416,
+            "max": 3.1854000000002998,
+            "samples": [
+              2.71979999999985,
+              3.0289999999995416,
+              2.758600000000115,
+              2.858999999999469,
+              2.3140999999995984,
+              2.7559000000001106,
+              2.706300000000738,
+              2.619400000000496,
+              2.3473000000003594,
+              2.7148999999999432,
+              2.8802999999998065,
+              2.578599999999824,
+              2.988199999999779,
+              2.361200000000281,
+              3.1854000000002998,
+              2.5784999999996217,
+              2.8523999999997613,
+              2.8418000000001484,
+              2.552500000000691,
+              3.00879999999961
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 2.602199999999357,
+            "p95": 3.063299999999799,
+            "max": 3.2961000000004788,
+            "samples": [
+              2.5115999999998166,
+              2.778599999999642,
+              2.5596000000005006,
+              3.2961000000004788,
+              2.331699999999728,
+              2.7968000000000757,
+              2.491899999999987,
+              2.6400000000003274,
+              2.723899999999958,
+              2.7056000000002314,
+              2.530000000000655,
+              2.6019999999998618,
+              2.602199999999357,
+              2.27179999999953,
+              2.6556000000000495,
+              3.063299999999799,
+              2.8896999999997206,
+              2.70220000000063,
+              2.4682000000002517,
+              2.5814000000000306
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 2.590299999999843,
+            "p95": 2.73490000000038,
+            "max": 2.755000000000109,
+            "samples": [
+              2.314499999999498,
+              2.5614999999997963,
+              2.56919999999991,
+              2.615799999999581,
+              2.493899999999485,
+              2.727400000000671,
+              2.6747999999997774,
+              2.695699999999306,
+              2.716099999999642,
+              2.4950999999991836,
+              2.755000000000109,
+              2.7143999999998414,
+              2.5875999999998385,
+              2.691200000000208,
+              2.287000000000262,
+              2.524500000000444,
+              2.590299999999843,
+              2.6773000000002867,
+              2.2798000000002503,
+              2.73490000000038
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0.05879468040506297,
+              "deviationMax": 0.09225254385944956,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024812794850986235,
+              "length": 864.6868316895025,
+              "rawLength": 864.8280626879322,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.05879468040506297,
+          "deviationMax": 0.09225254385944956,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024812794850986235,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 2000,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.5326999999997497,
+          "metricsMs": 0.8090000000001965
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0010082203101115313,
+              "deviationMax": 0.0023616916395830054,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002478572198202072,
+              "length": 864.8268172212569,
+              "rawLength": 864.8280626879322,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0010082203101115313,
+          "deviationMax": 0.0023616916395830054,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002478572198202072,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 2000,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 2.883100000000013,
+          "metricsMs": 0.8975999999993292
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0010082203101115313,
+              "deviationMax": 0.0023616916395830054,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002478572198202072,
+              "length": 864.8268172212569,
+              "rawLength": 864.8280626879322,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0010082203101115313,
+          "deviationMax": 0.0023616916395830054,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002478572198202072,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 2000,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 3.128899999999703,
+          "metricsMs": 0.8698000000003958
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0.0010082203101115313,
+              "deviationMax": 0.0023616916395830054,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.002478572198202072,
+              "length": 864.8268172212569,
+              "rawLength": 864.8280626879322,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0.0010082203101115313,
+          "deviationMax": 0.0023616916395830054,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.002478572198202072,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 2000,
+          "sampledPoints": 434,
+          "outputPoints": 434,
+          "corners": 0,
+          "fallbackCount": 0,
+          "flags": 0,
+          "pipelineMs": 8.595099999999547,
+          "metricsMs": 0.8377000000000407
+        }
+      }
+    },
+    {
+      "name": "runtime-100000",
+      "timing": {
+        "methods": {
+          "auto": {
+            "iterations": 20,
+            "p50": 356.35200000000077,
+            "p95": 399.64420000000064,
+            "max": 405.41269999999895,
+            "samples": [
+              377.7595999999994,
+              398.6769000000004,
+              330.7393000000002,
+              339.15189999999984,
+              389.52030000000013,
+              395.2595999999994,
+              342.1448999999993,
+              338.2926000000007,
+              358.7975000000006,
+              399.64420000000064,
+              331.2405999999992,
+              356.35200000000077,
+              370.9490000000005,
+              397.1848999999984,
+              345.2312000000002,
+              339.2373000000007,
+              394.3798000000006,
+              405.41269999999895,
+              344.5613000000012,
+              351.7615999999998
+            ]
+          },
+          "ma": {
+            "iterations": 20,
+            "p50": 111.65159999999923,
+            "p95": 136.6165000000001,
+            "max": 137.1724000000013,
+            "samples": [
+              109.7416000000012,
+              137.1724000000013,
+              136.6165000000001,
+              111.19080000000031,
+              111.68109999999979,
+              111.65159999999923,
+              123.95740000000114,
+              107.58989999999903,
+              128.685300000001,
+              115.30179999999928,
+              111.5601999999999,
+              109.98649999999907,
+              114.96579999999994,
+              121.72190000000046,
+              107.27670000000035,
+              131.82870000000003,
+              108.60080000000016,
+              109.47719999999936,
+              107.00820000000022,
+              125.21320000000014
+            ]
+          },
+          "sg": {
+            "iterations": 20,
+            "p50": 114.20079999999871,
+            "p95": 150.3107999999993,
+            "max": 154.4932000000008,
+            "samples": [
+              133.6179000000011,
+              110.52300000000105,
+              114.20079999999871,
+              121.3086000000003,
+              150.3107999999993,
+              108.42290000000139,
+              108.89359999999942,
+              118.34729999999763,
+              154.4932000000008,
+              109.09629999999743,
+              106.18019999999888,
+              117.42250000000058,
+              138.13100000000122,
+              117.32779999999912,
+              107.76800000000003,
+              111.09720000000016,
+              144.7996000000021,
+              107.68149999999878,
+              110.65160000000105,
+              126.93469999999797
+            ]
+          },
+          "hybrid": {
+            "iterations": 20,
+            "p50": 111.64040000000023,
+            "p95": 134.9161000000022,
+            "max": 171.17280000000028,
+            "samples": [
+              111.64040000000023,
+              123.38390000000072,
+              109.44150000000081,
+              171.17280000000028,
+              113.77370000000155,
+              109.6140000000014,
+              106.79550000000017,
+              111.94640000000072,
+              125.11049999999886,
+              105.2536,
+              134.9161000000022,
+              114.27590000000055,
+              110.31960000000254,
+              108.85549999999785,
+              124.42699999999968,
+              108.4984000000004,
+              108.91159999999945,
+              133.00790000000052,
+              133.3686000000016,
+              111.16570000000138
+            ]
+          }
+        },
+        "excludes": "metrics, render, worker transfer; pipeline includes diagnostic ShortStraw for all methods",
+        "parameters": {
+          "spacing": 2,
+          "strength": 1,
+          "windowSize": 11,
+          "maxDisplacement": 6,
+          "strawThreshold": 0.95,
+          "lineThreshold": 0.95,
+          "outlierSigma": 6,
+          "allowFlagged": false
+        }
+      },
+      "methods": {
+        "ma": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024790092836694784,
+              "length": 864.8281129120169,
+              "rawLength": 864.8281129120169,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024790092836694784,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100000,
+          "sampledPoints": 100000,
+          "outputPoints": 100000,
+          "corners": 0,
+          "fallbackCount": 1,
+          "flags": 0,
+          "pipelineMs": 107.9623999999967,
+          "metricsMs": 77.33250000000044
+        },
+        "sg": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024790092836694784,
+              "length": 864.8281129120169,
+              "rawLength": 864.8281129120169,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024790092836694784,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100000,
+          "sampledPoints": 100000,
+          "outputPoints": 100000,
+          "corners": 0,
+          "fallbackCount": 1,
+          "flags": 0,
+          "pipelineMs": 112.52620000000024,
+          "metricsMs": 164.45820000000094
+        },
+        "hybrid": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024790092836694784,
+              "length": 864.8281129120169,
+              "rawLength": 864.8281129120169,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024790092836694784,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100000,
+          "sampledPoints": 100000,
+          "outputPoints": 100000,
+          "corners": 0,
+          "fallbackCount": 1,
+          "flags": 0,
+          "pipelineMs": 110.25600000000122,
+          "metricsMs": 73.11779999999999
+        },
+        "auto": {
+          "perStroke": [
+            {
+              "deviationRms": 0,
+              "deviationMax": 0,
+              "endpointError": 0,
+              "groundTruthRmse": null,
+              "rawGroundTruthRmse": null,
+              "roughness": 0.0024790092836694784,
+              "length": 864.8281129120169,
+              "rawLength": 864.8281129120169,
+              "corner": null,
+              "cornerDrift": null,
+              "amplitudeRatio": null,
+              "closedGap": null,
+              "outlier": null
+            }
+          ],
+          "deviationRms": 0,
+          "deviationMax": 0,
+          "endpointError": 0,
+          "groundTruthRmse": null,
+          "rawGroundTruthRmse": null,
+          "roughness": 0.0024790092836694784,
+          "cornerDrift": null,
+          "cornerF1": null,
+          "cornerCounts": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "labeled": 0
+          },
+          "junctionGap": null,
+          "amplitudeRatio": null,
+          "rawPoints": 100000,
+          "sampledPoints": 100000,
+          "outputPoints": 100000,
+          "corners": 0,
+          "fallbackCount": 1,
+          "flags": 0,
+          "pipelineMs": 332.9549999999981,
+          "metricsMs": 70.36040000000139
+        }
+      }
+    }
+  ],
+  "heapUsedBytesAfter": 219234416
+}

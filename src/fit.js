@@ -1,0 +1,134 @@
+import { validatePoints, distance, segmentDistance } from './geometry.js';
+
+export const GEOMETRY_LABELS = ['circle', 'triangle', 'square', 'hexagon', 'octagon', 'line', 'zigzag', 'star', 'diamond'];
+
+function requirePoints(points) {
+  validatePoints(points);
+  if (!points.length) throw new Error('Cần ít nhất một điểm.');
+}
+
+function bbox(points) {
+  return points.reduce((b, p) => ({
+    minX: Math.min(b.minX, p.x),
+    minY: Math.min(b.minY, p.y),
+    maxX: Math.max(b.maxX, p.x),
+    maxY: Math.max(b.maxY, p.y),
+  }), { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+}
+
+export function rdpSimplify(points, eps = 3) {
+  if (points.length < 3) return points.map(p => ({ x: p.x, y: p.y }));
+  const keep = new Set([0, points.length - 1]);
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    if (b - a < 2) continue;
+    let best = -1, bestDist = -1;
+    for (let i = a + 1; i < b; i++) {
+      const d = segmentDistance(points[i], points[a], points[b]);
+      if (d > bestDist) { bestDist = d; best = i; }
+    }
+    if (bestDist > eps && best > a) {
+      keep.add(best);
+      stack.push([a, best], [best, b]);
+    }
+  }
+  return [...keep].sort((a, b) => a - b).map(i => ({ x: points[i].x, y: points[i].y }));
+}
+
+function mergeCornerVertices(points, corners, tol) {
+  const v = [];
+  for (const i of corners) {
+    if (!v.length || distance(points[i], v.at(-1)) > tol) {
+      v.push({ x: points[i].x, y: points[i].y });
+    }
+  }
+  if (v.length > 2 && distance(v[0], v.at(-1)) <= tol) v.pop();
+  return v;
+}
+
+/**
+ * V7 · Kiệt. Dựng hình sạch từ chuỗi điểm đã làm mượt (M3), các góc ShortStraw và nhãn lớp.
+ * - Vật thể (ngoài GEOMETRY_LABELS): khung bao { type: 'object', label, x, y, width, height }.
+ * - Hình tròn: trọng tâm (mean x, y) và bán kính trung bình tới các điểm.
+ * - Đường thẳng: đoạn thẳng nối đầu/cuối.
+ * - Đa giác: lấy từ corners (gộp đỉnh trùng <= max(10, 5% đường chéo khung bao)), fallback RDP nếu thiếu góc.
+ * - Đường tự do / zigzag: path dùng lệnh tuyệt đối M, L (để V13 kéo thả/co giãn biến đổi được).
+ */
+export function fitShape(points, corners, label) {
+  requirePoints(points);
+  if (!Array.isArray(corners) || corners.some(i => !Number.isInteger(i) || !points[i])) {
+    throw new Error('corners phải là chỉ số hợp lệ vào points.');
+  }
+  if (typeof label !== 'string' || !label) throw new Error('label phải là chuỗi khác rỗng.');
+
+  const b = bbox(points);
+  const diag = Math.hypot(b.maxX - b.minX, b.maxY - b.minY);
+
+  if (!GEOMETRY_LABELS.includes(label)) {
+    return { type: 'object', label, x: b.minX, y: b.minY, width: b.maxX - b.minX, height: b.maxY - b.minY };
+  }
+
+  if (label === 'circle') {
+    let cx = 0, cy = 0;
+    for (const p of points) { cx += p.x; cy += p.y; }
+    cx /= points.length;
+    cy /= points.length;
+    const meanR = points.reduce((sum, p) => sum + Math.hypot(p.x - cx, p.y - cy), 0) / points.length;
+    return { type: 'circle', cx, cy, r: Math.max(meanR, 1) };
+  }
+
+  if (label === 'line') {
+    const a = points[0], z = points.at(-1);
+    return { type: 'path', d: `M ${a.x} ${a.y} L ${z.x} ${z.y}` };
+  }
+
+  if (label !== 'zigzag') {
+    const tol = Math.max(10, 0.05 * diag);
+    let vertices = corners.length >= 3 ? mergeCornerVertices(points, corners, tol) : [];
+    if (vertices.length < 3 && points.length >= 3) {
+      const simplified = rdpSimplify(points, Math.max(4, 0.04 * diag));
+      if (simplified.length > 2 && distance(simplified[0], simplified.at(-1)) <= tol) simplified.pop();
+      if (simplified.length >= 3) vertices = simplified;
+    }
+    if (vertices.length >= 3) return { type: 'polygon', points: vertices };
+  }
+
+  const simplified = points.length > 3 ? rdpSimplify(points, Math.max(2, 0.015 * diag)) : points;
+  return { type: 'path', d: simplified.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') };
+}
+
+const STYLE = 'fill="none" stroke="black" stroke-width="2"';
+
+/**
+ * V8 · Kiệt. Xuất đúng một phần tử SVG cho một hình sạch (không bọc <svg>).
+ */
+export function shapeToSvg(shape) {
+  switch (shape?.type) {
+    case 'polygon': return `<polygon points="${shape.points.map(p => `${p.x},${p.y}`).join(' ')}" ${STYLE}/>`;
+    case 'circle': return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" ${STYLE}/>`;
+    case 'path': return `<path d="${shape.d}" ${STYLE}/>`;
+    case 'object':
+      if (!/^[a-z0-9_-]+$/.test(shape.label)) throw new Error('Nhãn vật thể chỉ gồm a-z, 0-9, _ và -.');
+      return `<image href="assets/objects/${shape.label}.svg" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}"/>`;
+    default: throw new Error('Shape không hợp lệ.');
+  }
+}
+
+/**
+ * Xuất toàn bộ danh sách hình sạch (và nét chưa thay thế) thành tài liệu SVG hoàn chỉnh.
+ */
+export function exportDrawingToSvg(shapes, width = 1000, height = 600) {
+  if (!Array.isArray(shapes)) throw new Error('shapes phải là mảng.');
+  const elements = shapes.map(shapeToSvg).join('\n  ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">\n  ${elements}\n</svg>`;
+}
+
+/**
+ * Đếm số phần tử hình học trong chuỗi SVG (phục vụ kiểm tra V8: xuất rồi đọc lại ra đúng số hình).
+ */
+export function countSvgShapes(svgText) {
+  if (typeof svgText !== 'string') return 0;
+  const matches = svgText.match(/<(polygon|circle|path|image)\b[^>]*\/?>/g);
+  return matches ? matches.length : 0;
+}
