@@ -4,6 +4,7 @@ import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass } 
 import { exportDrawingToSvg } from './fit.js';
 import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath } from './editor.js';
 import { canvasViewport, canvasCoordinates, CANVAS_COLORS } from './view.js';
+import { serializeDrawing, parseDrawing, createSessionStats } from './session.js';
 
 const LABEL_VI = {
   circle: 'Hình tròn',
@@ -44,6 +45,7 @@ export function initDrawMode() {
   let dragState = null; // { mode: 'move'|'resize', shapeId, handleId, startPt, startBox, originalShape, snapshot }
   let theme = 'dark';
   const imageCache = new Map();
+  const stats = createSessionStats();
 
   const snapshot = () => ({
     strokes: structuredClone(strokes),
@@ -347,6 +349,7 @@ export function initDrawMode() {
 
   function acceptCandidate(label) {
     if (!activeGroup) return;
+    stats.accept(activeGroup.candidates.findIndex(c => c.label === label));
     pushHistory();
     const { group, corners } = activeGroup;
     const shape = fitShape(group.points, corners, label);
@@ -426,11 +429,8 @@ export function initDrawMode() {
       return;
     }
 
-    // Pen mode: drawing a new stroke dismisses any prior unaccepted suggestion if user skipped
-    if (activeGroup) {
-      dismissedGroupKey = activeGroup.key;
-      previewShape = null;
-    }
+    // Bút: vẽ nét mới không phải Bỏ qua; gợi ý được tính lại khi nhả chuột (finishPointer).
+    previewShape = null;
     selectedShapeId = null;
     activePointer = event.pointerId;
     startTime = event.timeStamp;
@@ -494,6 +494,7 @@ export function initDrawMode() {
       if (event.type !== 'pointercancel') draft.push(getCoords(event));
       const raw = draft;
       draft = null;
+      const releasedAt = performance.now();
       pushHistory();
       const id = `draw-${Date.now()}-${strokes.length}`;
       const stroke = { id, points: raw, capture: captureMeta, anchors: [] };
@@ -502,6 +503,7 @@ export function initDrawMode() {
       // Allow grouping when user continues drawing the same shape
       dismissedGroupKey = null;
       computeActiveSuggestions();
+      stats.stroke(performance.now() - releasedAt, Boolean(activeGroup));
       const top = activeGroup?.candidates?.[0];
       setStatus(`Đã làm mượt M3 (${m3.detected.length} góc)${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
       updateButtons();
@@ -520,6 +522,7 @@ export function initDrawMode() {
 
   $('draw-skip').onclick = () => {
     if (!activeGroup) return;
+    stats.skip();
     dismissedGroupKey = activeGroup.key;
     activeGroup = null;
     previewShape = null;
@@ -530,6 +533,7 @@ export function initDrawMode() {
 
   $('draw-undo').onclick = () => {
     if (!history.length) return;
+    stats.undo();
     const prev = history.pop();
     strokes = prev.strokes;
     shapes = prev.shapes;
@@ -593,44 +597,49 @@ export function initDrawMode() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  $('draw-export-svg').onclick = () => {
+  $('draw-export-svg').onclick = async () => {
     const strokePaths = strokes
       .filter(s => s.m3.output.length >= 2)
       .map(s => ({ type: 'path', d: s.m3.output.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') }));
     const allShapes = [...shapes.map(s => s.shape), ...strokePaths];
     if (!allShapes.length) return;
-    const svg = exportDrawingToSvg(allShapes, 1000, 600);
-    downloadBlob('smartsketch-drawing.svg', svg, 'image/svg+xml');
-    setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3).`);
+    try {
+      // Nhúng ảnh vật thể dưới dạng data URI để tệp SVG tự chứa, mở ở đâu cũng thấy.
+      const uris = {};
+      for (const label of new Set(allShapes.filter(s => s.type === 'object').map(s => s.label))) {
+        const res = await fetch(`assets/objects/${label}.svg`);
+        if (!res.ok) throw new Error(`không tải được ảnh vật thể ${label}`);
+        uris[label] = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(await res.text())}`;
+      }
+      const svg = exportDrawingToSvg(allShapes, 1000, 600, label => uris[label]);
+      downloadBlob('smartsketch-drawing.svg', svg, 'image/svg+xml');
+      setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3).`);
+    } catch (err) {
+      setStatus(`Không xuất được SVG: ${err.message}`);
+    }
+  };
+
+  $('draw-export-stats').onclick = () => {
+    downloadBlob('smartsketch-session-stats.json', JSON.stringify(stats.summary(), null, 2), 'application/json');
+    setStatus('Đã tải thống kê phiên (E5).');
   };
 
   $('draw-save-json').onclick = () => {
-    const rawStrokes = [
-      ...shapes.flatMap(s => s.sourceStrokes || []),
-      ...strokes,
-    ].map(s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}) }));
-    const payload = {
-      version: 1,
-      canvas: { width: 1000, height: 600 },
-      title: 'Bản vẽ Smart Sketch',
-      strokes: rawStrokes,
-      shapes: shapes.map(({ id, label, shape }) => ({ id, label, shape })),
-    };
-    downloadBlob('smartsketch-draw.json', JSON.stringify(payload, null, 2), 'application/json');
+    downloadBlob('smartsketch-draw.json', JSON.stringify(serializeDrawing(strokes, shapes), null, 2), 'application/json');
   };
 
   $('draw-open-json').onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
     try {
-      const data = JSON.parse(await file.text());
-      if (data?.version !== 1 || !Array.isArray(data.strokes)) throw new Error('JSON bản vẽ không hợp lệ.');
+      // Kiểm tra và xử lý xong toàn bộ trước khi thay trạng thái hiện tại.
+      const parsed = parseDrawing(JSON.parse(await file.text()));
+      const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid') });
+      const nextStrokes = parsed.strokes.map(toStroke);
+      const nextShapes = parsed.shapes.map(({ sourceStrokes, ...rest }) => ({ ...rest, ...(sourceStrokes ? { sourceStrokes: sourceStrokes.map(toStroke) } : {}) }));
       pushHistory();
-      shapes = Array.isArray(data.shapes) ? data.shapes : [];
-      strokes = data.strokes.map((s, i) => {
-        const stroke = { id: s.id || `imp-${i}`, points: s.points, capture: s.capture, anchors: s.anchors ?? [] };
-        return { id: stroke.id, raw: s.points, capture: s.capture, m3: processStroke(stroke, 'hybrid') };
-      });
+      shapes = nextShapes;
+      strokes = nextStrokes;
       selectedShapeId = null;
       dismissedGroupKey = null;
       computeActiveSuggestions();

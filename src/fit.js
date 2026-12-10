@@ -103,14 +103,14 @@ const STYLE = 'fill="none" stroke="black" stroke-width="2"';
 /**
  * V8 · Kiệt. Xuất đúng một phần tử SVG cho một hình sạch (không bọc <svg>).
  */
-export function shapeToSvg(shape) {
+export function shapeToSvg(shape, hrefBase = 'assets/objects/') {
   switch (shape?.type) {
     case 'polygon': return `<polygon points="${shape.points.map(p => `${p.x},${p.y}`).join(' ')}" ${STYLE}/>`;
     case 'circle': return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" ${STYLE}/>`;
     case 'path': return `<path d="${shape.d}" ${STYLE}/>`;
     case 'object':
       if (!/^[a-z0-9_-]+$/.test(shape.label)) throw new Error('Nhãn vật thể chỉ gồm a-z, 0-9, _ và -.');
-      return `<image href="assets/objects/${shape.label}.svg" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}"/>`;
+      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}"/>`;
     default: throw new Error('Shape không hợp lệ.');
   }
 }
@@ -118,9 +118,9 @@ export function shapeToSvg(shape) {
 /**
  * Xuất toàn bộ danh sách hình sạch (và nét chưa thay thế) thành tài liệu SVG hoàn chỉnh.
  */
-export function exportDrawingToSvg(shapes, width = 1000, height = 600) {
+export function exportDrawingToSvg(shapes, width = 1000, height = 600, hrefBase = 'assets/objects/') {
   if (!Array.isArray(shapes)) throw new Error('shapes phải là mảng.');
-  const elements = shapes.map(shapeToSvg).join('\n  ');
+  const elements = shapes.map(s => shapeToSvg(s, hrefBase)).join('\n  ');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">\n  ${elements}\n</svg>`;
 }
 

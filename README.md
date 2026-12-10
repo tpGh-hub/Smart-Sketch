@@ -29,6 +29,12 @@ npm.cmd run eval:e3       # E3: Đánh giá $P (top-1/3/5, ma trận nhầm lẫ
 npm.cmd run eval:e4       # E4: Đánh giá groupStrokes trên kịch bản hai hình liên tiếp
 ```
 
+Script bổ sung: `node scripts/eval_e3_app.mjs` (E3 theo cấu hình của ứng dụng trên nét chuột thật, cần `data/mouse_drawings_dataset.json`), `python experiments/dump_b5_cases.py` rồi `node scripts/eval_e1_b5_js.mjs` (M1/M2/M3 trên nét chữ V của B5), `node scripts/demo_triangle.mjs` (ví dụ minh họa $P và dựng hình).
+
+### Thống kê cho E5 (luồng sử dụng)
+
+Trên giao diện Vẽ, nút **Thống kê E5** tải `smartsketch-session-stats.json`: số nét, số lần có gợi ý, số lần chọn (và thứ hạng ứng viên được chọn), số lần chọn ngay gợi ý đầu, số lần Bỏ qua, số lần hoàn tác, và thời gian từ lúc nhả chuột đến lúc gợi ý được tính xong (ms). Bộ đếm tính từ lúc mở trang; tải lại trang thì đếm lại từ đầu. Bộ đếm nằm ở `src/session.js`.
+
 ### Script Python cho E1 / E2 (`V6`, `V11`, `B9`)
 
 ```powershell
