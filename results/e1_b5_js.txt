@@ -1,0 +1,5 @@
+﻿Góc đỉnh chuẩn: 90.00°
+raw      lệch góc 6.69°
+ma       RMSE 2.053  lệch góc 3.12°  góc phát hiện 7  lùi về thô: không
+sg       RMSE 2.586  lệch góc 8.10°  góc phát hiện 7  lùi về thô: không
+hybrid   RMSE 2.631  lệch góc 12.71°  góc phát hiện 7  lùi về thô: không

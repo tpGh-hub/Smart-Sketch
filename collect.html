@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang thu thập nét chuột thật (V9) cho bộ dữ liệu SmartSketch.">
+  <title>SmartSketch · Thu thập nét chuột (V9)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/collect.js"></script>
+</head>
+<body data-draw-theme="dark">
+  <a class="skip" href="#collect-workspace">Đến vùng thu nét</a>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S<span>∿</span></span>
+      <div><strong>SmartSketch · Thu nét chuột (V9)</strong><small>MOUSE DATASET COLLECTION · ANONYMOUS</small></div>
+    </div>
+    <div class="header-actions">
+      <a class="nav-link" href="index.html">← Về ứng dụng Vẽ</a>
+      <span class="local-badge"><i></i> V9 COLLECTOR</span>
+    </div>
+  </header>
+
+  <main id="collect-workspace" class="draw-workspace" aria-label="Không gian thu nét chuột">
+    <div class="draw-toolbar collect-setup">
+      <div class="draw-controls">
+        <label class="check-inline">Mã người vẽ
+          <input id="collect-writer" class="text-input" type="text" value="w01" maxlength="16" placeholder="w01">
+        </label>
+        <label class="check-inline">Gói thu
+          <select id="collect-mode">
+            <option value="compact" selected>Gọn (14 lớp × 1 + 3 ca 2 hình = 17 lượt)</option>
+            <option value="full">Đầy đủ (14 lớp × 3 + 3 ca 2 hình = 45 lượt)</option>
+          </select>
+        </label>
+        <label class="check-inline">
+          <input id="collect-consent" type="checkbox" checked>
+          Đồng ý lưu tọa độ (x, y, t) ẩn danh phục vụ đồ án
+        </label>
+      </div>
+      <div class="draw-actions">
+        <label class="check-inline">Chuyển tới
+          <select id="collect-jump"></select>
+        </label>
+        <button id="collect-restart" type="button">Bắt đầu lại</button>
+        <button id="collect-download" class="accent-btn" type="button" disabled>Tải JSON (0 mẫu)</button>
+      </div>
+    </div>
+
+    <div class="suggestion-panel collect-prompt-bar">
+      <div class="collect-prompt-main">
+        <div>
+          <span id="collect-progress" class="collect-badge">Lượt 1 / 17</span>
+          <strong id="collect-prompt-title">Vẽ: Hình tròn (circle)</strong>
+        </div>
+        <p id="collect-prompt-hint" class="collect-hint">Vẽ tự nhiên bằng chuột trái trên khung dưới.</p>
+      </div>
+      <div class="draw-actions">
+        <button id="collect-switch-shape" type="button" hidden>Đang vẽ Hình 1 → Sang Hình 2</button>
+        <button id="collect-undo-stroke" type="button" disabled>↶ Hoàn tác nét</button>
+        <button id="collect-clear-task" type="button" disabled>Vẽ lại lượt này</button>
+        <button id="collect-skip" type="button">Bỏ qua →</button>
+        <button id="collect-next" class="accent-btn" type="button" disabled>Lưu &amp; Tiếp →</button>
+      </div>
+    </div>
+
+    <div class="draw-canvas-wrap">
+      <canvas id="collect-canvas" width="1000" height="600" aria-label="Vùng vẽ thu thập dữ liệu"></canvas>
+      <span class="canvas-corner">1000 × 600 · RAW (x, y, t) + startedAt</span>
+    </div>
+
+    <div class="status-row draw-foot">
+      <p id="collect-status" role="status" aria-live="polite">Sẵn sàng · Vẽ theo đề bài phía trên rồi bấm Lưu &amp; Tiếp.</p>
+      <span class="draw-note">Dữ liệu lưu ẩn danh theo writerId, không thu thập thông tin cá nhân.</span>
+    </div>
+  </main>
+</body>
+</html>

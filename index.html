@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bàn thử nghiệm Stroke Cleaning: moving average, Savitzky–Golay và ShortStraw anchors.">
-  <title>SmartSketch · Vẽ &amp; Stroke Lab</title>
+  <meta name="description" content="SmartSketch: làm mượt nét chuột (M3), gom nét, nhận diện $P, dựng hình sạch và xuất SVG.">
+  <title>SmartSketch</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="src/app.js"></script>
 </head>
-<body data-app-mode="draw" data-draw-theme="dark" data-canvas-theme="dark" data-method="auto">
+<body data-draw-theme="dark">
   <a class="skip" href="#draw-workspace">Đến vùng vẽ</a>
   <header class="app-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">S<span>∿</span></span><div><strong>SmartSketch<span class="brand-divider">/</span><span class="brand-light">Vẽ &amp; Stroke Lab</span></strong><small>DIGITAL INK · M3 + $P + SVG</small></div></div>
-    <div class="mode-switch" role="group" aria-label="Chế độ ứng dụng"><button id="mode-draw" aria-pressed="true">Chế độ Vẽ</button><button id="mode-lab" aria-pressed="false">Chế độ Lab</button></div>
-    <div class="header-actions"><span class="local-badge"><i></i> LOCAL PROTOTYPE</span><button class="lab-only" id="export-sketch">Xuất bản phác</button><button class="lab-only" id="export-raw">Xuất raw JSON</button><button class="lab-only" id="export-report">Xuất kết quả</button></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S<span>∿</span></span><div><strong>SmartSketch</strong><small>DIGITAL INK · M3 + $P + SVG</small></div></div>
+    <div class="header-actions"><span class="local-badge"><i></i> LOCAL APP</span></div>
   </header>
-  <section id="draw-workspace" class="draw-workspace draw-only" aria-label="Chế độ Vẽ tương tác">
+  <main id="draw-workspace" class="draw-workspace" aria-label="Bảng vẽ Smart Sketch">
     <div class="draw-toolbar">
       <div class="segmented" role="group" aria-label="Công cụ vẽ">
         <button id="draw-tool-pen" aria-pressed="true">✎ Bút (M3)</button>
@@ -33,7 +32,6 @@
         <button id="draw-restore-original" disabled title="Khôi phục nét gốc từ hình đã thay thế">Giữ nét gốc</button>
         <button id="draw-delete" disabled>Xóa chọn</button>
         <button id="draw-clear" disabled>Xóa hết</button>
-        <button id="draw-to-lab" disabled>Nạp sang Lab</button>
         <button id="draw-save-json" disabled>Lưu JSON</button>
         <label class="file-button" for="draw-open-json">Mở JSON<input id="draw-open-json" type="file" accept=".json,application/json"></label>
         <button id="draw-export-svg" class="accent-btn" disabled>Xuất SVG</button>
@@ -48,92 +46,12 @@
     </div>
     <div class="draw-canvas-wrap">
       <canvas id="draw-canvas" width="1000" height="600" aria-label="Vùng vẽ Smart Sketch"></canvas>
-      <span class="canvas-corner">DRAW MODE · M3 + $P + V13</span>
+      <span class="canvas-corner">1000 × 600 · M3 + $P + V13</span>
     </div>
     <div class="status-row draw-foot">
       <p id="draw-status" role="status" aria-live="polite">Sẵn sàng · Vẽ tam giác 3 nét hoặc hình cơ bản để nhận gợi ý $P.</p>
       <span class="draw-note">Điểm $P là độ tương đồng mẫu tham chiếu, không phải xác suất đúng.</span>
     </div>
-  </section>
-  <div class="app-layout lab-only">
-    <aside class="sidebar" aria-label="Cấu hình thí nghiệm">
-      <div class="section-label">01 / PHƯƠNG PHÁP</div>
-      <fieldset class="method-list"><legend class="sr-only">Chọn phương pháp xử lý</legend>
-        <label class="method-option"><input type="radio" name="method" value="auto" checked><span><b><em>AUTO</em> Tự động theo từng nét</b><small>Quy tắc thử nghiệm · hiện lý do chọn</small></span></label>
-        <label class="method-option"><input type="radio" name="method" value="ma"><span><b><em>M1</em> Moving average</b><small>Baseline · cửa sổ 5–21 điểm</small></span></label>
-        <label class="method-option"><input type="radio" name="method" value="sg"><span><b><em>M2</em> Savitzky–Golay</b><small>Paper P03 · SG bậc 2, 5–21 điểm</small></span></label>
-        <label class="method-option"><input type="radio" name="method" value="hybrid"><span><b><em>M3</em> ShortStraw + SG</b><small>Pipeline kết hợp · ghim góc trước lọc</small></span></label>
-      </fieldset>
-      <p id="method-note" class="hint">Tự chọn M1/M2/M3 theo hình học raw, không dùng nhãn GT. Chưa xác nhận tối ưu; Pipeline gồm chi phí thử cả ba.</p>
-      <div class="section-label section-gap">02 / THAM SỐ</div>
-      <div class="range-label"><label for="spacing">Bước lấy mẫu</label><span class="number-field"><input id="spacing-value" type="number" aria-label="Bước lấy mẫu chính xác" min="0.5" max="8" step="0.01" value="2">px</span></div>
-      <input id="spacing" type="range" min="0.5" max="8" step="0.01" value="2">
-      <div class="range-label"><label for="strength">Mức làm mượt</label><span class="number-field"><input id="strength-value" type="number" aria-label="Mức làm mượt phần trăm" min="0" max="100" step="1" value="100">%</span></div>
-      <input id="strength" type="range" min="0" max="1" step="0.01" value="1">
-      <div class="range-label"><label for="windowSize">Cửa sổ lọc</label><span class="number-field"><input id="windowSize-value" type="number" aria-label="Số điểm cửa sổ lọc" min="5" max="21" step="2" value="7">điểm</span></div>
-      <input id="windowSize" type="range" min="5" max="21" step="2" value="7">
-      <p class="hint">Mặc định 7 điểm để lọc nhẹ hơn. SG đối xứng dùng số lẻ; 11–21 điểm lọc mạnh hơn nhưng có thể mất chi tiết nhỏ.</p>
-      <div class="range-label"><label for="maxDisplacement">Giới hạn biến dạng</label><span class="number-field"><input id="maxDisplacement-value" type="number" aria-label="Giới hạn biến dạng chính xác" min="0" max="20" step="0.1" value="6">px</span></div>
-      <input id="maxDisplacement" type="range" min="0" max="20" step="0.1" value="6">
-      <p class="hint">Vượt giới hạn → giữ raw và ghi lý do. Không âm thầm giảm mức lọc.</p>
-      <details class="advanced hybrid-only" open><summary>Detector · ShortStraw</summary>
-        <div class="range-label"><label for="strawThreshold">Straw / median</label><span class="number-field"><input id="strawThreshold-value" type="number" aria-label="Straw threshold chính xác" min="0.8" max="0.99" step="0.001" value="0.95"></span></div>
-        <input id="strawThreshold" type="range" min="0.8" max="0.99" step="0.001" value="0.95">
-        <div class="range-label"><label for="lineThreshold">Chord / path</label><span class="number-field"><input id="lineThreshold-value" type="number" aria-label="Line threshold chính xác" min="0.9" max="0.995" step="0.001" value="0.95"></span></div>
-        <input id="lineThreshold" type="range" min="0.9" max="0.995" step="0.001" value="0.95">
-      </details>
-      <details class="advanced"><summary>Outlier & ablation</summary>
-        <div class="range-label"><label for="outlierSigma">MAD multiplier</label><span class="number-field"><input id="outlierSigma-value" type="number" aria-label="Outlier multiplier chính xác" min="2" max="12" step="1" value="6"></span></div>
-        <input id="outlierSigma" type="range" min="2" max="12" step="1" value="6">
-        <label class="check"><input id="allowFlagged" type="checkbox">Cho lọc nét có cờ <span class="tag">ABLATION</span></label>
-        <p class="hint">Chỉ khảo sát độ nhạy; không xóa hay “sửa” outlier. Mặc định giữ raw khi nghi spike/gap.</p>
-      </details>
-      <button id="reset-params" class="subtle full-width">Đặt lại mặc định</button>
-      <details class="advanced hybrid-only"><summary>Anchor thủ công · M3 / Auto</summary>
-        <label class="check"><input id="anchor-mode" type="checkbox">Click raw để bật/tắt anchor</label>
-        <label for="anchor-stroke">Stroke</label><select id="anchor-stroke"></select>
-        <label for="anchor-index">Raw point index</label><input id="anchor-index" type="number" min="0" value="0">
-        <button id="toggle-anchor" class="full-width">Bật / tắt mốc</button>
-        <p class="hint">Có thể dùng index bằng bàn phím. Anchor tác động M3; Auto ưu tiên M3 khi có anchor. Không sửa tọa độ raw.</p>
-      </details>
-      <div class="sidebar-foot">P01 · ShortStraw, 2008<br>P03 · Savitzky–Golay, 1964<br><span>Thực nghiệm phương pháp, chưa xác nhận intent.</span></div>
-    </aside>
-    <main id="workspace" tabindex="-1">
-      <div class="workspace-heading"><div><div class="eyebrow">STROKE CLEANING / BENCH 001</div><h1>Quan sát nét. Kiểm nghiệm bộ lọc.</h1></div><span id="capture-info">1000 × 600 · logical px</span></div>
-      <section class="drawing-section" aria-label="So sánh nét gốc và nét xử lý">
-        <div class="drawing-toolbar">
-          <div class="toolbar-data"><label class="sr-only" for="fixture">Test case</label><select id="fixture"></select><button id="load-fixture" title="Nạp test case">Nạp</button><button id="new-sketch" title="Xóa nét hiện tại; có thể hoàn tác">Xóa nét</button><button id="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button></div>
-          <div class="segmented" role="group" aria-label="Chế độ so sánh"><button id="split-view" aria-pressed="true">Cạnh nhau</button><button id="overlay-view" aria-pressed="false">Chồng lớp</button><button id="diff-view" aria-pressed="false">Diff</button></div>
-          <div class="toolbar-layers" role="group" aria-label="Lớp canvas">
-            <label class="layer-toggle" title="Góc phát hiện"><input id="show-corners" type="checkbox" aria-label="Hiện góc phát hiện" checked><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v15h15M2 4h6M19 16v6"/></svg><span>Góc</span></label>
-            <label class="layer-toggle" title="Điểm resample"><input id="show-samples" type="checkbox" aria-label="Hiện điểm resample"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="16" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="14" r="2"/></svg><span>Điểm</span></label>
-            <label class="layer-toggle" title="Ground truth synthetic"><input id="show-reference" type="checkbox" aria-label="Hiện ground truth"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg><span>GT</span></label>
-            <label class="layer-toggle" title="Vùng thực sự làm mượt"><input id="show-smooth" type="checkbox" aria-label="Hiện vùng làm mượt" checked><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17c5 0 4-10 9-10s4 10 9 10"/></svg><span>Mượt</span></label>
-            <button id="canvas-theme" aria-pressed="true" title="Chuyển sang Paper Mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/></svg><span>Dark Grid</span></button>
-            <button id="expand-canvas" aria-pressed="false" title="Mở rộng vùng vẽ; Esc để thu gọn">⛶ Mở rộng canvas</button>
-          </div>
-        </div>
-        <div class="zoom-toolbar" role="group" aria-label="Zoom canvas"><span>Zoom canvas</span><button id="zoom-out" aria-label="Thu nhỏ canvas">−</button><output id="zoom-level" aria-live="polite">100%</output><button id="zoom-in" aria-label="Phóng to canvas">+</button><button id="zoom-fit">Vừa khung</button><button id="pan-mode" aria-pressed="false" title="Bật để kéo vùng xem; khi zoom có thể dùng WASD hoặc phím mũi tên">Di chuyển</button><span class="pan-buttons"><button data-pan="-1,0" aria-label="Xem sang trái" title="A / ←">←</button><button data-pan="0,-1" aria-label="Xem lên trên" title="W / ↑">↑</button><button data-pan="0,1" aria-label="Xem xuống dưới" title="S / ↓">↓</button><button data-pan="1,0" aria-label="Xem sang phải" title="D / →">→</button></span><span class="stroke-width-control"><label for="stroke-width">Độ dày nét</label><input id="stroke-width" type="range" min="0.5" max="8" step="0.25" value="2"><span class="number-field"><input id="stroke-width-value" type="number" aria-label="Độ dày nét chính xác" min="0.5" max="8" step="0.25" value="2">px</span></span><small>Zoom: lăn chuột · di chuyển: WASD / ↑↓←→ hoặc bật Di chuyển rồi kéo</small></div>
-        <div id="diff-controls"><label for="diff-scale">Phóng đại độ lệch</label><select id="diff-scale"><option value="1">×1 · Đúng tỷ lệ</option><option value="5" selected>×5 · Minh họa</option><option value="10">×10 · Minh họa</option><option value="20">×20 · Minh họa</option></select><span id="diff-summary" role="status"></span></div>
-        <p id="case-description" class="case-description"></p>
-        <p id="auto-decisions" class="case-description" hidden></p>
-        <div class="canvas-grid" id="canvas-grid">
-          <article class="canvas-panel" id="original-panel"><div class="panel-heading"><h2><span class="panel-number">A</span> Original Stroke</h2><span id="raw-count">0 points</span></div><div class="canvas-wrap"><canvas id="original" width="1000" height="600" aria-label="Original Stroke: kéo chuột để vẽ; có thể nạp test case bằng nút phía trên." tabindex="0"></canvas><span class="canvas-corner">RAW / IMMUTABLE</span></div><p class="canvas-caption">Kéo chuột để thêm nét · mouse-up để xử lý</p></article>
-          <article class="canvas-panel" id="processed-panel"><div class="panel-heading"><h2><span class="panel-number accent">B</span> <span id="processed-title">Processed Stroke</span></h2><span id="processed-count">0 points</span></div><div class="canvas-wrap"><canvas id="processed" width="1000" height="600" aria-label="Processed Stroke: kết quả và các lớp chẩn đoán"></canvas><span class="canvas-corner" id="method-code">M3 / CORNER-PROTECTED SG</span></div><p id="processed-caption" class="canvas-caption">Polyline sau lọc · không fit primitive</p></article>
-        </div>
-        <div class="canvas-legend"><span class="legend"><i class="raw-line"></i> Original <i class="processed-line"></i> Processed <i class="diff-line"></i><span id="diff-legend">Diff: vector sai lệch đúng tỷ lệ</span></span><span>□ Góc · ◇ Anchor</span></div>
-        <div class="metric-cards" aria-label="Chỉ số phương pháp đã chọn"><div><span>Pipeline</span><strong id="metric-time">—</strong><small>ms</small></div><div><span>Max sai lệch</span><strong id="metric-deviation">—</strong><small>px</small></div><div><span>Endpoint</span><strong id="metric-endpoint">—</strong><small>px</small></div><div><span>GT RMSE</span><strong id="metric-gt">—</strong><small>px</small></div></div>
-      <div class="status-row"><p id="status" role="status" aria-live="polite">Đang khởi tạo…</p><span id="save-status">Raw lưu trong trình duyệt</span></div>
-      <div id="fallbacks" class="notice" hidden></div>
-      </section>
-      <div class="measurement-tools"><span>Pipeline gồm detector chẩn đoán; GT chỉ có ở dữ liệu được gán nhãn.</span><label class="file-button" for="import-file">Nhập raw JSON<input id="import-file" type="file" accept=".json,application/json"></label><button id="benchmark">Đo lặp ×20</button></div>
-      <details class="measurements" id="comparison-drawer"><summary id="measurements-title">So sánh Auto & 3 phương pháp <span>Mở bảng số liệu & chẩn đoán</span></summary><div class="drawer-content">
-        <div class="table-scroll"><table><caption class="sr-only">So sánh phương pháp trên toàn bộ sketch</caption><thead><tr><th>Phương pháp</th><th>Pipeline ms</th><th>RMS lệch px</th><th>Max lệch px</th><th>GT RMSE px</th><th>Góc đã kiểm tra F1</th><th>Fallback</th><th>p95 ms ×20</th></tr></thead><tbody id="comparison-body"></tbody></table></div>
-        <p class="hint metric-note">RMS: trung bình RMS từng stroke, tại hợp các raw-arc knots; không phải Hausdorff. Pipeline không gồm metrics/render. F1 dùng tolerance 8 đơn vị độ dài cung, matching một-một. “—” nghĩa là không có nhãn.</p>
-        <details class="diagnostics"><summary>Chi tiết phép đo, nhãn và tọa độ</summary><div id="diagnostic-metrics"></div><div class="table-scroll"><table><thead><tr><th>Stroke</th><th>Raw</th><th>Resample</th><th>Output</th><th>Corners</th><th>Trạng thái</th></tr></thead><tbody id="strokes-body"></tbody></table></div><p class="hint">Tọa độ raw: xem tối đa 12 điểm đầu của mỗi nét; xuất raw JSON để lấy toàn bộ.</p><pre id="raw-preview"></pre></details>
-      </div></details>
-      <footer class="workspace-footer"><span>RAW → RESAMPLE → FILTER → EVALUATE</span><p>Góc, chi tiết nhỏ và junction có thể bị thay đổi. Chỉ số hình học không chứng minh bảo toàn intent.</p></footer>
-    </main>
-  </div>
+  </main>
 </body>
 </html>

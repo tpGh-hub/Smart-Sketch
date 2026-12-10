@@ -2,6 +2,7 @@
  * B9 (E1 JS): Đánh giá M1, M2, M3 và Auto trên các bộ thách thức tổng hợp.
  * Chạy: node scripts/eval_e1.mjs
  */
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createFixture, CASES } from '../src/fixtures.js';
 import { runExperiment } from '../src/experiment.js';
 
@@ -24,3 +25,12 @@ for (const [name] of CASES) {
 }
 
 console.table(rows);
+
+const headers = ['case', 'method', 'pipelineMs', 'rawGtRmse', 'gtRmse', 'cornerF1', 'endpointError', 'fallbackCount'];
+const csvLines = [
+  headers.join(','),
+  ...rows.map(r => headers.map(h => (r[h] === null ? '' : r[h])).join(',')),
+];
+await mkdir('results', { recursive: true });
+await writeFile('results/e1_js_metrics.csv', csvLines.join('\n') + '\n', 'utf8');
+console.log(`Saved ${rows.length} E1 JS rows to results/e1_js_metrics.csv`);

@@ -20,3 +20,13 @@
   - `strokeToShape`: ánh xạ chỉ số nét → chỉ số hình (`[0, 0, 0, 1, 1, 1, 1]`).
   - `capture.startedAt` (ms epoch) và `t` (ms từ đầu nét) để đo khoảng nghỉ giữa các nét.
 - **Thỏa thuận người tham gia:** Chỉ ghi tọa độ `(x, y, t)` ẩn danh theo mã `writerId`, không thu thập thông tin định danh cá nhân.
+
+### Thu nhanh bằng trang `collect.html` (hoặc 1 file `collect_standalone.html`)
+1. **Cách tiện nhất cho Kiệt / Dũng / bạn bè:** tải đúng 1 file **`collect_standalone.html`** về máy, bấm đúp mở trực tiếp bằng trình duyệt (không cần cài Node.js hay bật server).
+   *(Hoặc chạy `node server.mjs` tại `Code/Smart-Sketch` và mở **http://127.0.0.1:4173/collect.html**).*
+2. Nhập `writerId` (vd `w01`, `w02`, `w03`), chọn gói **Gọn (17 lượt)** hoặc **Đầy đủ (45 lượt)**, vẽ hết rồi tải về `mouse_drawings_<writerId>.json`.
+3. Đặt các file thu được vào `data/mouse_raw/` rồi chạy:
+   ```powershell
+   node scripts/merge_mouse_dataset.mjs
+   ```
+   Lệnh tạo `data/mouse_drawings_dataset.json` để chạy trực tiếp `npm run eval:e4` và `npm run eval:e3`.

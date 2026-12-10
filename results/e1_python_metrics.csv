@@ -1,21 +1,21 @@
 ﻿case,method,rmse_px,apex_turn_err_deg,area_ratio,amp_ratio,runtime_ms
-Nét thẳng rung,Raw,3.2454,,,,0.0016
-Nét thẳng rung,Fixed MA (w=9),1.0842,,,,1.2088
-Nét thẳng rung,AMA-inspired,1.4242,,,,20.764
-Nét thẳng rung,Global quadratic,1.0573,,,,0.4326
-Nét thẳng rung,Feature-aware quadratic,1.0573,,,,1.6591
-Góc chữ V,Raw,3.1095,6.693,,,0.0015
-Góc chữ V,Fixed MA (w=9),1.3575,24.182,,,1.1016
-Góc chữ V,AMA-inspired,1.697,4.766,,,6.3011
-Góc chữ V,Global quadratic,1.3335,34.198,,,0.4408
-Góc chữ V,Feature-aware quadratic,1.2306,28.305,,,1.6786
-Vòng tròn nhỏ,Raw,2.2161,,0.997,,0.0023
-Vòng tròn nhỏ,Fixed MA (w=9),0.7328,,0.9586,,0.8645
-Vòng tròn nhỏ,AMA-inspired,0.8159,,0.983,,4.6371
-Vòng tròn nhỏ,Global quadratic,0.59,,0.9777,,0.2702
-Vòng tròn nhỏ,Feature-aware quadratic,0.5567,,0.997,,0.4867
-Nét lượn sóng,Raw,2.1817,,,1.2648,0.0015
-Nét lượn sóng,Fixed MA (w=9),1.1065,,,0.964,1.3538
-Nét lượn sóng,AMA-inspired,1.4177,,,1.0394,7.0448
-Nét lượn sóng,Global quadratic,0.8412,,,0.9858,0.4267
-Nét lượn sóng,Feature-aware quadratic,0.801,,,1.0158,2.7912
+Nét thẳng rung,Raw,3.2454,,,,0.0073
+Nét thẳng rung,Fixed MA (w=9),1.0842,,,,0.8243
+Nét thẳng rung,AMA-inspired,1.4242,,,,15.9916
+Nét thẳng rung,Global quadratic,1.0573,,,,0.33
+Nét thẳng rung,Feature-aware quadratic,1.0573,,,,1.2854
+Góc chữ V,Raw,3.1095,6.693,,,0.0012
+Góc chữ V,Fixed MA (w=9),1.3575,24.182,,,0.7385
+Góc chữ V,AMA-inspired,1.697,4.766,,,4.354
+Góc chữ V,Global quadratic,1.3335,34.198,,,0.2087
+Góc chữ V,Feature-aware quadratic,1.2306,28.305,,,1.222
+Vòng tròn nhỏ,Raw,2.2161,,0.997,,0.001
+Vòng tròn nhỏ,Fixed MA (w=9),0.7328,,0.9586,,0.4954
+Vòng tròn nhỏ,AMA-inspired,0.8159,,0.983,,3.1946
+Vòng tròn nhỏ,Global quadratic,0.59,,0.9777,,0.1641
+Vòng tròn nhỏ,Feature-aware quadratic,0.5567,,0.997,,0.33
+Nét lượn sóng,Raw,2.1817,,,1.2648,0.001
+Nét lượn sóng,Fixed MA (w=9),1.1065,,,0.964,0.9267
+Nét lượn sóng,AMA-inspired,1.4177,,,1.0394,4.234
+Nét lượn sóng,Global quadratic,0.8412,,,0.9858,0.2421
+Nét lượn sóng,Feature-aware quadratic,0.801,,,1.0158,1.7495

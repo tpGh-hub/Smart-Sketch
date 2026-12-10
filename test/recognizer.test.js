@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recognize, getDefaultTemplates, createDollarPRecognizer } from '../src/recognizer.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { recognize, getDefaultTemplates, createDollarPRecognizer, selectTemplatesPerClass } from '../src/recognizer.js';
 
 test('A8 ($P): mọi mẫu tham chiếu mặc định đều nhận đúng chính nó ở vị trí top-1', () => {
   const templates = getDefaultTemplates();
@@ -37,4 +38,23 @@ test('A8 ($P): hỗ trợ nạp tập mẫu tùy biến qua createDollarPRecogni
   assert.equal(custom.recognize([{ x: 10, y: 10 }, { x: 200, y: 200 }], 2)[0].label, 'alpha');
   assert.throws(() => recognize([], 3));
   assert.throws(() => recognize([{ x: 0, y: 0 }], 0));
+});
+
+test('A8 ($P): selectTemplatesPerClass trích đúng số mẫu mỗi lớp và nạp cùng mẫu chuẩn Quick, Draw!', () => {
+  const sample = [
+    { label: 'circle', points: [{ x: 0, y: 0 }, { x: 10, y: 10 }] },
+    { label: 'circle', points: [{ x: 0, y: 0 }, { x: 12, y: 12 }] },
+    { label: 'triangle', points: [{ x: 0, y: 0 }, { x: 5, y: 10 }, { x: 10, y: 0 }] },
+  ];
+  assert.equal(selectTemplatesPerClass(sample, 1).length, 2);
+
+  const refPath = new URL('../data/quickdraw/templates_ref.json', import.meta.url);
+  if (existsSync(refPath)) {
+    const refs = JSON.parse(readFileSync(refPath, 'utf8'));
+    const subset = selectTemplatesPerClass(refs, 8);
+    assert.equal(subset.length, 14 * 8);
+    const rec = createDollarPRecognizer([...getDefaultTemplates(), ...subset]);
+    const tri = [{ x: 100, y: 100 }, { x: 240, y: 100 }, { x: 170, y: 220 }, { x: 100, y: 100 }];
+    assert.equal(rec.recognize(tri, 5)[0].label, 'triangle');
+  }
 });

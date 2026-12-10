@@ -1,5 +1,6 @@
 import { processStroke } from './pipeline.js';
 import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from './contracts.js';
+import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass } from './recognizer.js';
 import { exportDrawingToSvg } from './fit.js';
 import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath } from './editor.js';
 import { canvasViewport, canvasCoordinates, CANVAS_COLORS } from './view.js';
@@ -23,7 +24,7 @@ const LABEL_VI = {
 
 const displayLabel = label => LABEL_VI[label] ? `${LABEL_VI[label]} (${label})` : label;
 
-export function initDrawMode({ onSendToLab } = {}) {
+export function initDrawMode() {
   const $ = id => document.getElementById(id);
   const canvas = $('draw-canvas');
   if (!canvas) return null;
@@ -67,7 +68,6 @@ export function initDrawMode({ onSendToLab } = {}) {
     $('draw-restore-original').disabled = !selectedShapeId || !shapes.find(s => s.id === selectedShapeId)?.sourceStrokes?.length;
     $('draw-export-svg').disabled = !strokes.length && !shapes.length;
     $('draw-save-json').disabled = !strokes.length && !shapes.length;
-    $('draw-to-lab').disabled = !strokes.length && !shapes.some(s => s.sourceStrokes?.length);
     $('draw-tool-pen').setAttribute('aria-pressed', String(tool === 'pen'));
     $('draw-tool-select').setAttribute('aria-pressed', String(tool === 'select'));
     canvas.dataset.tool = tool;
@@ -294,7 +294,7 @@ export function initDrawMode({ onSendToLab } = {}) {
     }
 
     $('draw-skip').disabled = false;
-    info.textContent = `Nhóm ${activeGroup.group.strokeIds.length} nét (${activeGroup.group.points.length} điểm) · chọn hình để thay thế hoặc vẽ tiếp để bỏ qua`;
+    info.textContent = `Nhóm ${activeGroup.group.strokeIds.length} nét (${activeGroup.group.points.length} điểm) · chọn hình để thay thế, bấm Bỏ qua, hoặc vẽ tiếp để thêm nét vào nhóm`;
 
     for (const cand of activeGroup.candidates) {
       const btn = document.createElement('button');
@@ -374,7 +374,8 @@ export function initDrawMode({ onSendToLab } = {}) {
     const rect = canvas.getBoundingClientRect();
     return {
       ...canvasCoordinates(event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, { zoom: 1, centerX: 500, centerY: 300 }),
-      t: Math.max(draft?.at(-1)?.t ?? 0, event.timeStamp - startTime, 0),
+      // Điểm đầu nét (chưa có draft) có t = 0; startTime chỉ được gán sau lần gọi này.
+      t: draft ? Math.max(draft.at(-1).t ?? 0, event.timeStamp - startTime, 0) : 0,
     };
   }
 
@@ -642,21 +643,6 @@ export function initDrawMode({ onSendToLab } = {}) {
     event.target.value = '';
   };
 
-  $('draw-to-lab').onclick = () => {
-    const labStrokes = [
-      ...strokes,
-      ...shapes.flatMap(s => s.sourceStrokes || []),
-    ].map(s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}) }));
-    if (!labStrokes.length) return;
-    onSendToLab?.({
-      version: 1,
-      canvas: { width: 1000, height: 600 },
-      title: 'Nét từ chế độ Vẽ',
-      strokes: labStrokes,
-      junctions: [],
-    });
-  };
-
   $('draw-theme').onclick = () => {
     theme = theme === 'dark' ? 'paper' : 'dark';
     document.body.dataset.drawTheme = theme;
@@ -666,7 +652,6 @@ export function initDrawMode({ onSendToLab } = {}) {
   };
 
   document.addEventListener('keydown', event => {
-    if (document.body.dataset.appMode !== 'draw') return;
     if (event.target.closest('input, select, textarea')) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
       event.preventDefault();
@@ -681,6 +666,26 @@ export function initDrawMode({ onSendToLab } = {}) {
   updateButtons();
   renderSuggestions();
   render();
+
+  // A8: nạp tập mẫu Quick, Draw! (tối đa 8 mẫu/lớp) kết hợp mẫu chuẩn để phản hồi mượt trong trình duyệt.
+  (async () => {
+    try {
+      const res = await fetch('data/quickdraw/templates_ref.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const rawTemplates = await res.json();
+      const subset = selectTemplatesPerClass(rawTemplates, 8);
+      if (!subset.length) return;
+      setRecognizerTemplates([...getDefaultTemplates(), ...subset]);
+      if (strokes.length) {
+        computeActiveSuggestions();
+        render();
+      } else {
+        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + 21 mẫu chuẩn.`);
+      }
+    } catch {
+      /* Giữ nguyên bộ mẫu mặc định nếu chạy không kèm dữ liệu Quick, Draw! */
+    }
+  })();
 
   return { render };
 }

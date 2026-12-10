@@ -195,6 +195,23 @@ export function getDefaultTemplates() {
 }
 
 /**
+ * Trích tối đa `perClass` mẫu tham chiếu cho mỗi lớp từ tập mẫu lớn (vd Quick, Draw!).
+ */
+export function selectTemplatesPerClass(templates, perClass = 8) {
+  if (!Array.isArray(templates) || !Number.isInteger(perClass) || perClass < 1) return [];
+  const counts = new Map();
+  const selected = [];
+  for (const tpl of templates) {
+    if (!tpl || typeof tpl.label !== 'string' || !tpl.label || !Array.isArray(tpl.points) || !tpl.points.length) continue;
+    const seen = counts.get(tpl.label) ?? 0;
+    if (seen >= perClass) continue;
+    counts.set(tpl.label, seen + 1);
+    selected.push(tpl);
+  }
+  return selected;
+}
+
+/**
  * A8 · Dũng. Nhận diện $P (Vatavu 2012), trả tối đa k ứng viên với score trong [0, 1], sắp giảm dần.
  * Không lọc theo ngưỡng để panel gợi ý (B7) luôn hiển thị đủ k lựa chọn.
  */
