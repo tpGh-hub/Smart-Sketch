@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitShape, shapeToSvg, exportDrawingToSvg, countSvgShapes } from '../src/fit.js';
+import { fitShape, shapeToSvg, exportDrawingToSvg, countSvgShapes, recolorObjectSvg } from '../src/fit.js';
 
 test('V7: dựng hình tròn từ trọng tâm và bán kính trung bình', () => {
   const cx = 300, cy = 220, r = 75;
@@ -58,4 +58,20 @@ test('V7: nhãn đa giác cho hình riêng; đủ đỉnh thì giữ dáng, thi�
   // khung bao suy biến (nét thẳng gắn nhãn đa giác) thì không sinh hình dẹt trùng đỉnh
   const flat = [{ x: 0, y: 5 }, { x: 50, y: 5 }, { x: 100, y: 5 }];
   assert.equal(fitShape(flat, [0, 1, 2], 'square').points.length, 3);
+});
+
+test('màu nét: hình xuất SVG theo màu đã chọn, mặc định vẫn đen, màu lạ bị bỏ để không chèn được thuộc tính', () => {
+  const sq = { type: 'polygon', points: [{ x: 0, y: 0 }, { x: 9, y: 0 }, { x: 9, y: 9 }] };
+  assert.match(shapeToSvg({ ...sq, color: '#ff8800' }), /stroke="#ff8800"/);
+  assert.match(shapeToSvg(sq), /stroke="black"/);
+  assert.match(shapeToSvg({ ...sq, color: '"onload="x' }), /stroke="black"/);
+  const obj = { type: 'object', label: 'cat', x: 0, y: 0, width: 5, height: 5, color: '#112233' };
+  assert.match(shapeToSvg(obj, (label, color) => `u:${label}:${color}`), /href="u:cat:#112233"/);
+});
+
+test('màu nét: vật thể đổi thành nét một màu, mắt và bánh xe tô cùng màu, mảng tô sẵn bỏ đi', () => {
+  const svg = '<svg><circle fill="#fbbf24" stroke="#1e293b"/><circle fill="#1e293b"/><line stroke="#f6c453"/><path fill="none" stroke="#38bdf8"/></svg>';
+  const out = recolorObjectSvg(svg, '#ff0000');
+  assert.equal(out, '<svg><circle fill="none" stroke="#ff0000"/><circle fill="#ff0000"/><line stroke="#ff0000"/><path fill="none" stroke="#ff0000"/></svg>');
+  assert.equal(recolorObjectSvg(svg, 'red'), svg);
 });

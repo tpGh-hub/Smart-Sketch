@@ -106,6 +106,63 @@ export function hitTestHandle(shape, pt, tolerance = 9) {
   return null;
 }
 
+/** Chèn điểm để hai điểm liền nhau cách nhau không quá `step` (để cục tẩy cắt được giữa một đoạn dài). */
+function densify(points, step) {
+  const out = [];
+  points.forEach((p, i) => {
+    out.push(p);
+    const q = points[i + 1];
+    if (!q) return;
+    const n = Math.ceil(distance(p, q) / step);
+    for (let k = 1; k < n; k++) {
+      const u = k / n;
+      out.push({ ...p, x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u, ...(p.t !== undefined && q.t !== undefined ? { t: p.t + (q.t - p.t) * u } : {}) });
+    }
+  });
+  return out;
+}
+
+/**
+ * Cục tẩy: bỏ các phần của chuỗi điểm nằm trong bán kính r quanh pt.
+ * Trả về null nếu không chạm; ngược lại là các mảnh còn lại (mỗi mảnh từ 2 điểm), có thể là mảng rỗng.
+ */
+export function eraseFromPolyline(points, pt, r) {
+  const pts = densify(points, r / 2);
+  const dead = pts.map(p => distance(pt, p) <= r);
+  if (!dead.some(Boolean)) return null;
+  const pieces = [];
+  let cur = [];
+  pts.forEach((p, i) => {
+    if (!dead[i]) cur.push(p);
+    if (dead[i] || i === pts.length - 1) { if (cur.length > 1) pieces.push(cur); cur = []; }
+  });
+  return pieces;
+}
+
+/** Hình sạch dạng đường (đa giác, hình tròn, path) thành các chuỗi điểm để tẩy; vật thể (ảnh) thì không tẩy từng phần được. */
+export function shapeToPolylines(shape) {
+  if (shape?.type === 'polygon') return [[...shape.points, shape.points[0]]];
+  if (shape?.type === 'circle') return [Array.from({ length: 73 }, (_, i) => ({ x: shape.cx + shape.r * Math.cos(i * Math.PI / 36), y: shape.cy + shape.r * Math.sin(i * Math.PI / 36) }))];
+  if (shape?.type !== 'path') return null;
+  const lines = [];
+  for (const c of parseAbsolutePath(shape.d)) {
+    const end = c.coords.at(-1);
+    if (c.cmd === 'M') lines.push([end]);
+    else if (c.cmd === 'L') lines.at(-1)?.push(end);
+    else if (c.cmd === 'C') {
+      const cur = lines.at(-1);
+      const a = cur?.at(-1);
+      if (!a) continue;
+      const [c1, c2] = c.coords;
+      for (let s = 1; s <= 12; s++) {
+        const t = s / 12, u = 1 - t;
+        cur.push({ x: u ** 3 * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t ** 3 * end.x, y: u ** 3 * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t ** 3 * end.y });
+      }
+    }
+  }
+  return lines.filter(l => l.length > 1);
+}
+
 export function hitTestShape(shape, pt, tolerance = 10) {
   if (!shape) return false;
   if (shape.type === 'circle') {

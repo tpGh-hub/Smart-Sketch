@@ -10,6 +10,8 @@
 - **Khớp Bézier (`src/bezier.js`):** nét tự do khi *Xuất SVG* là đường Bézier bậc ba (Schneider, ε = 2, cắt tại góc M3) thay cho chuỗi đoạn thẳng; đo: `node scripts/eval_bezier_js.mjs`.
 - **Làm đều (`src/beautify.js`, nút *Làm đều*):** hình đang chọn thành hình chữ nhật/vuông chuẩn, đa giác đều, hoặc cạnh ngang/dọc khi đã gần đúng (ngưỡng 12°/15°/6°); hoàn tác được.
 - **Nét ngòi (`src/ink.js`, ô *Nét ngòi*):** độ dày nét theo tốc độ vẽ (chuột) hoặc lực nhấn (bút cảm ứng); chỉ đổi hiển thị, tắt được.
+- **Màu nét (bảng 9 màu và ô *Màu khác*):** chọn màu cho nét vẽ; hình gợi ý, hình thay thế và vật thể (vẽ lại thành nét một màu) dùng đúng màu đó. Ở chế độ Chọn / Sửa, đổi màu sẽ đổi màu hình đang chọn. Màu được lưu trong JSON và SVG xuất ra.
+- **Gôm (nút *Gôm*):** cục tẩy, kéo để xóa từng phần nét hoặc đường viền của hình (phần còn lại thành các nét/đường mới, nét được làm mượt M3 lại); hoàn tác được. Ảnh vật thể không tẩy từng phần được (chọn rồi Xóa chọn). Gợi ý được tính lại từ các nét còn lại.
 - **Panel gợi ý (`B7`):** Luôn hiển thị đủ $k$ ứng viên (Top 3 / Top 5), rê chuột xem trước, bấm thay thế bằng hình sạch (`src/fit.js`, **V7**), bấm **Bỏ qua** hoặc vẽ nét mới để bỏ qua, hỗ trợ **Hoàn tác** và **Giữ nét gốc**.
 - **Chỉnh sửa (`src/editor.js`, V13):** Kéo thả di chuyển và co giãn 8 tay nắm trực tiếp trên hình sạch (`polygon`, `circle`, `path`, `object`).
 - **Xuất SVG (`V8`) & JSON:** Xuất `<polygon>`, `<circle>`, `<path>`, `<image href="assets/objects/<label>.svg">`.

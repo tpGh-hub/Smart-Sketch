@@ -51,3 +51,14 @@ test('lưu bản vẽ ghi đúng kích thước vùng vẽ, mặc định 1000 �
   assert.deepEqual(serializeDrawing([], [], { width: 1564, height: 528 }).canvas, { width: 1564, height: 528 });
   assert.deepEqual(serializeDrawing([], []).canvas, { width: 1000, height: 600 });
 });
+
+test('màu nét được lưu và mở lại cho nét và hình; màu sai thì từ chối cả tệp', () => {
+  const doc = serializeDrawing([stroke('free', { color: '#ff0000' })], [{ id: 'shape-1', label: 'triangle', shape: triangle, color: '#00ff88', sourceStrokes: [stroke('a', { color: '#123456' })] }]);
+  const back = parseDrawing(JSON.parse(JSON.stringify(doc)));
+  assert.equal(back.strokes[0].color, '#ff0000');
+  assert.equal(back.shapes[0].color, '#00ff88');
+  assert.equal(back.shapes[0].sourceStrokes[0].color, '#123456');
+  assert.equal('color' in parseDrawing(JSON.parse(JSON.stringify(serializeDrawing([stroke('x')], [])))).strokes[0], false);
+  doc.shapes[0].color = 'red';
+  assert.throws(() => parseDrawing(JSON.parse(JSON.stringify(doc))), /màu/);
+});

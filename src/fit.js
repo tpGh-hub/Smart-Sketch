@@ -117,19 +117,32 @@ export function fitShape(points, corners, label) {
   return { type: 'path', d: simplified.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') };
 }
 
-const STYLE = 'fill="none" stroke="black" stroke-width="2"';
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const styleOf = shape => `fill="none" stroke="${HEX.test(shape.color) ? shape.color : 'black'}" stroke-width="2"`;
+
+/**
+ * Vật thể là tranh nhiều màu; muốn nét một màu thì: mọi viền theo `color`, mảng tô màu bỏ đi,
+ * chi tiết đậm (mắt, bánh xe) tô `color`. `color` không phải #rrggbb thì giữ nguyên tranh.
+ */
+export function recolorObjectSvg(svg, color) {
+  if (!HEX.test(color)) return svg;
+  return svg.replace(/stroke="#[0-9a-fA-F]{6}"/g, `stroke="${color}"`)
+    .replace(/fill="#(1e293b|475569)"/gi, 'fill="DETAIL"')
+    .replace(/fill="#[0-9a-fA-F]{6}"/g, 'fill="none"')
+    .replace(/fill="DETAIL"/g, `fill="${color}"`);
+}
 
 /**
  * V8 · Kiệt. Xuất đúng một phần tử SVG cho một hình sạch (không bọc <svg>).
  */
 export function shapeToSvg(shape, hrefBase = 'assets/objects/') {
   switch (shape?.type) {
-    case 'polygon': return `<polygon points="${shape.points.map(p => `${p.x},${p.y}`).join(' ')}" ${STYLE}/>`;
-    case 'circle': return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" ${STYLE}/>`;
-    case 'path': return `<path d="${shape.d}" ${STYLE}/>`;
+    case 'polygon': return `<polygon points="${shape.points.map(p => `${p.x},${p.y}`).join(' ')}" ${styleOf(shape)}/>`;
+    case 'circle': return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" ${styleOf(shape)}/>`;
+    case 'path': return `<path d="${shape.d}" ${styleOf(shape)}/>`;
     case 'object':
       if (!/^[a-z0-9_-]+$/.test(shape.label)) throw new Error('Nhãn vật thể chỉ gồm a-z, 0-9, _ và -.');
-      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" preserveAspectRatio="none"/>`;
+      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label, shape.color) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" preserveAspectRatio="none"/>`;
     default: throw new Error('Shape không hợp lệ.');
   }
 }

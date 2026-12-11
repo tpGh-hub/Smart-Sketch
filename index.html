@@ -20,8 +20,11 @@
       <div class="segmented" role="group" aria-label="Công cụ vẽ">
         <button id="draw-tool-pen" aria-pressed="true">✎ Bút (M3)</button>
         <button id="draw-tool-select" aria-pressed="false">⬚ Chọn / Sửa</button>
+        <button id="draw-tool-eraser" aria-pressed="false" title="Cục tẩy: kéo để xóa từng phần nét hoặc đường viền của hình (hoàn tác được)">⌫ Gôm</button>
       </div>
       <div class="draw-controls">
+        <span id="draw-palette" class="palette" role="group" aria-label="Bảng màu"></span>
+        <label class="check-inline" title="Màu nét vẽ; hình gợi ý và hình thay thế dùng đúng màu này. Ở chế độ Chọn / Sửa, đổi màu sẽ đổi màu hình đang chọn.">Màu khác <input id="draw-color" type="color" value="#85e7c5"></label>
         <label class="check-inline"><input id="draw-show-corners" type="checkbox" checked> Góc M3</label>
         <label class="check-inline"><input id="draw-show-raw" type="checkbox"> Nét gốc</label>
         <label class="check-inline" title="Nét đậm khi vẽ chậm hoặc nhấn mạnh (bút cảm ứng), mảnh khi vẽ nhanh; chỉ đổi cách hiển thị"><input id="draw-show-ink" type="checkbox" checked> Nét ngòi</label>

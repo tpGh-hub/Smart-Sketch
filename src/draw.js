@@ -1,11 +1,11 @@
 import { processStroke } from './pipeline.js';
 import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from './contracts.js';
 import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass } from './recognizer.js';
-import { exportDrawingToSvg } from './fit.js';
+import { exportDrawingToSvg, recolorObjectSvg } from './fit.js';
 import { bezierPath } from './bezier.js';
 import { beautifyShape } from './beautify.js';
 import { strokeWidths } from './ink.js';
-import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath } from './editor.js';
+import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from './editor.js';
 import { fillCoordinates, CANVAS_COLORS } from './view.js';
 import { serializeDrawing, parseDrawing } from './session.js';
 
@@ -46,7 +46,7 @@ export function initDrawMode() {
   let strokes = []; // { id, raw, capture, m3 }
   let shapes = []; // { id, shape, label, sourceStrokes }
   let history = [];
-  let tool = 'pen'; // 'pen' | 'select'
+  let tool = 'pen'; // 'pen' | 'select' | 'eraser'
   let selectedShapeId = null;
   let activeGroup = null; // { group, corners, candidates }
   let dismissedGroupKey = null;
@@ -55,9 +55,29 @@ export function initDrawMode() {
   let startTime = 0;
   let captureMeta = null;
   let activePointer = null;
+  let erasing = null; // { snap, changed, last } trong một lần kéo cục tẩy
+  let eraserPos = null; // vị trí con trỏ cục tẩy, để vẽ vòng tròn
+  let eraseSeq = 0;
   let dragState = null; // { mode: 'move'|'resize', shapeId, handleId, startPt, startBox, originalShape, snapshot }
   let theme = 'dark';
   const imageCache = new Map();
+  // Màu nét đang chọn; chưa chọn thì theo màu mặc định của giao diện (đổi cùng giao diện).
+  let penColor = CANVAS_COLORS[theme].processed;
+  let colorTouched = false;
+  const inkOf = item => item.color ?? CANVAS_COLORS[theme].processed;
+
+  // Vật thể là tranh nhiều màu; vẽ lại thành nét một màu theo màu đã chọn.
+  const objectTexts = new Map();
+  function objectSvgText(label) {
+    if (!objectTexts.has(label)) {
+      objectTexts.set(label, fetch(`assets/objects/${label}.svg`).then(res => {
+        if (!res.ok) throw new Error(`không tải được ảnh vật thể ${label}`);
+        return res.text();
+      }).catch(err => { objectTexts.delete(label); throw err; }));
+    }
+    return objectTexts.get(label);
+  }
+  const objectUri = (text, color) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(recolorObjectSvg(text, color))}`;
 
   const snapshot = () => ({
     strokes: structuredClone(strokes),
@@ -85,6 +105,7 @@ export function initDrawMode() {
     $('draw-save-json').disabled = !strokes.length && !shapes.length;
     $('draw-tool-pen').setAttribute('aria-pressed', String(tool === 'pen'));
     $('draw-tool-select').setAttribute('aria-pressed', String(tool === 'select'));
+    $('draw-tool-eraser').setAttribute('aria-pressed', String(tool === 'eraser'));
     canvas.dataset.tool = tool;
   }
 
@@ -139,13 +160,13 @@ export function initDrawMode() {
       }
       ctx.stroke();
     } else if (shape.type === 'object') {
-      const href = `assets/objects/${shape.label}.svg`;
-      let img = imageCache.get(href);
+      const key = `${shape.label}|${strokeColor}`;
+      let img = imageCache.get(key);
       if (!img) {
         img = new Image();
-        imageCache.set(href, img);
+        imageCache.set(key, img);
         img.onload = () => render();
-        img.src = href;
+        objectSvgText(shape.label).then(text => { img.src = objectUri(text, strokeColor); }).catch(() => {});
       }
       if (img.complete && img.naturalWidth) {
         if (dashed) ctx.globalAlpha = 0.6;
@@ -216,7 +237,7 @@ export function initDrawMode() {
       const pts = s.m3.output;
       if (pts.length) {
         ctx.save();
-        ctx.strokeStyle = colors.processed;
+        ctx.strokeStyle = inkOf(s);
         ctx.lineWidth = 2.4;
         const widths = $('draw-show-ink').checked ? strokeWidths(pts, s.raw) : null;
         if (widths) {
@@ -233,7 +254,7 @@ export function initDrawMode() {
           ctx.stroke();
         }
         if (pts.length === 1) {
-          ctx.fillStyle = colors.processed;
+          ctx.fillStyle = inkOf(s);
           ctx.beginPath();
           ctx.arc(pts[0].x, pts[0].y, 3, 0, Math.PI * 2);
           ctx.fill();
@@ -261,7 +282,7 @@ export function initDrawMode() {
     for (const item of shapes) {
       const isSelected = item.id === selectedShapeId;
       renderShapeElement(ctx, item.shape, {
-        strokeColor: isSelected ? '#66b2ff' : (theme === 'dark' ? '#eef5f4' : '#10251e'),
+        strokeColor: item.color ?? (theme === 'dark' ? '#eef5f4' : '#10251e'),
         lineWidth: isSelected ? 3 : 2.5,
       });
       if (isSelected) {
@@ -286,16 +307,26 @@ export function initDrawMode() {
     // Draw B7 hover preview shape (distinct from replaced shapes)
     if (previewShape) {
       renderShapeElement(ctx, previewShape, {
-        strokeColor: '#7ce8ff',
+        strokeColor: penColor,
         dashed: true,
         lineWidth: 2.6,
       });
     }
 
+    if (tool === 'eraser' && eraserPos) {
+      ctx.save();
+      ctx.strokeStyle = colors.raw;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(eraserPos.x, eraserPos.y, ERASER_RADIUS, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Draw live pointer draft
     if (draft?.length) {
       ctx.save();
-      ctx.strokeStyle = colors.raw;
+      ctx.strokeStyle = penColor;
       ctx.lineWidth = 2;
       ctx.beginPath();
       draft.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
@@ -328,9 +359,11 @@ export function initDrawMode() {
       const candidateShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label);
       const mini = document.createElement('span');
       mini.className = 'suggestion-icon';
+      mini.style.color = penColor;
       if (candidateShape.type === 'object') {
         const img = document.createElement('img');
-        img.src = `assets/objects/${cand.label}.svg`;
+        const color = penColor;
+        objectSvgText(cand.label).then(text => { img.src = objectUri(text, color); }).catch(() => {});
         img.alt = cand.label;
         mini.append(img);
       } else {
@@ -380,6 +413,7 @@ export function initDrawMode() {
       id: `shape-${Date.now()}-${shapes.length}`,
       label,
       shape,
+      color: penColor,
       sourceStrokes,
     };
     shapes.push(entry);
@@ -391,6 +425,41 @@ export function initDrawMode() {
     updateButtons();
     render();
     setStatus(`Đã thay thế bằng ${displayLabel(label)}. Có thể kéo thả/co giãn, Hoàn tác hoặc Giữ nét gốc.`);
+  }
+
+  // Cục tẩy: cắt bỏ phần nét nằm trong vòng tẩy, phần còn lại thành các nét/đường mới.
+  // Vật thể (ảnh) không tẩy từng phần được; muốn bỏ thì chọn rồi Xóa chọn.
+  const ERASER_RADIUS = 12;
+  const fmt = v => String(Number(v.toFixed(2)));
+  function eraseAt(pt) {
+    const nextStrokes = [];
+    let changed = false;
+    for (const s of strokes) {
+      const pieces = eraseFromPolyline(s.raw, pt, ERASER_RADIUS);
+      if (!pieces) { nextStrokes.push(s); continue; }
+      changed = true;
+      for (const piece of pieces) {
+        nextStrokes.push({ id: `draw-${Date.now()}-e${eraseSeq++}`, raw: piece, capture: s.capture, color: s.color, provisional: true, m3: { output: piece, detected: [] } });
+      }
+    }
+    const nextShapes = [];
+    for (const e of shapes) {
+      const lines = shapeToPolylines(e.shape);
+      const cut = lines?.map(l => eraseFromPolyline(l, pt, ERASER_RADIUS));
+      if (!cut || cut.every(c => c === null)) { nextShapes.push(e); continue; }
+      changed = true;
+      cut.flatMap((c, i) => c ?? [lines[i]]).forEach(piece => {
+        nextShapes.push({ id: `shape-${Date.now()}-e${eraseSeq++}`, label: 'path', color: e.color, shape: { type: 'path', d: piece.map((p, i) => `${i ? 'L' : 'M'} ${fmt(p.x)} ${fmt(p.y)}`).join(' ') } });
+      });
+    }
+    if (!changed) return;
+    strokes = nextStrokes;
+    shapes = nextShapes;
+    erasing.changed = true;
+    activeGroup = null;
+    previewShape = null;
+    if (!shapes.some(s => s.id === selectedShapeId)) selectedShapeId = null;
+    render();
   }
 
   function getCoords(event) {
@@ -407,6 +476,14 @@ export function initDrawMode() {
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0 || activePointer !== null) return;
     const pt = getCoords(event);
+
+    if (tool === 'eraser') {
+      activePointer = event.pointerId;
+      erasing = { snap: snapshot(), changed: false, last: pt };
+      canvas.setPointerCapture(activePointer);
+      eraseAt(pt);
+      return;
+    }
 
     // Tay nắm của hình đang chọn dùng được cả ở chế độ Bút, vì sau khi thay thế hình vẫn được chọn.
     const selected = shapes.find(s => s.id === selectedShapeId);
@@ -468,8 +545,19 @@ export function initDrawMode() {
   });
 
   canvas.addEventListener('pointermove', event => {
+    if (tool === 'eraser' && event.pointerId !== activePointer) { eraserPos = getCoords(event); requestAnimationFrame(render); return; }
     if (event.pointerId !== activePointer) return;
     const pt = getCoords(event);
+
+    if (erasing) {
+      // Chuột di nhanh có thể nhảy qua nét: tẩy dọc đường từ vị trí trước đến vị trí này.
+      const steps = Math.max(1, Math.ceil(Math.hypot(pt.x - erasing.last.x, pt.y - erasing.last.y) / (ERASER_RADIUS / 2)));
+      for (let i = 1; i <= steps; i++) eraseAt({ x: erasing.last.x + (pt.x - erasing.last.x) * i / steps, y: erasing.last.y + (pt.y - erasing.last.y) * i / steps });
+      erasing.last = pt;
+      eraserPos = pt;
+      render();
+      return;
+    }
 
     if (dragState) {
       const dx = pt.x - dragState.startPt.x;
@@ -499,6 +587,26 @@ export function initDrawMode() {
     try { if (canvas.hasPointerCapture(activePointer)) canvas.releasePointerCapture(activePointer); } catch { /* ignore */ }
     activePointer = null;
 
+    if (erasing) {
+      if (erasing.changed) {
+        // Mảnh nét còn lại được làm mượt M3 lại như nét mới.
+        for (const s of strokes) {
+          if (!s.provisional) continue;
+          delete s.provisional;
+          s.m3 = processStroke({ id: s.id, points: s.raw, capture: s.capture, anchors: [] }, 'hybrid');
+        }
+        history.push(erasing.snap);
+        if (history.length > 30) history.shift();
+        dismissedGroupKey = null;
+        computeActiveSuggestions();
+        setStatus('Đã tẩy. Hoàn tác để lấy lại.');
+      }
+      erasing = null;
+      updateButtons();
+      render();
+      return;
+    }
+
     if (dragState) {
       if (dragState.moved) {
         history.push(dragState.snapshot);
@@ -519,7 +627,7 @@ export function initDrawMode() {
       const id = `draw-${Date.now()}-${strokes.length}`;
       const stroke = { id, points: raw, capture: captureMeta, anchors: [] };
       const m3 = processStroke(stroke, 'hybrid');
-      strokes.push({ id, raw, capture: captureMeta, m3 });
+      strokes.push({ id, raw, capture: captureMeta, m3, color: penColor });
       // Allow grouping when user continues drawing the same shape
       dismissedGroupKey = null;
       computeActiveSuggestions();
@@ -530,14 +638,57 @@ export function initDrawMode() {
     }
   }
 
+  canvas.addEventListener('pointerleave', () => { if (eraserPos && activePointer === null) { eraserPos = null; render(); } });
   canvas.addEventListener('pointerup', finishPointer);
   canvas.addEventListener('pointercancel', finishPointer);
 
   $('draw-tool-pen').onclick = () => { tool = 'pen'; updateButtons(); setStatus('Chế độ Bút (M3): vẽ tự do bằng chuột.'); };
+  $('draw-tool-eraser').onclick = () => {
+    tool = 'eraser';
+    selectedShapeId = null;
+    updateButtons();
+    render();
+    setStatus('Chế độ Gôm: kéo như cục tẩy để xóa từng phần nét hoặc đường viền của hình (ảnh vật thể thì chọn rồi Xóa chọn).');
+  };
   $('draw-tool-select').onclick = () => { tool = 'select'; updateButtons(); setStatus('Chế độ Chọn / Sửa (V13): bấm vào hình để kéo thả hoặc co giãn.'); };
   $('draw-show-raw').onchange = render;
   $('draw-show-ink').onchange = render;
   $('draw-show-corners').onchange = render;
+  const PALETTE = ['#eef5f4', '#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#85e7c5', '#4dabf7', '#b197fc', '#f783ac'];
+  const swatches = PALETTE.map(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.setProperty('--sw', c);
+    b.title = c;
+    b.setAttribute('aria-label', `Màu ${c}`);
+    b.onclick = () => {
+      const input = $('draw-color');
+      input.value = c;
+      input.dispatchEvent(new Event('input'));
+      input.dispatchEvent(new Event('change'));
+    };
+    return b;
+  });
+  $('draw-palette').append(...swatches);
+  const syncPalette = () => swatches.forEach((b, i) => b.setAttribute('aria-pressed', String(PALETTE[i] === penColor.toLowerCase())));
+  syncPalette();
+  $('draw-color').oninput = event => {
+    penColor = event.target.value;
+    colorTouched = true;
+    syncPalette();
+    renderSuggestions();
+    render();
+  };
+  // Chế độ Chọn / Sửa: đổi màu là đổi màu hình đang chọn (ở chế độ Bút chỉ đổi màu cho nét và gợi ý kế tiếp).
+  $('draw-color').onchange = event => {
+    const target = tool === 'select' ? shapes.find(s => s.id === selectedShapeId) : null;
+    if (!target || target.color === event.target.value) return;
+    pushHistory();
+    target.color = event.target.value;
+    render();
+    setStatus('Đã đổi màu hình đang chọn.');
+  };
   $('draw-k').onchange = () => { dismissedGroupKey = null; computeActiveSuggestions(); render(); };
 
   $('draw-skip').onclick = () => {
@@ -642,20 +793,19 @@ export function initDrawMode() {
       .map(s => {
         const { d, segments } = bezierPath(s.m3.output, strokeCorners(s.m3, 0));
         coords += s.m3.output.length - (1 + 3 * segments); // 1 điểm M + 3 điểm mỗi cung C, so với số điểm của nét
-        return { type: 'path', d };
+        return { type: 'path', d, ...(s.color ? { color: s.color } : {}) };
       });
-    const allShapes = [...shapes.map(s => s.shape), ...strokePaths];
+    const allShapes = [...shapes.map(s => (s.color ? { ...s.shape, color: s.color } : s.shape)), ...strokePaths];
     if (!allShapes.length) return;
     try {
       // Nhúng ảnh vật thể dưới dạng data URI để tệp SVG tự chứa, mở ở đâu cũng thấy.
       const uris = {};
-      for (const label of new Set(allShapes.filter(s => s.type === 'object').map(s => s.label))) {
-        const res = await fetch(`assets/objects/${label}.svg`);
-        if (!res.ok) throw new Error(`không tải được ảnh vật thể ${label}`);
-        uris[label] = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(await res.text())}`;
+      for (const s of allShapes.filter(x => x.type === 'object')) {
+        const key = `${s.label}|${s.color ?? ''}`;
+        if (!(key in uris)) uris[key] = objectUri(await objectSvgText(s.label), s.color);
       }
       const { width, height } = canvasSize();
-      const svg = exportDrawingToSvg(allShapes, width, height, label => uris[label]);
+      const svg = exportDrawingToSvg(allShapes, width, height, (label, color) => uris[`${label}|${color ?? ''}`]);
       downloadBlob('smartsketch-drawing.svg', svg, 'image/svg+xml');
       setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3 dạng Bézier${coords > 0 ? `, bớt ${coords} tọa độ` : coords < 0 ? `, thêm ${-coords} tọa độ` : ''}).`);
     } catch (err) {
@@ -674,7 +824,7 @@ export function initDrawMode() {
       // Kiểm tra và xử lý xong toàn bộ trước khi thay trạng thái hiện tại.
       const data = JSON.parse(await file.text());
       const parsed = parseDrawing(data);
-      const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid') });
+      const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid'), ...(s.color ? { color: s.color } : {}) });
       const nextStrokes = parsed.strokes.map(toStroke);
       const nextShapes = parsed.shapes.map(({ sourceStrokes, ...rest }) => ({ ...rest, ...(sourceStrokes ? { sourceStrokes: sourceStrokes.map(toStroke) } : {}) }));
       pushHistory();
@@ -701,6 +851,7 @@ export function initDrawMode() {
     document.body.dataset.drawTheme = theme;
     $('draw-theme').setAttribute('aria-pressed', String(theme === 'dark'));
     $('draw-theme').textContent = theme === 'dark' ? 'Dark Grid' : 'Paper Mode';
+    if (!colorTouched) { penColor = CANVAS_COLORS[theme].processed; $('draw-color').value = penColor; syncPalette(); renderSuggestions(); }
     render();
   };
 

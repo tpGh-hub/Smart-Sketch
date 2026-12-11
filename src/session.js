@@ -4,6 +4,7 @@ export const LABEL_PATTERN = /^[a-z0-9_-]+$/;
 const PATH_PATTERN = /^[MLC0-9eE+\-., \t]+$/;
 const num = v => Number.isFinite(v);
 const isPoint = p => p && num(p.x) && num(p.y);
+const isColor = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
 
 /** Kiểm tra một hình sạch (từ tệp JSON người dùng mở) trước khi đưa vào bảng vẽ hoặc xuất SVG. */
 export function validateShape(shape) {
@@ -27,7 +28,7 @@ export function validateShape(shape) {
   return shape;
 }
 
-const strokeOut = s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}) });
+const strokeOut = s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}), ...(s.color ? { color: s.color } : {}) });
 
 /** Dựng nội dung tệp JSON; nét gốc của hình đã thay thế đi kèm hình (sourceStrokes) để mở lại vẫn khôi phục được. */
 export function serializeDrawing(strokes, shapes, canvas = { width: 1000, height: 600 }) {
@@ -36,8 +37,8 @@ export function serializeDrawing(strokes, shapes, canvas = { width: 1000, height
     canvas: { width: canvas.width, height: canvas.height },
     title: 'Bản vẽ Smart Sketch',
     strokes: strokes.map(strokeOut),
-    shapes: shapes.map(({ id, label, shape, sourceStrokes }) => ({
-      id, label, shape,
+    shapes: shapes.map(({ id, label, shape, sourceStrokes, color }) => ({
+      id, label, shape, ...(color ? { color } : {}),
       ...(sourceStrokes?.length ? { sourceStrokes: sourceStrokes.map(strokeOut) } : {}),
     })),
   };
@@ -49,7 +50,8 @@ function parseStrokes(list, where) {
     if (!s || typeof s !== 'object') throw new Error(`${where}[${i}] không hợp lệ.`);
     validatePoints(s.points);
     if (!s.points.length) throw new Error(`${where}[${i}] không có điểm.`);
-    return { id: typeof s.id === 'string' && s.id ? s.id : `imp-${where}-${i}`, points: s.points, capture: s.capture, anchors: s.anchors ?? [] };
+    if (s.color !== undefined && !isColor(s.color)) throw new Error(`${where}[${i}] có màu không hợp lệ.`);
+    return { id: typeof s.id === 'string' && s.id ? s.id : `imp-${where}-${i}`, points: s.points, capture: s.capture, anchors: s.anchors ?? [], ...(s.color ? { color: s.color } : {}) };
   });
 }
 
@@ -67,7 +69,8 @@ export function parseDrawing(data) {
       if (ids.has(s.id)) throw new Error(`shapes[${i}].sourceStrokes có mã trùng: ${s.id}.`);
       ids.add(s.id);
     }
-    return { id: e.id, label: e.label, shape: validateShape(e.shape), ...(sourceStrokes ? { sourceStrokes } : {}) };
+    if (e.color !== undefined && !isColor(e.color)) throw new Error(`shapes[${i}] có màu không hợp lệ.`);
+    return { id: e.id, label: e.label, shape: validateShape(e.shape), ...(e.color ? { color: e.color } : {}), ...(sourceStrokes ? { sourceStrokes } : {}) };
   });
   return { strokes, shapes };
 }
