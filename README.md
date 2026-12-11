@@ -38,12 +38,6 @@ Script bổ sung: `node scripts/eval_e3_app.mjs` (E3 theo cấu hình của ứn
 
 B5 nhiều hạt giống (50 lần nhiễu khác nhau cho nét chữ V): `python experiments/dump_b5_seeds.py --n 50` (in số liệu Python và ghi `results/b5_seeds.json`), rồi `node scripts/eval_e1_b5_seeds.mjs` (M1/M2/M3 của ứng dụng, ghi `results/e1_b5_seeds.txt`).
 
-### Thống kê cho E5 (luồng sử dụng)
-
-Trên giao diện Vẽ, nút **Thống kê E5** tải `smartsketch-session-stats.json`: số nét, số lần có gợi ý, số lần chọn (và thứ hạng ứng viên được chọn), số lần chọn ngay gợi ý đầu, số lần Bỏ qua, số lần hoàn tác, và thời gian từ lúc nhả chuột đến lúc gợi ý được tính xong (ms). Bộ đếm tính từ lúc mở trang; tải lại trang thì đếm lại từ đầu. Bộ đếm nằm ở `src/session.js`.
-
-Gộp số liệu của mọi người dùng thử: mỗi người tải một tệp thống kê, đổi tên theo mã người dùng thử (ví dụ `U1.json`, không dùng tên thật vì thư mục này nằm trong repo), đặt tất cả vào `results/e5/`, rồi chạy `node scripts/aggregate_e5.mjs`. Script in bảng theo từng phiên cùng dòng tổng (tỷ lệ chọn ngay gợi ý đầu, tỷ lệ chọn và tỷ lệ Bỏ qua tính trên số quyết định = chọn + Bỏ qua, số lần hoàn tác, độ trễ trung vị và bách phân vị 95) và ghi `results/e5_summary.md`. Tỷ lệ hoàn thành kịch bản không nằm trong tệp, người quan sát ghi tay.
-
 ### Script Python cho E1 / E2 (`V6`, `V11`, `B9`)
 
 ```powershell

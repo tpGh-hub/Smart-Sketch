@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { serializeDrawing, parseDrawing, validateShape, createSessionStats, aggregateSessions } from '../src/session.js';
+import { serializeDrawing, parseDrawing, validateShape } from '../src/session.js';
 import { exportDrawingToSvg, shapeToSvg } from '../src/fit.js';
 
 const pts = [{ x: 0, y: 0, t: 0 }, { x: 10, y: 5, t: 5 }, { x: 20, y: 0, t: 9 }];
@@ -45,46 +45,6 @@ test('xuất SVG dùng được đường dẫn gốc tuỳ chọn cho vật th�
   assert.match(exportDrawingToSvg([house]), /href="assets\/objects\/house\.svg"/);
   assert.match(exportDrawingToSvg([house, triangle], 1000, 600, l => `data:image/svg+xml,${l}`), /href="data:image\/svg\+xml,house"/);
   assert.throws(() => shapeToSvg({ ...house, label: 'a b' }), /Nhãn/);
-});
-
-test('thống kê E5: chọn gợi ý đầu, Bỏ qua, hoàn tác, độ trễ', () => {
-  const st = createSessionStats(() => 'T');
-  st.stroke(10, true); st.stroke(30, true); st.stroke(20, false);
-  st.accept(0); st.accept(2); st.skip(); st.undo(); st.undo();
-  const s = st.summary();
-  assert.equal(s.strokes, 3);
-  assert.equal(s.suggestionsShown, 2);
-  assert.equal(s.accepted, 2);
-  assert.equal(s.acceptedFirst, 1);
-  assert.deepEqual(s.acceptedRanks, [0, 2]);
-  assert.equal(s.skipped, 1);
-  assert.equal(s.undone, 2);
-  assert.equal(s.medianLatencyMs, 20);
-  assert.equal(createSessionStats().summary().medianLatencyMs, null);
-});
-
-test('gộp thống kê E5 của nhiều người dùng: tổng, tỷ lệ, bách phân vị và phiên rỗng', () => {
-  const mk = (name, f) => { const st = createSessionStats(() => 'T'); f(st); return { name, ...st.summary() }; };
-  const a = mk('an', st => { st.stroke(10, true); st.stroke(20, true); st.accept(0); st.accept(1); st.skip(); });
-  const b = mk('binh', st => { st.stroke(30, true); st.stroke(40, false); st.accept(0); st.undo(); });
-  const empty = mk('trong', () => {});
-  const { perSession, total } = aggregateSessions([a, b, empty]);
-  assert.equal(total.sessions, 3);
-  assert.equal(total.strokes, 4);
-  assert.equal(total.suggestionsShown, 3);
-  assert.equal(total.accepted, 3);
-  assert.equal(total.acceptedFirst, 2);
-  assert.equal(total.skipped, 1);
-  assert.equal(total.undone, 1);
-  assert.equal(total.firstRate, 2 / 3);
-  assert.equal(total.acceptRate, 3 / 4);
-  assert.equal(total.skipRate, 1 / 4);
-  assert.equal(total.medianLatencyMs, 25);
-  assert.equal(total.p95LatencyMs, 40);
-  assert.equal(total.maxLatencyMs, 40);
-  assert.equal(perSession[2].firstRate, null);
-  assert.equal(perSession[2].medianLatencyMs, null);
-  assert.equal(aggregateSessions([]).total.medianLatencyMs, null);
 });
 
 test('lưu bản vẽ ghi đúng kích thước vùng vẽ, mặc định 1000 × 600', () => {

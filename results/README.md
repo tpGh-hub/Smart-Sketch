@@ -13,7 +13,6 @@ Cập nhật 10/12/2026. Chạy lại bằng các lệnh ở `README.md` gốc. 
 | `e3_quickdraw_metrics.json`, `e3_summary.md`, `e3_confusion.png`, `e3_rerun_10-12.txt` | `scripts/eval_e3.mjs`, `experiments/build_e3_report.py` | E3 trên Quick, Draw!. Khóa `mouseResult` trong json là phép thử phụ (50 mẫu mỗi lớp, tính trên nét thô), **không** phải số của báo cáo |
 | `e3_app.txt` | `scripts/eval_e3_app.mjs` | E3 theo cấu hình của ứng dụng (24 lớp, 213 mẫu) trên 42 mẫu vẽ chuột (top-5 90,5%) |
 | `e4_summary.md` | tóm tắt kết quả của `scripts/eval_e4.mjs` (script chỉ in ra màn hình, file này được ghi lại từ kết quả chạy) | E4 (gom nét) |
-| `e5_summary.md` | `scripts/aggregate_e5.mjs` | E5, chưa có số liệu (cần người dùng thử) |
 
 File sao lưu và bản cũ nằm ở `_luu_tru_10-12-2026/` (ngoài thư mục mã nguồn).
 

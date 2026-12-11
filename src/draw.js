@@ -7,7 +7,7 @@ import { beautifyShape } from './beautify.js';
 import { strokeWidths } from './ink.js';
 import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath } from './editor.js';
 import { fillCoordinates, CANVAS_COLORS } from './view.js';
-import { serializeDrawing, parseDrawing, createSessionStats } from './session.js';
+import { serializeDrawing, parseDrawing } from './session.js';
 
 const LABEL_VI = {
   circle: 'Hình tròn',
@@ -58,7 +58,6 @@ export function initDrawMode() {
   let dragState = null; // { mode: 'move'|'resize', shapeId, handleId, startPt, startBox, originalShape, snapshot }
   let theme = 'dark';
   const imageCache = new Map();
-  const stats = createSessionStats();
 
   const snapshot = () => ({
     strokes: structuredClone(strokes),
@@ -371,7 +370,6 @@ export function initDrawMode() {
 
   function acceptCandidate(label) {
     if (!activeGroup) return;
-    stats.accept(activeGroup.candidates.findIndex(c => c.label === label));
     pushHistory();
     const { group, corners } = activeGroup;
     const shape = fitShape(group.points, corners, label);
@@ -517,7 +515,6 @@ export function initDrawMode() {
       if (event.type !== 'pointercancel') draft.push(getCoords(event));
       const raw = draft;
       draft = null;
-      const releasedAt = performance.now();
       pushHistory();
       const id = `draw-${Date.now()}-${strokes.length}`;
       const stroke = { id, points: raw, capture: captureMeta, anchors: [] };
@@ -526,7 +523,6 @@ export function initDrawMode() {
       // Allow grouping when user continues drawing the same shape
       dismissedGroupKey = null;
       computeActiveSuggestions();
-      stats.stroke(performance.now() - releasedAt, Boolean(activeGroup));
       const top = activeGroup?.candidates?.[0];
       setStatus(`Đã làm mượt M3 (${m3.detected.length} góc)${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
       updateButtons();
@@ -546,7 +542,6 @@ export function initDrawMode() {
 
   $('draw-skip').onclick = () => {
     if (!activeGroup) return;
-    stats.skip();
     dismissedGroupKey = activeGroup.key;
     activeGroup = null;
     previewShape = null;
@@ -557,7 +552,6 @@ export function initDrawMode() {
 
   $('draw-undo').onclick = () => {
     if (!history.length) return;
-    stats.undo();
     const prev = history.pop();
     strokes = prev.strokes;
     shapes = prev.shapes;
@@ -667,11 +661,6 @@ export function initDrawMode() {
     } catch (err) {
       setStatus(`Không xuất được SVG: ${err.message}`);
     }
-  };
-
-  $('draw-export-stats').onclick = () => {
-    downloadBlob('smartsketch-session-stats.json', JSON.stringify(stats.summary(), null, 2), 'application/json');
-    setStatus('Đã tải thống kê phiên (E5).');
   };
 
   $('draw-save-json').onclick = () => {
