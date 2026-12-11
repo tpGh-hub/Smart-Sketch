@@ -30,10 +30,10 @@ export function validateShape(shape) {
 const strokeOut = s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}) });
 
 /** Dựng nội dung tệp JSON; nét gốc của hình đã thay thế đi kèm hình (sourceStrokes) để mở lại vẫn khôi phục được. */
-export function serializeDrawing(strokes, shapes) {
+export function serializeDrawing(strokes, shapes, canvas = { width: 1000, height: 600 }) {
   return {
     version: 1,
-    canvas: { width: 1000, height: 600 },
+    canvas: { width: canvas.width, height: canvas.height },
     title: 'Bản vẽ Smart Sketch',
     strokes: strokes.map(strokeOut),
     shapes: shapes.map(({ id, label, shape, sourceStrokes }) => ({
@@ -77,6 +77,34 @@ const median = a => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
+
+const rate = (a, b) => (b ? a / b : null);
+const percentile = (a, p) => {
+  if (!a.length) return null;
+  const s = [...a].sort((x, y) => x - y);
+  return s[Math.min(s.length - 1, Math.ceil(p * s.length) - 1)];
+};
+
+/** Gộp thống kê của nhiều phiên E5 thành từng dòng theo phiên và một dòng tổng. Tỷ lệ chọn và Bỏ qua tính trên số quyết định (chọn + Bỏ qua), vì một nhóm nhiều nét có thể hiện gợi ý sau mỗi nét. */
+export function aggregateSessions(sessions) {
+  const row = s => ({
+    name: s.name ?? '',
+    strokes: s.strokes, suggestionsShown: s.suggestionsShown, accepted: s.accepted, acceptedFirst: s.acceptedFirst,
+    skipped: s.skipped, undone: s.undone,
+    firstRate: rate(s.acceptedFirst, s.accepted), skipRate: rate(s.skipped, s.accepted + s.skipped),
+    medianLatencyMs: median(s.latenciesMs),
+  });
+  const sum = k => sessions.reduce((t, s) => t + s[k], 0);
+  const lat = sessions.flatMap(s => s.latenciesMs);
+  const total = {
+    sessions: sessions.length, strokes: sum('strokes'), suggestionsShown: sum('suggestionsShown'), accepted: sum('accepted'),
+    acceptedFirst: sum('acceptedFirst'), skipped: sum('skipped'), undone: sum('undone'),
+    acceptRate: rate(sum('accepted'), sum('accepted') + sum('skipped')), firstRate: rate(sum('acceptedFirst'), sum('accepted')),
+    skipRate: rate(sum('skipped'), sum('accepted') + sum('skipped')),
+    medianLatencyMs: median(lat), p95LatencyMs: percentile(lat, 0.95), maxLatencyMs: lat.length ? Math.max(...lat) : null,
+  };
+  return { perSession: sessions.map(row), total };
+}
 
 /** Bộ đếm cho thử nghiệm E5: chọn ngay gợi ý đầu, số lần Bỏ qua, hoàn tác, thời gian từ lúc nhả chuột đến lúc có gợi ý. */
 export function createSessionStats(now = () => new Date().toISOString()) {

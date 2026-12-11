@@ -1,33 +1,33 @@
-﻿QuickDraw (10/class, 140 templates): {
-  samples: 210,
-  top1: 0.6048,
-  top3: 0.8571,
-  top5: 0.9381,
-  avgMsPerQuery: 37.265,
+QuickDraw (10/class, 240 templates): {
+  samples: 360,
+  top1: 0.5167,
+  top3: 0.7444,
+  top5: 0.8694,
+  avgMsPerQuery: 69.859,
   confusion: undefined
 }
-QuickDraw (50/class, 700 templates): {
-  samples: 210,
-  top1: 0.7143,
-  top3: 0.9095,
-  top5: 0.9667,
-  avgMsPerQuery: 226.701,
+QuickDraw (50/class, 1200 templates): {
+  samples: 360,
+  top1: 0.6472,
+  top3: 0.85,
+  top5: 0.9194,
+  avgMsPerQuery: 333.579,
   confusion: undefined
 }
-QuickDraw (200/class, 2800 templates): {
-  samples: 210,
-  top1: 0.7667,
-  top3: 0.9238,
-  top5: 0.9714,
-  avgMsPerQuery: 937.872,
+QuickDraw (200/class, 4800 templates): {
+  samples: 360,
+  top1: 0.6806,
+  top3: 0.8611,
+  top5: 0.9222,
+  avgMsPerQuery: 1377.057,
   confusion: undefined
 }
 Mouse Drawings Evaluation (50/class + default): {
   samples: 42,
-  top1: 0.7143,
-  top3: 0.9048,
-  top5: 0.9762,
-  avgMsPerQuery: 238.509,
+  top1: 0.6667,
+  top3: 0.8095,
+  top5: 0.9048,
+  avgMsPerQuery: 386.696,
   confusion: undefined
 }
 Saved results/e3_quickdraw_metrics.json

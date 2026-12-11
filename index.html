@@ -24,12 +24,14 @@
       <div class="draw-controls">
         <label class="check-inline"><input id="draw-show-corners" type="checkbox" checked> Góc M3</label>
         <label class="check-inline"><input id="draw-show-raw" type="checkbox"> Nét gốc</label>
+        <label class="check-inline" title="Nét đậm khi vẽ chậm hoặc nhấn mạnh (bút cảm ứng), mảnh khi vẽ nhanh; chỉ đổi cách hiển thị"><input id="draw-show-ink" type="checkbox" checked> Nét ngòi</label>
         <label class="check-inline">Gợi ý <select id="draw-k"><option value="3">Top 3</option><option value="5" selected>Top 5</option></select></label>
         <button id="draw-theme" aria-pressed="true">Dark Grid</button>
       </div>
       <div class="draw-actions">
         <button id="draw-undo" disabled>↶ Hoàn tác</button>
         <button id="draw-restore-original" disabled title="Khôi phục nét gốc từ hình đã thay thế">Giữ nét gốc</button>
+        <button id="draw-beautify" disabled title="Làm đều hình đang chọn: vuông góc, bằng nhau, nằm ngang hoặc thẳng đứng (chỉ khi hình đã gần đúng)">Làm đều</button>
         <button id="draw-delete" disabled>Xóa chọn</button>
         <button id="draw-clear" disabled>Xóa hết</button>
         <button id="draw-save-json" disabled>Lưu JSON</button>
@@ -47,7 +49,7 @@
     </div>
     <div class="draw-canvas-wrap">
       <canvas id="draw-canvas" width="1000" height="600" aria-label="Vùng vẽ Smart Sketch"></canvas>
-      <span class="canvas-corner">1000 × 600 · M3 + $P + V13</span>
+      <span class="canvas-corner"><span id="canvas-size">1000 × 600</span> px · M3 + $P + V13</span>
     </div>
     <div class="status-row draw-foot">
       <p id="draw-status" role="status" aria-live="polite">Sẵn sàng · Vẽ tam giác 3 nét hoặc hình cơ bản để nhận gợi ý $P.</p>

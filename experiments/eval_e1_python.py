@@ -18,8 +18,8 @@ def sample_poly(points, n):
     return np.column_stack([np.interp(u, lengths, points[:, k]) for k in range(2)])
 
 
-def build_cases():
-    rng = np.random.default_rng(SEED)
+def build_cases(seed=SEED):
+    rng = np.random.default_rng(seed)
     n = 105
     x = np.linspace(10, 210, n)
     straight = np.column_stack([x, np.full(n, 65.0)])

@@ -1,0 +1,2 @@
+﻿chỉ 21 mẫu mặc định: 21 mẫu, 42 mẫu vẽ; top-1 50.00%, top-3 73.81%, top-5 80.95%, 4.0 ms/lượt
+21 mặc định + 8 Quick, Draw!/lớp (ứng dụng): 133 mẫu, 42 mẫu vẽ; top-1 54.76%, top-3 80.95%, top-5 95.24%, 25.0 ms/lượt

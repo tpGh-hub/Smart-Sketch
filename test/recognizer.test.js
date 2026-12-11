@@ -52,7 +52,7 @@ test('A8 ($P): selectTemplatesPerClass trích đúng số mẫu mỗi lớp và 
   if (existsSync(refPath)) {
     const refs = JSON.parse(readFileSync(refPath, 'utf8'));
     const subset = selectTemplatesPerClass(refs, 8);
-    assert.equal(subset.length, 14 * 8);
+    assert.equal(subset.length, 24 * 8);
     const rec = createDollarPRecognizer([...getDefaultTemplates(), ...subset]);
     const tri = [{ x: 100, y: 100 }, { x: 240, y: 100 }, { x: 170, y: 220 }, { x: 100, y: 100 }];
     assert.equal(rec.recognize(tri, 5)[0].label, 'triangle');

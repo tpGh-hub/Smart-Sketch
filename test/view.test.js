@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canvasViewport, canvasCoordinates, zoomCanvas, differenceVectors, numericParameter, differenceProfile, magnifiedDifference } from '../src/view.js';
+import { canvasViewport, canvasCoordinates, fillCoordinates, zoomCanvas, differenceVectors, numericParameter, differenceProfile, magnifiedDifference } from '../src/view.js';
 import { mapRaw } from '../src/geometry.js';
 
 test('responsive canvas preserves aspect ratio and reverses pointer coordinates', () => {
@@ -77,4 +77,10 @@ test('Diff profile counts raw points, includes resampled knots, and finds true m
   assert.equal(differenceProfile([], []).maximum, null);
   output[2].y = 0.2;
   assert.equal(differenceProfile(raw, output).changed, 1);
+});
+
+test('vùng vẽ lấp đầy khung: tọa độ chuột giữ nguyên trong khung và bị kẹp ở mép', () => {
+  assert.deepEqual(fillCoordinates(120.5, 40, 1564, 528), { x: 120.5, y: 40 });
+  assert.deepEqual(fillCoordinates(-5, 9999, 1564, 528), { x: 0, y: 528 });
+  assert.deepEqual(fillCoordinates(1600, -1, 1564, 528), { x: 1564, y: 0 });
 });

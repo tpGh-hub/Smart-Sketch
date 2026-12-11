@@ -1,23 +1,27 @@
 /**
  * A7 · Kiệt: Tải tập mẫu Quick, Draw! simplified (NDJSON) cho 9 lớp hình học và 5 lớp vật thể.
  * Giấy phép dữ liệu: CC BY 4.0 (Google Quick, Draw! Dataset).
- * Chạy: node scripts/download_quickdraw.mjs [--per-class 250] [--ref 50]
+ * Chạy: node scripts/download_quickdraw.mjs [--per-class 250] [--ref 50] [--append]
+ * --append: giữ nguyên dữ liệu đã tải, chỉ tải các lớp chưa có trong manifest.json rồi nối vào.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 export const QUICKDRAW_GEOMETRY = ['circle', 'triangle', 'square', 'hexagon', 'octagon', 'line', 'zigzag', 'star', 'diamond'];
 export const QUICKDRAW_OBJECTS = ['house', 'cat', 'tree', 'fish', 'crown'];
-export const ALL_CLASSES = [...QUICKDRAW_GEOMETRY, ...QUICKDRAW_OBJECTS];
+// Thêm ngày 11/12/2026: 10 vật thể phức tạp hơn (cùng cách tải; dùng --append để chỉ tải lớp còn thiếu).
+export const QUICKDRAW_EXTRA = ['sun', 'moon', 'cloud', 'flower', 'car', 'bicycle', 'umbrella', 'apple', 'airplane', 'sailboat'];
+export const ALL_CLASSES = [...QUICKDRAW_GEOMETRY, ...QUICKDRAW_OBJECTS, ...QUICKDRAW_EXTRA];
 
 const BASE_URL = 'https://storage.googleapis.com/quickdraw_dataset/full/simplified';
 
 function parseArgs(argv) {
-  const out = { perClass: 250, ref: 50, outDir: 'data/quickdraw' };
+  const out = { perClass: 250, ref: 50, outDir: 'data/quickdraw', append: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--per-class') out.perClass = Number(argv[++i]);
     else if (argv[i] === '--ref') out.ref = Number(argv[++i]);
     else if (argv[i] === '--out-dir') out.outDir = argv[++i];
+    else if (argv[i] === '--append') out.append = true;
   }
   return out;
 }
@@ -70,20 +74,24 @@ async function main() {
   const outDir = resolve(args.outDir);
   await mkdir(outDir, { recursive: true });
 
-  const manifest = {
+  const readJson = async name => JSON.parse(await readFile(resolve(outDir, name), 'utf8'));
+  const old = args.append ? await readJson('manifest.json') : null;
+  const manifest = old ?? {
     source: 'Google Quick, Draw! simplified dataset',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     downloadedAt: new Date().toISOString(),
     geometryClasses: QUICKDRAW_GEOMETRY,
-    objectClasses: QUICKDRAW_OBJECTS,
     classes: {},
   };
+  manifest.objectClasses = [...QUICKDRAW_OBJECTS, ...QUICKDRAW_EXTRA];
+  if (old) manifest.extraDownloadedAt = new Date().toISOString();
 
-  const refTemplates = [];
-  const testSamples = [];
+  const refTemplates = old ? await readJson('templates_ref.json') : [];
+  const testSamples = old ? await readJson('test_samples.json') : [];
 
   for (const cls of ALL_CLASSES) {
+    if (old && manifest.classes[normalizeLabel(cls)]) continue;
     const label = normalizeLabel(cls);
     console.log(`Downloading ${cls}...`);
     const items = await fetchClassLines(cls, args.perClass);

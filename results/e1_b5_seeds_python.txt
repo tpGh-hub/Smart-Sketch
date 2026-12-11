@@ -1,0 +1,6 @@
+Python, 50 hạt giống, lệch góc đỉnh (độ): trung bình ± độ lệch chuẩn | trung vị | RMSE trung bình
+Raw                        14.91 ± 12.13 |  11.75 | 3.110 | so với Raw: +0.00 ± 0.00 | hạt giống đầu: 6.69
+Fixed MA (w=9)             32.77 ±  6.14 |  32.18 | 1.281 | so với Raw: +17.86 ± 1.79 | hạt giống đầu: 24.18
+AMA-inspired               14.70 ±  8.51 |  14.91 | 1.659 | so với Raw: -0.21 ± 1.94 | hạt giống đầu: 4.77
+Global quadratic           36.55 ±  4.19 |  36.88 | 1.212 | so với Raw: +21.65 ± 1.81 | hạt giống đầu: 34.20
+Feature-aware quadratic    31.92 ±  6.68 |  30.86 | 1.184 | so với Raw: +17.01 ± 1.90 | hạt giống đầu: 28.30

@@ -2,8 +2,11 @@ import { processStroke } from './pipeline.js';
 import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from './contracts.js';
 import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass } from './recognizer.js';
 import { exportDrawingToSvg } from './fit.js';
+import { bezierPath } from './bezier.js';
+import { beautifyShape } from './beautify.js';
+import { strokeWidths } from './ink.js';
 import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath } from './editor.js';
-import { canvasViewport, canvasCoordinates, CANVAS_COLORS } from './view.js';
+import { fillCoordinates, CANVAS_COLORS } from './view.js';
 import { serializeDrawing, parseDrawing, createSessionStats } from './session.js';
 
 const LABEL_VI = {
@@ -21,6 +24,16 @@ const LABEL_VI = {
   tree: 'Cái cây',
   fish: 'Con cá',
   crown: 'Vương miện',
+  sun: 'Mặt trời',
+  moon: 'Mặt trăng',
+  cloud: 'Đám mây',
+  flower: 'Bông hoa',
+  car: 'Ô tô',
+  bicycle: 'Xe đạp',
+  umbrella: 'Cái ô',
+  apple: 'Quả táo',
+  airplane: 'Máy bay',
+  sailboat: 'Thuyền buồm',
 };
 
 const displayLabel = label => LABEL_VI[label] ? `${LABEL_VI[label]} (${label})` : label;
@@ -67,6 +80,7 @@ export function initDrawMode() {
     $('draw-undo').disabled = !history.length;
     $('draw-clear').disabled = !strokes.length && !shapes.length;
     $('draw-delete').disabled = !selectedShapeId;
+    $('draw-beautify').disabled = !selectedShapeId;
     $('draw-restore-original').disabled = !selectedShapeId || !shapes.find(s => s.id === selectedShapeId)?.sourceStrokes?.length;
     $('draw-export-svg').disabled = !strokes.length && !shapes.length;
     $('draw-save-json').disabled = !strokes.length && !shapes.length;
@@ -161,12 +175,9 @@ export function initDrawMode() {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    const v = canvasViewport(rect.width, rect.height, { zoom: 1, centerX: 500, centerY: 300 });
-    ctx.setTransform(v.scale * dpr, 0, 0, v.scale * dpr, v.x * dpr, v.y * dpr);
-
-    ctx.strokeStyle = colors.frame;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(0, 0, 1000, 600);
+    // Vùng vẽ lấp đầy khung: 1 đơn vị tọa độ = 1 điểm ảnh CSS, gốc ở góc trên trái.
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    $('canvas-size').textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
@@ -208,9 +219,20 @@ export function initDrawMode() {
         ctx.save();
         ctx.strokeStyle = colors.processed;
         ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-        ctx.stroke();
+        const widths = $('draw-show-ink').checked ? strokeWidths(pts, s.raw) : null;
+        if (widths) {
+          for (let i = 1; i < pts.length; i++) {
+            ctx.lineWidth = (widths[i - 1] + widths[i]) / 2;
+            ctx.beginPath();
+            ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+            ctx.lineTo(pts[i].x, pts[i].y);
+            ctx.stroke();
+          }
+        } else {
+          ctx.beginPath();
+          pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+          ctx.stroke();
+        }
         if (pts.length === 1) {
           ctx.fillStyle = colors.processed;
           ctx.beginPath();
@@ -376,9 +398,11 @@ export function initDrawMode() {
   function getCoords(event) {
     const rect = canvas.getBoundingClientRect();
     return {
-      ...canvasCoordinates(event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, { zoom: 1, centerX: 500, centerY: 300 }),
+      ...fillCoordinates(event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height),
       // Điểm đầu nét (chưa có draft) có t = 0; startTime chỉ được gán sau lần gọi này.
       t: draft ? Math.max(draft.at(-1).t ?? 0, event.timeStamp - startTime, 0) : 0,
+      // Lực nhấn chỉ ghi cho bút cảm ứng (chuột luôn báo 0 hoặc 0,5); dùng để vẽ độ dày, không đi vào M3.
+      ...(event.pointerType === 'pen' ? { p: event.pressure } : {}),
     };
   }
 
@@ -386,27 +410,26 @@ export function initDrawMode() {
     if (event.button !== 0 || activePointer !== null) return;
     const pt = getCoords(event);
 
-    if (tool === 'select') {
-      const selected = shapes.find(s => s.id === selectedShapeId);
-      if (selected) {
-        const handle = hitTestHandle(selected.shape, pt);
-        if (handle) {
-          activePointer = event.pointerId;
-          dragState = {
-            mode: 'resize',
-            shapeId: selected.id,
-            handleId: handle,
-            startPt: pt,
-            startBox: shapeBbox(selected.shape),
-            originalShape: structuredClone(selected.shape),
-            snapshot: snapshot(),
-            moved: false,
-          };
-          canvas.setPointerCapture(activePointer);
-          return;
-        }
-      }
+    // Tay nắm của hình đang chọn dùng được cả ở chế độ Bút, vì sau khi thay thế hình vẫn được chọn.
+    const selected = shapes.find(s => s.id === selectedShapeId);
+    const handle = selected && hitTestHandle(selected.shape, pt);
+    if (handle) {
+      activePointer = event.pointerId;
+      dragState = {
+        mode: 'resize',
+        shapeId: selected.id,
+        handleId: handle,
+        startPt: pt,
+        startBox: shapeBbox(selected.shape),
+        originalShape: structuredClone(selected.shape),
+        snapshot: snapshot(),
+        moved: false,
+      };
+      canvas.setPointerCapture(activePointer);
+      return;
+    }
 
+    if (tool === 'select') {
       const hit = [...shapes].reverse().find(s => hitTestShape(s.shape, pt));
       selectedShapeId = hit ? hit.id : null;
       if (hit) {
@@ -517,6 +540,7 @@ export function initDrawMode() {
   $('draw-tool-pen').onclick = () => { tool = 'pen'; updateButtons(); setStatus('Chế độ Bút (M3): vẽ tự do bằng chuột.'); };
   $('draw-tool-select').onclick = () => { tool = 'select'; updateButtons(); setStatus('Chế độ Chọn / Sửa (V13): bấm vào hình để kéo thả hoặc co giãn.'); };
   $('draw-show-raw').onchange = render;
+  $('draw-show-ink').onchange = render;
   $('draw-show-corners').onchange = render;
   $('draw-k').onchange = () => { dismissedGroupKey = null; computeActiveSuggestions(); render(); };
 
@@ -563,6 +587,20 @@ export function initDrawMode() {
     setStatus('Đã khôi phục nét gốc từ hình thay thế.');
   };
 
+  $('draw-beautify').onclick = () => {
+    const target = shapes.find(s => s.id === selectedShapeId);
+    if (!target) return;
+    const result = beautifyShape(target.shape);
+    if (!result.changed) {
+      setStatus('Hình này đã đều hoặc chưa đủ gần các ràng buộc (góc vuông, cạnh bằng nhau, nằm ngang/thẳng đứng) để làm đều.');
+      return;
+    }
+    pushHistory();
+    target.shape = result.shape;
+    render();
+    setStatus(`Đã làm đều: ${result.note}. Hoàn tác để quay lại hình trước.`);
+  };
+
   $('draw-delete').onclick = () => {
     if (!selectedShapeId) return;
     pushHistory();
@@ -597,10 +635,21 @@ export function initDrawMode() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const canvasSize = () => {
+    const r = canvas.getBoundingClientRect();
+    return { width: Math.round(r.width), height: Math.round(r.height) };
+  };
+
   $('draw-export-svg').onclick = async () => {
+    // Nét tự do xuất thành đường Bézier bậc ba (cắt tại các góc M3) thay cho chuỗi đoạn thẳng dày.
+    let coords = 0;
     const strokePaths = strokes
       .filter(s => s.m3.output.length >= 2)
-      .map(s => ({ type: 'path', d: s.m3.output.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') }));
+      .map(s => {
+        const { d, segments } = bezierPath(s.m3.output, strokeCorners(s.m3, 0));
+        coords += s.m3.output.length - (1 + 3 * segments); // 1 điểm M + 3 điểm mỗi cung C, so với số điểm của nét
+        return { type: 'path', d };
+      });
     const allShapes = [...shapes.map(s => s.shape), ...strokePaths];
     if (!allShapes.length) return;
     try {
@@ -611,9 +660,10 @@ export function initDrawMode() {
         if (!res.ok) throw new Error(`không tải được ảnh vật thể ${label}`);
         uris[label] = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(await res.text())}`;
       }
-      const svg = exportDrawingToSvg(allShapes, 1000, 600, label => uris[label]);
+      const { width, height } = canvasSize();
+      const svg = exportDrawingToSvg(allShapes, width, height, label => uris[label]);
       downloadBlob('smartsketch-drawing.svg', svg, 'image/svg+xml');
-      setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3).`);
+      setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3 dạng Bézier${coords > 0 ? `, bớt ${coords} tọa độ` : coords < 0 ? `, thêm ${-coords} tọa độ` : ''}).`);
     } catch (err) {
       setStatus(`Không xuất được SVG: ${err.message}`);
     }
@@ -625,7 +675,7 @@ export function initDrawMode() {
   };
 
   $('draw-save-json').onclick = () => {
-    downloadBlob('smartsketch-draw.json', JSON.stringify(serializeDrawing(strokes, shapes), null, 2), 'application/json');
+    downloadBlob('smartsketch-draw.json', JSON.stringify(serializeDrawing(strokes, shapes, canvasSize()), null, 2), 'application/json');
   };
 
   $('draw-open-json').onchange = async event => {
@@ -633,7 +683,8 @@ export function initDrawMode() {
     if (!file) return;
     try {
       // Kiểm tra và xử lý xong toàn bộ trước khi thay trạng thái hiện tại.
-      const parsed = parseDrawing(JSON.parse(await file.text()));
+      const data = JSON.parse(await file.text());
+      const parsed = parseDrawing(data);
       const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid') });
       const nextStrokes = parsed.strokes.map(toStroke);
       const nextShapes = parsed.shapes.map(({ sourceStrokes, ...rest }) => ({ ...rest, ...(sourceStrokes ? { sourceStrokes: sourceStrokes.map(toStroke) } : {}) }));
@@ -645,7 +696,11 @@ export function initDrawMode() {
       computeActiveSuggestions();
       updateButtons();
       render();
-      setStatus(`Đã mở ${file.name}.`);
+      const now = canvasSize();
+      const larger = data.canvas && (data.canvas.width > now.width || data.canvas.height > now.height);
+      setStatus(larger
+        ? `Đã mở ${file.name}, nhưng bản vẽ rộng ${data.canvas.width} × ${data.canvas.height} lớn hơn vùng vẽ hiện tại (${now.width} × ${now.height}); phóng to cửa sổ để thấy đủ.`
+        : `Đã mở ${file.name}.`);
     } catch (err) {
       setStatus(`Không mở được JSON: ${err.message}`);
     }

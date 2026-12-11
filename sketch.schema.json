@@ -32,10 +32,14 @@
           ],
           "properties": {
             "width": {
-              "const": 1000
+              "type": "integer",
+              "minimum": 1,
+              "description": "Tệp thu nét (collect.html) dùng 1000; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
             },
             "height": {
-              "const": 600
+              "type": "integer",
+              "minimum": 1,
+              "description": "Tệp thu nét (collect.html) dùng 600; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
             }
           }
         },

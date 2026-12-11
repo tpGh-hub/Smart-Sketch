@@ -10,6 +10,11 @@ export function canvasCoordinates(x, y, width, height, view) {
   return { x: Math.max(0, Math.min(1000, (x - v.x) / v.scale)), y: Math.max(0, Math.min(600, (y - v.y) / v.scale)) };
 }
 
+/** Vùng vẽ lấp đầy khung (1 đơn vị = 1 điểm ảnh CSS): tọa độ chuột trong khung, kẹp vào mép. */
+export function fillCoordinates(x, y, width, height) {
+  return { x: Math.max(0, Math.min(width, x)), y: Math.max(0, Math.min(height, y)) };
+}
+
 export function zoomCanvas(view, width, height, zoom, x = width / 2, y = height / 2) {
   const before = canvasViewport(width, height, view);
   const next = { ...view, zoom: Math.max(1, Math.min(8, zoom)) };

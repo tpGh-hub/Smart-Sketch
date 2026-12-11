@@ -3,9 +3,9 @@
 ## 1. Quick, Draw! simplified (`A7`)
 - **Nguồn:** Google Quick, Draw! (`https://storage.googleapis.com/quickdraw_dataset/full/simplified/`)
 - **Giấy phép:** Creative Commons Attribution 4.0 International (**CC BY 4.0**)
-- **Tập lớp (9 hình học + 5 vật thể ít nét):**
+- **Tập lớp (9 hình học + 15 vật thể; 5 vật thể đầu tải 04/12, 10 vật thể sau thêm 11/12 bằng `--append`, cùng 300 mẫu/lớp, 200 mẫu tham chiếu):**
   - Hình học: `circle`, `triangle`, `square`, `hexagon`, `octagon`, `line`, `zigzag`, `star`, `diamond`
-  - Vật thể: `house`, `cat`, `tree`, `fish`, `crown`
+  - Vật thể: `house`, `cat`, `tree`, `fish`, `crown`, `sun`, `moon`, `cloud`, `flower`, `car`, `bicycle`, `umbrella`, `apple`, `airplane`, `sailboat`
 - **Tải về máy:**
   ```powershell
   npm.cmd run download:quickdraw -- --per-class 250 --ref 50

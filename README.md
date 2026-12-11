@@ -6,7 +6,10 @@
 
 - **Thu nét & làm mượt M3:** Thu nét chuột `(x, y, t)` kèm `capture.startedAt`, tự làm mượt bằng **M3 (ShortStraw + kiểm tra góc hai thang + Savitzky–Golay từng đoạn)** (`src/pipeline.js`), hỗ trợ bật/tắt hiển thị **Góc M3** và **Nét gốc**.
 - **Gom nét (`src/grouping.js`, A9):** Tự gom các nét vẽ rời gần nhau về thời gian và không gian thành một nhóm hình.
-- **Nhận diện `$P` (`src/recognizer.js`, A8):** Thuật toán **\$P (Vatavu 2012)** cho 9 lớp hình học (`circle`, `triangle`, `square`, `hexagon`, `octagon`, `line`, `zigzag`, `star`, `diamond`) và 5 lớp vật thể (`house`, `cat`, `tree`, `fish`, `crown`).
+- **Nhận diện `$P` (`src/recognizer.js`, A8):** Thuật toán **\$P (Vatavu 2012)** cho 9 lớp hình học (`circle`, `triangle`, `square`, `hexagon`, `octagon`, `line`, `zigzag`, `star`, `diamond`) và 15 lớp vật thể (`house`, `cat`, `tree`, `fish`, `crown`; thêm ngày 11/12: `sun`, `moon`, `cloud`, `flower`, `car`, `bicycle`, `umbrella`, `apple`, `airplane`, `sailboat`). Quick, Draw! không có pentagon, hình chữ nhật riêng hay trái tim nên các hình này chưa có.
+- **Khớp Bézier (`src/bezier.js`):** nét tự do khi *Xuất SVG* là đường Bézier bậc ba (Schneider, ε = 2, cắt tại góc M3) thay cho chuỗi đoạn thẳng; đo: `node scripts/eval_bezier_js.mjs`.
+- **Làm đều (`src/beautify.js`, nút *Làm đều*):** hình đang chọn thành hình chữ nhật/vuông chuẩn, đa giác đều, hoặc cạnh ngang/dọc khi đã gần đúng (ngưỡng 12°/15°/6°); hoàn tác được.
+- **Nét ngòi (`src/ink.js`, ô *Nét ngòi*):** độ dày nét theo tốc độ vẽ (chuột) hoặc lực nhấn (bút cảm ứng); chỉ đổi hiển thị, tắt được.
 - **Panel gợi ý (`B7`):** Luôn hiển thị đủ $k$ ứng viên (Top 3 / Top 5), rê chuột xem trước, bấm thay thế bằng hình sạch (`src/fit.js`, **V7**), bấm **Bỏ qua** hoặc vẽ nét mới để bỏ qua, hỗ trợ **Hoàn tác** và **Giữ nét gốc**.
 - **Chỉnh sửa (`src/editor.js`, V13):** Kéo thả di chuyển và co giãn 8 tay nắm trực tiếp trên hình sạch (`polygon`, `circle`, `path`, `object`).
 - **Xuất SVG (`V8`) & JSON:** Xuất `<polygon>`, `<circle>`, `<path>`, `<image href="assets/objects/<label>.svg">`.
@@ -18,6 +21,8 @@ node server.mjs
 ```
 
 Mở **http://127.0.0.1:4173** (ứng dụng Vẽ) hoặc **http://127.0.0.1:4173/collect.html** (thu thập nét chuột `V9`).
+
+Vùng vẽ lấp đầy khung giao diện; 1 đơn vị tọa độ = 1 điểm ảnh CSS, nên tệp JSON và SVG mang kích thước vùng vẽ lúc lưu (góc `canvas` trong JSON). Mở bản vẽ rộng hơn cửa sổ hiện tại thì phần ngoài bị che, ứng dụng báo ở dòng trạng thái; phóng to cửa sổ để thấy đủ.
 
 ## Kiểm thử & Thực nghiệm (E1–E4)
 
@@ -31,9 +36,13 @@ npm.cmd run eval:e4       # E4: Đánh giá groupStrokes trên kịch bản hai 
 
 Script bổ sung: `node scripts/eval_e3_app.mjs` (E3 theo cấu hình của ứng dụng trên nét chuột thật, cần `data/mouse_drawings_dataset.json`), `python experiments/dump_b5_cases.py` rồi `node scripts/eval_e1_b5_js.mjs` (M1/M2/M3 trên nét chữ V của B5), `node scripts/demo_triangle.mjs` (ví dụ minh họa $P và dựng hình).
 
+B5 nhiều hạt giống (50 lần nhiễu khác nhau cho nét chữ V): `python experiments/dump_b5_seeds.py --n 50` (in số liệu Python và ghi `results/b5_seeds.json`), rồi `node scripts/eval_e1_b5_seeds.mjs` (M1/M2/M3 của ứng dụng, ghi `results/e1_b5_seeds.txt`).
+
 ### Thống kê cho E5 (luồng sử dụng)
 
 Trên giao diện Vẽ, nút **Thống kê E5** tải `smartsketch-session-stats.json`: số nét, số lần có gợi ý, số lần chọn (và thứ hạng ứng viên được chọn), số lần chọn ngay gợi ý đầu, số lần Bỏ qua, số lần hoàn tác, và thời gian từ lúc nhả chuột đến lúc gợi ý được tính xong (ms). Bộ đếm tính từ lúc mở trang; tải lại trang thì đếm lại từ đầu. Bộ đếm nằm ở `src/session.js`.
+
+Gộp số liệu của mọi người dùng thử: mỗi người tải một tệp thống kê, đổi tên theo mã người dùng thử (ví dụ `U1.json`, không dùng tên thật vì thư mục này nằm trong repo), đặt tất cả vào `results/e5/`, rồi chạy `node scripts/aggregate_e5.mjs`. Script in bảng theo từng phiên cùng dòng tổng (tỷ lệ chọn ngay gợi ý đầu, tỷ lệ chọn và tỷ lệ Bỏ qua tính trên số quyết định = chọn + Bỏ qua, số lần hoàn tác, độ trễ trung vị và bách phân vị 95) và ghi `results/e5_summary.md`. Tỷ lệ hoàn thành kịch bản không nằm trong tệp, người quan sát ghi tay.
 
 ### Script Python cho E1 / E2 (`V6`, `V11`, `B9`)
 

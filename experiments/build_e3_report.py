@@ -19,7 +19,7 @@ def main():
     lines = [
         "# Kết quả thực nghiệm E3 — Nhận diện `$P` trên Quick, Draw! (`A11`)",
         "",
-        f"Đánh giá cân bằng `{data['perClassTest']}` mẫu kiểm thử/lớp × 14 lớp = `{tiers[0]['samples']}` mẫu kiểm thử.",
+        f"Đánh giá cân bằng `{data['perClassTest']}` mẫu kiểm thử/lớp × {len(tiers[0]['confusion'])} lớp = `{tiers[0]['samples']}` mẫu kiểm thử.",
         "",
         "| Mẫu tham chiếu / lớp | Tổng mẫu tham chiếu | Top-1 | Top-3 | Top-5 | Trung bình (ms/lượt) |",
         "|---:|---:|---:|---:|---:|---:|",

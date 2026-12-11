@@ -40,3 +40,22 @@ test('V8: xuất SVG nhiều hình và đọc đếm lại ra đúng số hình'
   assert.equal(countSvgShapes(svg), shapes.length);
   for (const s of shapes) assert.ok(svg.includes(shapeToSvg(s)));
 });
+
+test('V7: nhãn đa giác cho hình riêng; đủ đỉnh thì giữ dáng, thiếu hoặc thừa đỉnh thì dùng hình mẫu của nhãn', () => {
+  const circle = Array.from({ length: 60 }, (_, i) => ({ x: 300 + 80 * Math.cos((i / 60) * 2 * Math.PI), y: 200 + 60 * Math.sin((i / 60) * 2 * Math.PI) }));
+  const sides = { triangle: 3, square: 4, diamond: 4, hexagon: 6, octagon: 8, star: 10 };
+  const shapes = {};
+  for (const [label, n] of Object.entries(sides)) {
+    shapes[label] = fitShape(circle, [0, 7, 21], label);
+    assert.equal(shapes[label].points.length, n, label);
+    for (const p of shapes[label].points) assert.ok(p.x >= 220 - 1e-6 && p.x <= 380 + 1e-6 && p.y >= 140 - 1e-6 && p.y <= 260 + 1e-6, label);
+  }
+  assert.notDeepEqual(shapes.hexagon, shapes.octagon);
+  assert.notDeepEqual(shapes.square, shapes.diamond);
+  // tam giác lệch có đúng 3 đỉnh thì giữ nguyên các đỉnh người vẽ
+  const tri = [{ x: 10, y: 10 }, { x: 200, y: 40 }, { x: 60, y: 150 }, { x: 10, y: 10 }];
+  assert.deepEqual(fitShape(tri, [0, 1, 2, 3], 'triangle').points, tri.slice(0, 3));
+  // khung bao suy biến (nét thẳng gắn nhãn đa giác) thì không sinh hình dẹt trùng đỉnh
+  const flat = [{ x: 0, y: 5 }, { x: 50, y: 5 }, { x: 100, y: 5 }];
+  assert.equal(fitShape(flat, [0, 1, 2], 'square').points.length, 3);
+});

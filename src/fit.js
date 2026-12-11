@@ -2,6 +2,23 @@ import { validatePoints, distance, segmentDistance } from './geometry.js';
 
 export const GEOMETRY_LABELS = ['circle', 'triangle', 'square', 'hexagon', 'octagon', 'line', 'zigzag', 'star', 'diamond'];
 
+// Số đỉnh mong đợi của từng nhãn đa giác.
+const SIDES = { triangle: 3, square: 4, diamond: 4, hexagon: 6, octagon: 8, star: 10 };
+
+/** Hình mẫu của nhãn nội tiếp khung bao b (dùng khi các góc tìm được không cho đúng số đỉnh). */
+function regularPolygon(label, b) {
+  const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2, rx = (b.maxX - b.minX) / 2, ry = (b.maxY - b.minY) / 2;
+  if (label === 'square') return [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY]].map(([x, y]) => ({ x, y }));
+  if (label === 'triangle') return [{ x: cx, y: b.minY }, { x: b.maxX, y: b.maxY }, { x: b.minX, y: b.maxY }];
+  const n = SIDES[label];
+  // Đỉnh đầu ở trên cùng (lục giác, thoi, sao); bát giác xoay nửa bước để có cạnh phẳng ở trên.
+  const start = -Math.PI / 2 + (label === 'octagon' ? Math.PI / n : 0);
+  return Array.from({ length: n }, (_, i) => {
+    const k = label === 'star' && i % 2 ? 0.4 : 1, a = start + (i * 2 * Math.PI) / n;
+    return { x: cx + k * rx * Math.cos(a), y: cy + k * ry * Math.sin(a) };
+  });
+}
+
 function requirePoints(points) {
   validatePoints(points);
   if (!points.length) throw new Error('Cần ít nhất một điểm.');
@@ -91,6 +108,8 @@ export function fitShape(points, corners, label) {
       if (simplified.length > 2 && distance(simplified[0], simplified.at(-1)) <= tol) simplified.pop();
       if (simplified.length >= 3) vertices = simplified;
     }
+    // Đủ đỉnh đúng số cạnh của nhãn thì giữ dáng người vẽ; không thì dùng hình mẫu của nhãn (trừ khi khung bao suy biến).
+    if (Math.min(b.maxX - b.minX, b.maxY - b.minY) >= 1 && vertices.length !== SIDES[label]) return { type: 'polygon', points: regularPolygon(label, b) };
     if (vertices.length >= 3) return { type: 'polygon', points: vertices };
   }
 
@@ -110,7 +129,7 @@ export function shapeToSvg(shape, hrefBase = 'assets/objects/') {
     case 'path': return `<path d="${shape.d}" ${STYLE}/>`;
     case 'object':
       if (!/^[a-z0-9_-]+$/.test(shape.label)) throw new Error('Nhãn vật thể chỉ gồm a-z, 0-9, _ và -.');
-      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}"/>`;
+      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" preserveAspectRatio="none"/>`;
     default: throw new Error('Shape không hợp lệ.');
   }
 }

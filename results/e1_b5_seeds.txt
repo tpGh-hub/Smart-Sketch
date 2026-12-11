@@ -1,0 +1,14 @@
+B5 nhiều hạt giống: 50 mẫu nhiễu (seed 20261028..20261077), nét chữ V, w = 5
+phương pháp | lệch góc đỉnh TB ± SD (độ) | trung vị | min–max | RMSE TB (px) | số góc phát hiện (trung vị)
+raw     | 14.91 ± 12.13 | 11.75 | 0.13–40.42 | 3.110 | -
+ma      | 15.17 ± 9.64 | 13.83 | 1.31–40.42 | 2.009 | 10
+sg      | 13.51 ± 9.89 | 11.20 | 0.18–40.42 | 2.546 | 10
+hybrid  | 14.16 ± 11.79 | 12.77 | 0.10–40.42 | 2.606 | 10
+M3 lệch góc lớn hơn raw: 15/50; M3 lớn hơn M1: 21/50; M3 lớn hơn M2: 27/50
+M3 có đúng 1 góc phát hiện: 0/50
+ma      so với raw: tốt hơn 22, bằng 4, tệ hơn 24; hạt giống lùi về thô: 17,19,24,32
+ma      so với raw (cặp theo hạt giống): hiệu TB 0.26° ± sai số chuẩn 1.84°; lùi về thô 4/50
+sg      so với raw: tốt hơn 26, bằng 4, tệ hơn 20; hạt giống lùi về thô: 17,19,24,32
+sg      so với raw (cặp theo hạt giống): hiệu TB -1.39° ± sai số chuẩn 0.91°; lùi về thô 4/50
+hybrid  so với raw: tốt hơn 24, bằng 11, tệ hơn 15; hạt giống lùi về thô: 17,19,24,32
+hybrid  so với raw (cặp theo hạt giống): hiệu TB -0.74° ± sai số chuẩn 0.44°; lùi về thô 4/50

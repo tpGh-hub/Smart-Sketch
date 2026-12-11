@@ -1,0 +1,336 @@
+{
+  "measuredAt": "2026-12-10T02:35:18.089Z",
+  "perClassTest": 15,
+  "tiers": [
+    {
+      "perClass": 10,
+      "templateCount": 140,
+      "samples": 210,
+      "top1": 0.6048,
+      "top3": 0.8571,
+      "top5": 0.9381,
+      "avgMsPerQuery": 37.265,
+      "confusion": {
+        "circle": {
+          "circle": 10,
+          "hexagon": 2,
+          "octagon": 3
+        },
+        "triangle": {
+          "triangle": 15
+        },
+        "square": {
+          "square": 11,
+          "circle": 2,
+          "octagon": 1,
+          "cat": 1
+        },
+        "hexagon": {
+          "hexagon": 3,
+          "zigzag": 2,
+          "circle": 4,
+          "diamond": 1,
+          "square": 2,
+          "octagon": 3
+        },
+        "octagon": {
+          "hexagon": 3,
+          "octagon": 6,
+          "circle": 2,
+          "tree": 1,
+          "square": 1,
+          "diamond": 1,
+          "fish": 1
+        },
+        "line": {
+          "line": 13,
+          "zigzag": 1,
+          "fish": 1
+        },
+        "zigzag": {
+          "crown": 4,
+          "cat": 2,
+          "zigzag": 4,
+          "diamond": 1,
+          "fish": 3,
+          "star": 1
+        },
+        "star": {
+          "star": 11,
+          "triangle": 1,
+          "cat": 2,
+          "diamond": 1
+        },
+        "diamond": {
+          "diamond": 12,
+          "cat": 1,
+          "hexagon": 2
+        },
+        "house": {
+          "octagon": 2,
+          "house": 9,
+          "fish": 1,
+          "diamond": 2,
+          "circle": 1
+        },
+        "cat": {
+          "cat": 10,
+          "triangle": 1,
+          "star": 2,
+          "house": 1,
+          "fish": 1
+        },
+        "tree": {
+          "tree": 10,
+          "fish": 1,
+          "diamond": 2,
+          "hexagon": 1,
+          "cat": 1
+        },
+        "fish": {
+          "crown": 8,
+          "cat": 2,
+          "fish": 5
+        },
+        "crown": {
+          "fish": 5,
+          "square": 1,
+          "crown": 8,
+          "triangle": 1
+        }
+      }
+    },
+    {
+      "perClass": 50,
+      "templateCount": 700,
+      "samples": 210,
+      "top1": 0.7143,
+      "top3": 0.9095,
+      "top5": 0.9667,
+      "avgMsPerQuery": 226.701,
+      "confusion": {
+        "circle": {
+          "circle": 9,
+          "octagon": 5,
+          "hexagon": 1
+        },
+        "triangle": {
+          "triangle": 15
+        },
+        "square": {
+          "square": 13,
+          "octagon": 1,
+          "cat": 1
+        },
+        "hexagon": {
+          "octagon": 6,
+          "hexagon": 6,
+          "diamond": 1,
+          "square": 1,
+          "zigzag": 1
+        },
+        "octagon": {
+          "hexagon": 8,
+          "circle": 3,
+          "octagon": 4
+        },
+        "line": {
+          "line": 14,
+          "fish": 1
+        },
+        "zigzag": {
+          "crown": 2,
+          "fish": 1,
+          "zigzag": 8,
+          "star": 1,
+          "diamond": 1,
+          "tree": 2
+        },
+        "star": {
+          "star": 11,
+          "crown": 1,
+          "house": 2,
+          "diamond": 1
+        },
+        "diamond": {
+          "diamond": 12,
+          "zigzag": 1,
+          "star": 1,
+          "octagon": 1
+        },
+        "house": {
+          "octagon": 1,
+          "house": 13,
+          "triangle": 1
+        },
+        "cat": {
+          "crown": 1,
+          "zigzag": 1,
+          "cat": 11,
+          "tree": 1,
+          "diamond": 1
+        },
+        "tree": {
+          "tree": 12,
+          "hexagon": 1,
+          "star": 1,
+          "cat": 1
+        },
+        "fish": {
+          "fish": 10,
+          "crown": 4,
+          "zigzag": 1
+        },
+        "crown": {
+          "fish": 1,
+          "triangle": 1,
+          "crown": 12,
+          "zigzag": 1
+        }
+      }
+    },
+    {
+      "perClass": 200,
+      "templateCount": 2800,
+      "samples": 210,
+      "top1": 0.7667,
+      "top3": 0.9238,
+      "top5": 0.9714,
+      "avgMsPerQuery": 937.872,
+      "confusion": {
+        "circle": {
+          "circle": 12,
+          "octagon": 3
+        },
+        "triangle": {
+          "triangle": 15
+        },
+        "square": {
+          "square": 14,
+          "crown": 1
+        },
+        "hexagon": {
+          "octagon": 8,
+          "hexagon": 6,
+          "square": 1
+        },
+        "octagon": {
+          "octagon": 4,
+          "tree": 1,
+          "circle": 5,
+          "diamond": 1,
+          "hexagon": 4
+        },
+        "line": {
+          "line": 14,
+          "zigzag": 1
+        },
+        "zigzag": {
+          "crown": 3,
+          "fish": 2,
+          "zigzag": 8,
+          "star": 1,
+          "circle": 1
+        },
+        "star": {
+          "star": 14,
+          "cat": 1
+        },
+        "diamond": {
+          "diamond": 14,
+          "hexagon": 1
+        },
+        "house": {
+          "house": 14,
+          "star": 1
+        },
+        "cat": {
+          "cat": 9,
+          "zigzag": 1,
+          "tree": 2,
+          "diamond": 1,
+          "house": 1,
+          "crown": 1
+        },
+        "tree": {
+          "tree": 13,
+          "hexagon": 1,
+          "circle": 1
+        },
+        "fish": {
+          "fish": 10,
+          "diamond": 1,
+          "circle": 1,
+          "zigzag": 1,
+          "crown": 2
+        },
+        "crown": {
+          "crown": 14,
+          "fish": 1
+        }
+      }
+    }
+  ],
+  "mouseResult": {
+    "samples": 42,
+    "top1": 0.7143,
+    "top3": 0.9048,
+    "top5": 0.9762,
+    "avgMsPerQuery": 238.509,
+    "confusion": {
+      "circle": {
+        "octagon": 1,
+        "circle": 2
+      },
+      "triangle": {
+        "triangle": 3
+      },
+      "square": {
+        "square": 3
+      },
+      "hexagon": {
+        "octagon": 1,
+        "hexagon": 2
+      },
+      "octagon": {
+        "circle": 1,
+        "octagon": 2
+      },
+      "line": {
+        "line": 3
+      },
+      "zigzag": {
+        "fish": 1,
+        "zigzag": 2
+      },
+      "star": {
+        "star": 3
+      },
+      "diamond": {
+        "diamond": 3
+      },
+      "house": {
+        "house": 2,
+        "diamond": 1
+      },
+      "cat": {
+        "zigzag": 2,
+        "cat": 1
+      },
+      "tree": {
+        "tree": 2,
+        "fish": 1
+      },
+      "fish": {
+        "fish": 1,
+        "cat": 1,
+        "zigzag": 1
+      },
+      "crown": {
+        "square": 1,
+        "star": 1,
+        "crown": 1
+      }
+    }
+  }
+}

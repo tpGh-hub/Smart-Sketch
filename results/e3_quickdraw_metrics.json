@@ -1,15 +1,15 @@
 {
-  "measuredAt": "2026-12-10T02:35:18.089Z",
+  "measuredAt": "2026-12-11T02:28:55.160Z",
   "perClassTest": 15,
   "tiers": [
     {
       "perClass": 10,
-      "templateCount": 140,
-      "samples": 210,
-      "top1": 0.6048,
-      "top3": 0.8571,
-      "top5": 0.9381,
-      "avgMsPerQuery": 37.265,
+      "templateCount": 240,
+      "samples": 360,
+      "top1": 0.5167,
+      "top3": 0.7444,
+      "top5": 0.8694,
+      "avgMsPerQuery": 69.859,
       "confusion": {
         "circle": {
           "circle": 10,
@@ -26,180 +26,369 @@
           "cat": 1
         },
         "hexagon": {
-          "hexagon": 3,
+          "hexagon": 2,
           "zigzag": 2,
-          "circle": 4,
+          "moon": 1,
+          "circle": 3,
           "diamond": 1,
-          "square": 2,
+          "square": 1,
+          "cloud": 2,
           "octagon": 3
         },
         "octagon": {
           "hexagon": 3,
-          "octagon": 6,
+          "moon": 2,
+          "octagon": 4,
           "circle": 2,
-          "tree": 1,
-          "square": 1,
+          "sun": 1,
+          "apple": 1,
           "diamond": 1,
-          "fish": 1
+          "cloud": 1
         },
         "line": {
           "line": 13,
-          "zigzag": 1,
+          "flower": 1,
           "fish": 1
         },
         "zigzag": {
           "crown": 4,
-          "cat": 2,
+          "car": 3,
           "zigzag": 4,
           "diamond": 1,
-          "fish": 3,
-          "star": 1
+          "moon": 1,
+          "sun": 1,
+          "fish": 1
         },
         "star": {
-          "star": 11,
-          "triangle": 1,
-          "cat": 2,
-          "diamond": 1
+          "star": 10,
+          "sun": 2,
+          "car": 1,
+          "airplane": 1,
+          "cat": 1
         },
         "diamond": {
-          "diamond": 12,
+          "diamond": 8,
           "cat": 1,
-          "hexagon": 2
+          "flower": 1,
+          "moon": 1,
+          "cloud": 3,
+          "sun": 1
         },
         "house": {
           "octagon": 2,
-          "house": 9,
-          "fish": 1,
-          "diamond": 2,
-          "circle": 1
+          "house": 7,
+          "sun": 1,
+          "bicycle": 1,
+          "moon": 1,
+          "diamond": 1,
+          "circle": 1,
+          "apple": 1
         },
         "cat": {
-          "cat": 10,
+          "airplane": 1,
           "triangle": 1,
-          "star": 2,
+          "car": 1,
+          "star": 1,
+          "sun": 1,
+          "cat": 5,
+          "flower": 1,
+          "sailboat": 1,
+          "cloud": 1,
           "house": 1,
-          "fish": 1
+          "bicycle": 1
         },
         "tree": {
-          "tree": 10,
-          "fish": 1,
+          "tree": 8,
+          "umbrella": 2,
           "diamond": 2,
-          "hexagon": 1,
-          "cat": 1
+          "flower": 2,
+          "hexagon": 1
         },
         "fish": {
-          "crown": 8,
+          "crown": 5,
           "cat": 2,
-          "fish": 5
+          "sun": 2,
+          "fish": 5,
+          "bicycle": 1
         },
         "crown": {
-          "fish": 5,
+          "fish": 4,
+          "cloud": 2,
           "square": 1,
-          "crown": 8,
-          "triangle": 1
+          "crown": 6,
+          "triangle": 1,
+          "apple": 1
+        },
+        "sun": {
+          "zigzag": 1,
+          "cloud": 1,
+          "airplane": 1,
+          "sun": 7,
+          "umbrella": 1,
+          "house": 2,
+          "fish": 1,
+          "octagon": 1
+        },
+        "moon": {
+          "octagon": 3,
+          "apple": 1,
+          "sun": 1,
+          "moon": 5,
+          "fish": 2,
+          "hexagon": 1,
+          "tree": 1,
+          "zigzag": 1
+        },
+        "cloud": {
+          "cloud": 5,
+          "crown": 1,
+          "moon": 1,
+          "apple": 2,
+          "sun": 3,
+          "fish": 2,
+          "car": 1
+        },
+        "flower": {
+          "star": 1,
+          "flower": 12,
+          "sun": 1,
+          "diamond": 1
+        },
+        "car": {
+          "car": 10,
+          "airplane": 1,
+          "fish": 2,
+          "sailboat": 1,
+          "cat": 1
+        },
+        "bicycle": {
+          "cat": 1,
+          "bicycle": 6,
+          "car": 4,
+          "zigzag": 1,
+          "fish": 1,
+          "flower": 1,
+          "crown": 1
+        },
+        "umbrella": {
+          "umbrella": 11,
+          "airplane": 1,
+          "flower": 2,
+          "tree": 1
+        },
+        "apple": {
+          "moon": 2,
+          "apple": 10,
+          "fish": 1,
+          "hexagon": 1,
+          "circle": 1
+        },
+        "airplane": {
+          "line": 1,
+          "star": 1,
+          "house": 1,
+          "airplane": 6,
+          "fish": 4,
+          "car": 1,
+          "sun": 1
+        },
+        "sailboat": {
+          "sailboat": 6,
+          "fish": 2,
+          "car": 1,
+          "crown": 1,
+          "cat": 1,
+          "airplane": 2,
+          "star": 1,
+          "house": 1
         }
       }
     },
     {
       "perClass": 50,
-      "templateCount": 700,
-      "samples": 210,
-      "top1": 0.7143,
-      "top3": 0.9095,
-      "top5": 0.9667,
-      "avgMsPerQuery": 226.701,
+      "templateCount": 1200,
+      "samples": 360,
+      "top1": 0.6472,
+      "top3": 0.85,
+      "top5": 0.9194,
+      "avgMsPerQuery": 333.579,
       "confusion": {
         "circle": {
-          "circle": 9,
+          "circle": 8,
           "octagon": 5,
-          "hexagon": 1
+          "hexagon": 1,
+          "moon": 1
         },
         "triangle": {
           "triangle": 15
         },
         "square": {
-          "square": 13,
+          "square": 12,
+          "cloud": 1,
           "octagon": 1,
-          "cat": 1
+          "car": 1
         },
         "hexagon": {
-          "octagon": 6,
+          "octagon": 5,
           "hexagon": 6,
           "diamond": 1,
           "square": 1,
-          "zigzag": 1
+          "zigzag": 1,
+          "apple": 1
         },
         "octagon": {
-          "hexagon": 8,
-          "circle": 3,
-          "octagon": 4
+          "hexagon": 5,
+          "circle": 2,
+          "octagon": 4,
+          "moon": 2,
+          "sun": 1,
+          "cloud": 1
         },
         "line": {
-          "line": 14,
+          "moon": 1,
+          "line": 13,
           "fish": 1
         },
         "zigzag": {
-          "crown": 2,
+          "car": 2,
           "fish": 1,
-          "zigzag": 8,
+          "crown": 1,
+          "zigzag": 6,
           "star": 1,
-          "diamond": 1,
-          "tree": 2
+          "sun": 2,
+          "tree": 1,
+          "bicycle": 1
         },
         "star": {
-          "star": 11,
-          "crown": 1,
+          "star": 10,
+          "airplane": 2,
           "house": 2,
-          "diamond": 1
+          "sun": 1
         },
         "diamond": {
           "diamond": 12,
-          "zigzag": 1,
+          "airplane": 1,
           "star": 1,
           "octagon": 1
         },
         "house": {
           "octagon": 1,
-          "house": 13,
-          "triangle": 1
+          "house": 12,
+          "triangle": 1,
+          "car": 1
         },
         "cat": {
-          "crown": 1,
-          "zigzag": 1,
-          "cat": 11,
+          "bicycle": 2,
+          "car": 4,
           "tree": 1,
-          "diamond": 1
+          "diamond": 1,
+          "cat": 5,
+          "sailboat": 1,
+          "airplane": 1
         },
         "tree": {
-          "tree": 12,
+          "umbrella": 4,
+          "tree": 9,
           "hexagon": 1,
-          "star": 1,
-          "cat": 1
+          "flower": 1
         },
         "fish": {
           "fish": 10,
-          "crown": 4,
-          "zigzag": 1
+          "crown": 3,
+          "cloud": 2
         },
         "crown": {
-          "fish": 1,
+          "car": 1,
           "triangle": 1,
-          "crown": 12,
-          "zigzag": 1
+          "crown": 11,
+          "cloud": 2
+        },
+        "sun": {
+          "sun": 10,
+          "airplane": 1,
+          "car": 1,
+          "cloud": 1,
+          "star": 1,
+          "hexagon": 1
+        },
+        "moon": {
+          "octagon": 1,
+          "moon": 7,
+          "airplane": 2,
+          "square": 1,
+          "cat": 1,
+          "tree": 1,
+          "circle": 1,
+          "bicycle": 1
+        },
+        "cloud": {
+          "cloud": 11,
+          "hexagon": 2,
+          "circle": 1,
+          "sun": 1
+        },
+        "flower": {
+          "sun": 1,
+          "flower": 12,
+          "umbrella": 1,
+          "tree": 1
+        },
+        "car": {
+          "cloud": 1,
+          "airplane": 1,
+          "car": 11,
+          "house": 2
+        },
+        "bicycle": {
+          "bicycle": 8,
+          "cat": 2,
+          "airplane": 2,
+          "zigzag": 1,
+          "car": 2
+        },
+        "umbrella": {
+          "umbrella": 11,
+          "tree": 2,
+          "flower": 1,
+          "house": 1
+        },
+        "apple": {
+          "apple": 13,
+          "hexagon": 1,
+          "fish": 1
+        },
+        "airplane": {
+          "line": 1,
+          "star": 1,
+          "bicycle": 1,
+          "airplane": 8,
+          "zigzag": 2,
+          "cat": 1,
+          "fish": 1
+        },
+        "sailboat": {
+          "sailboat": 9,
+          "airplane": 1,
+          "octagon": 1,
+          "zigzag": 1,
+          "cat": 1,
+          "apple": 1,
+          "triangle": 1
         }
       }
     },
     {
       "perClass": 200,
-      "templateCount": 2800,
-      "samples": 210,
-      "top1": 0.7667,
-      "top3": 0.9238,
-      "top5": 0.9714,
-      "avgMsPerQuery": 937.872,
+      "templateCount": 4800,
+      "samples": 360,
+      "top1": 0.6806,
+      "top3": 0.8611,
+      "top5": 0.9222,
+      "avgMsPerQuery": 1377.057,
       "confusion": {
         "circle": {
-          "circle": 12,
+          "circle": 10,
+          "moon": 2,
           "octagon": 3
         },
         "triangle": {
@@ -207,7 +396,7 @@
         },
         "square": {
           "square": 14,
-          "crown": 1
+          "cloud": 1
         },
         "hexagon": {
           "octagon": 8,
@@ -216,67 +405,150 @@
         },
         "octagon": {
           "octagon": 4,
-          "tree": 1,
+          "sun": 2,
           "circle": 5,
           "diamond": 1,
-          "hexagon": 4
+          "hexagon": 2,
+          "cloud": 1
         },
         "line": {
           "line": 14,
           "zigzag": 1
         },
         "zigzag": {
-          "crown": 3,
-          "fish": 2,
+          "car": 1,
+          "fish": 1,
+          "crown": 1,
           "zigzag": 8,
-          "star": 1,
-          "circle": 1
+          "flower": 1,
+          "airplane": 1,
+          "circle": 1,
+          "sun": 1
         },
         "star": {
-          "star": 14,
-          "cat": 1
+          "star": 12,
+          "cat": 1,
+          "airplane": 1,
+          "sun": 1
         },
         "diamond": {
           "diamond": 14,
-          "hexagon": 1
+          "airplane": 1
         },
         "house": {
-          "house": 14,
-          "star": 1
+          "house": 13,
+          "car": 1,
+          "moon": 1
         },
         "cat": {
-          "cat": 9,
-          "zigzag": 1,
+          "airplane": 2,
+          "car": 2,
           "tree": 2,
           "diamond": 1,
-          "house": 1,
-          "crown": 1
+          "umbrella": 1,
+          "cat": 5,
+          "sailboat": 1,
+          "bicycle": 1
         },
         "tree": {
-          "tree": 13,
-          "hexagon": 1,
-          "circle": 1
+          "umbrella": 3,
+          "tree": 10,
+          "circle": 1,
+          "flower": 1
         },
         "fish": {
-          "fish": 10,
+          "fish": 9,
           "diamond": 1,
+          "cloud": 2,
           "circle": 1,
           "zigzag": 1,
-          "crown": 2
+          "crown": 1
         },
         "crown": {
-          "crown": 14,
+          "crown": 12,
+          "airplane": 1,
+          "apple": 1,
           "fish": 1
+        },
+        "sun": {
+          "flower": 1,
+          "sun": 7,
+          "star": 2,
+          "cat": 1,
+          "airplane": 1,
+          "house": 1,
+          "hexagon": 1,
+          "diamond": 1
+        },
+        "moon": {
+          "octagon": 1,
+          "moon": 10,
+          "cat": 1,
+          "circle": 1,
+          "airplane": 1,
+          "cloud": 1
+        },
+        "cloud": {
+          "circle": 2,
+          "hexagon": 4,
+          "cloud": 7,
+          "octagon": 1,
+          "diamond": 1
+        },
+        "flower": {
+          "sun": 2,
+          "flower": 12,
+          "diamond": 1
+        },
+        "car": {
+          "car": 11,
+          "airplane": 1,
+          "cloud": 2,
+          "house": 1
+        },
+        "bicycle": {
+          "bicycle": 8,
+          "sailboat": 1,
+          "airplane": 2,
+          "fish": 1,
+          "car": 2,
+          "cloud": 1
+        },
+        "umbrella": {
+          "umbrella": 13,
+          "house": 1,
+          "hexagon": 1
+        },
+        "apple": {
+          "apple": 12,
+          "sailboat": 1,
+          "circle": 1,
+          "diamond": 1
+        },
+        "airplane": {
+          "line": 1,
+          "airplane": 9,
+          "cat": 1,
+          "car": 2,
+          "zigzag": 1,
+          "fish": 1
+        },
+        "sailboat": {
+          "sailboat": 10,
+          "bicycle": 2,
+          "star": 1,
+          "apple": 1,
+          "triangle": 1
         }
       }
     }
   ],
   "mouseResult": {
     "samples": 42,
-    "top1": 0.7143,
-    "top3": 0.9048,
-    "top5": 0.9762,
-    "avgMsPerQuery": 238.509,
+    "top1": 0.6667,
+    "top3": 0.8095,
+    "top5": 0.9048,
+    "avgMsPerQuery": 386.696,
     "confusion": {
       "circle": {
         "octagon": 1,
@@ -300,7 +572,7 @@
         "line": 3
       },
       "zigzag": {
-        "fish": 1,
+        "airplane": 1,
         "zigzag": 2
       },
       "star": {
@@ -314,22 +586,24 @@
         "diamond": 1
       },
       "cat": {
-        "zigzag": 2,
+        "airplane": 1,
+        "zigzag": 1,
         "cat": 1
       },
       "tree": {
-        "tree": 2,
-        "fish": 1
+        "tree": 1,
+        "umbrella": 1,
+        "airplane": 1
       },
       "fish": {
         "fish": 1,
         "cat": 1,
-        "zigzag": 1
+        "bicycle": 1
       },
       "crown": {
         "square": 1,
         "star": 1,
-        "crown": 1
+        "cloud": 1
       }
     }
   }
