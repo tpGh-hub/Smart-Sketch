@@ -1,13 +1,14 @@
 import { processStroke } from './pipeline.js';
 import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from './contracts.js';
-import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass } from './recognizer.js';
-import { exportDrawingToSvg, recolorObjectSvg } from './fit.js';
+import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass, objectRotation } from './recognizer.js';
+import { exportDrawingToSvg, recolorObjectSvg, GEOMETRY_LABELS } from './fit.js';
 import { bezierPath } from './bezier.js';
 import { beautifyShape } from './beautify.js';
 import { strokeWidths } from './ink.js';
 import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from './editor.js';
 import { fillCoordinates, CANVAS_COLORS } from './view.js';
 import { serializeDrawing, parseDrawing } from './session.js';
+import { compileFormula, plotGraph, recognizeFormula } from './formula.js';
 
 const LABEL_VI = {
   circle: 'Hình tròn',
@@ -46,7 +47,9 @@ export function initDrawMode() {
   let strokes = []; // { id, raw, capture, m3 }
   let shapes = []; // { id, shape, label, sourceStrokes }
   let history = [];
-  let tool = 'pen'; // 'pen' | 'select' | 'eraser'
+  let tool = 'pen'; // 'pen' | 'select' | 'eraser' | 'formula'
+  let formulaKey = ''; // các id nét công thức lần nhận diện trước
+  let formulaEdited = false; // người dùng đã sửa ô công thức; nét mới sẽ ghi đè lại
   let selectedShapeId = null;
   let activeGroup = null; // { group, corners, candidates }
   let dismissedGroupKey = null;
@@ -106,17 +109,86 @@ export function initDrawMode() {
     $('draw-tool-pen').setAttribute('aria-pressed', String(tool === 'pen'));
     $('draw-tool-select').setAttribute('aria-pressed', String(tool === 'select'));
     $('draw-tool-eraser').setAttribute('aria-pressed', String(tool === 'eraser'));
+    $('draw-tool-formula').setAttribute('aria-pressed', String(tool === 'formula'));
+    $('suggestion-panel').hidden = tool === 'formula';
+    $('formula-panel').hidden = tool !== 'formula';
+    $('graph-pane').hidden = tool !== 'formula';
+    $('draw-controls').hidden = tool !== 'pen'; // màu, Góc M3, Nét gốc, Nét ngòi, Gợi ý chỉ thuộc chế độ Bút
+    canvas.parentElement.classList.toggle('formula', tool === 'formula');
+    requestAnimationFrame(render); // khung vẽ đổi cỡ khi vào hoặc ra chế độ Công thức
     canvas.dataset.tool = tool;
+  }
+
+  // Chế độ Công thức: nét viết (formula === true) được nhận diện cả một lượt thành chuỗi hàm số khi người viết dừng tay.
+  const FORMULA_PAUSE = 900; // ms không viết thêm thì mới nhận diện
+  let formulaTimer = null;
+  function updateFormula(overwrite) {
+    clearTimeout(formulaTimer);
+    const live = strokes.filter(s => s.formula === true);
+    const { text, symbols, valid } = recognizeFormula(live.map(s => s.raw));
+    const key = live.map(s => s.id).join('|');
+    if (overwrite && key !== formulaKey) formulaEdited = false; // chỉ ghi đè chữ người dùng sửa khi tập nét viết đổi
+    if (!formulaEdited) $('formula-text').value = text;
+    formulaKey = key;
+    $('formula-meta').textContent = !symbols.length
+      ? 'Viết hàm số bằng chuột ở khung trái, ví dụ y = 2x^2 - 3 (số mũ viết nhỏ và cao hơn). Dừng tay một chút là app nhận diện cả công thức và vẽ đồ thị ở khung phải.'
+      : valid ? `Nhận diện ${symbols.length} ký hiệu. Sai ký hiệu nào thì sửa trực tiếp trong ô (số mũ gõ bằng ^), đồ thị đổi ngay.`
+        : `Nhận diện ${symbols.length} ký hiệu nhưng chưa thành công thức hợp lệ: sửa trong ô (số mũ gõ bằng ^).`;
+    $('formula-clear').disabled = !live.length;
+    renderGraph();
+  }
+
+  // Khung đồ thị (bên phải ở chế độ Công thức): vẽ lại theo chuỗi trong ô công thức, mỗi lần chuỗi đổi.
+  function renderGraph() {
+    if ($('graph-pane').hidden) return;
+    const gc = $('graph-canvas'), rect = gc.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = window.devicePixelRatio || 1;
+    gc.width = Math.round(rect.width * dpr);
+    gc.height = Math.round(rect.height * dpr);
+    const ctx = gc.getContext('2d'), colors = CANVAS_COLORS[theme];
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    const text = $('formula-text').value;
+    const note = msg => { ctx.fillStyle = colors.raw; ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(msg, rect.width / 2, rect.height / 2); };
+    if (!text.trim()) { note('Đồ thị hàm số sẽ hiện ở đây.'); return; }
+    let compiled, g;
+    const box = { x: 40, y: 34, width: rect.width - 56, height: rect.height - 62 };
+    try { compiled = compileFormula(text); g = plotGraph(compiled.fn, box); } catch (err) { note(`Chưa vẽ được: ${err.message}`); return; }
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = colors.frame;
+    ctx.beginPath();
+    for (const t of g.xTicks) { ctx.moveTo(t.at, box.y); ctx.lineTo(t.at, box.y + box.height); }
+    for (const t of g.yTicks) { ctx.moveTo(box.x, t.at); ctx.lineTo(box.x + box.width, t.at); }
+    ctx.stroke();
+    ctx.strokeStyle = colors.raw;
+    ctx.stroke(new Path2D(g.axesD));
+    ctx.fillStyle = colors.raw;
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    const label = v => String(Number(v.toFixed(2)));
+    ctx.textAlign = 'center';
+    for (const t of g.xTicks) ctx.fillText(label(t.v), t.at, Math.min(g.origin.y + 14, box.y + box.height + 12));
+    ctx.textAlign = 'right';
+    for (const t of g.yTicks) ctx.fillText(label(t.v), Math.max(g.origin.x - 6, box.x - 4), t.at + 3);
+    ctx.textAlign = 'left';
+    ctx.font = '13px ui-monospace, Consolas, monospace';
+    ctx.fillText(`y = ${compiled.expr}`, 12, 20);
+    ctx.lineWidth = 2.4;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = penColor;
+    ctx.stroke(new Path2D(g.graphD));
   }
 
   function computeActiveSuggestions() {
     previewShape = null;
-    if (!strokes.length) {
+    updateFormula(true);
+    const penStrokes = strokes.filter(s => !s.formula);
+    if (!penStrokes.length) {
       activeGroup = null;
       renderSuggestions();
       return;
     }
-    const groups = groupStrokes(strokes.map(s => ({ id: s.id, points: s.m3.output, capture: s.capture })));
+    const groups = groupStrokes(penStrokes.map(s => ({ id: s.id, points: s.m3.output, capture: s.capture })));
     const lastGroup = groups.at(-1);
     const key = lastGroup.strokeIds.join('|');
     if (key === dismissedGroupKey) {
@@ -127,7 +199,7 @@ export function initDrawMode() {
     const groupStrokesList = lastGroup.strokeIds.map(id => strokes.find(s => s.id === id));
     const corners = groupStrokesList.flatMap((s, i) => strokeCorners(s.m3, lastGroup.starts[i]));
     const k = Number($('draw-k').value) || 5;
-    const candidates = recognize(lastGroup.points, k);
+    const candidates = recognize(lastGroup.points, k).map(c => (GEOMETRY_LABELS.includes(c.label) ? c : { ...c, rot: objectRotation(lastGroup.points, c.label) }));
     activeGroup = { group: lastGroup, corners, candidates, key };
     renderSuggestions();
   }
@@ -170,7 +242,13 @@ export function initDrawMode() {
       }
       if (img.complete && img.naturalWidth) {
         if (dashed) ctx.globalAlpha = 0.6;
-        ctx.drawImage(img, shape.x, shape.y, shape.width, shape.height);
+        const rot = shape.rot ?? 0, turned = rot === 90 || rot === 270;
+        const w = turned ? shape.height : shape.width, h = turned ? shape.width : shape.height;
+        ctx.save();
+        ctx.translate(shape.x + shape.width / 2, shape.y + shape.height / 2);
+        ctx.rotate(rot * Math.PI / 180);
+        ctx.drawImage(img, -w / 2, -h / 2, w, h);
+        ctx.restore();
         ctx.globalAlpha = 1;
       }
       if (dashed) {
@@ -202,7 +280,7 @@ export function initDrawMode() {
     ctx.lineCap = 'round';
 
     const showRaw = $('draw-show-raw').checked;
-    const showCorners = $('draw-show-corners').checked;
+    const showCorners = $('draw-show-corners').checked && tool !== 'formula'; // ở chế độ Công thức bỏ ô vuông góc cho đỡ rối chữ viết
 
     // Highlight active grouped strokes
     if (activeGroup?.group?.points?.length) {
@@ -356,7 +434,7 @@ export function initDrawMode() {
       btn.className = 'suggestion-chip';
       btn.dataset.label = cand.label;
 
-      const candidateShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label);
+      const candidateShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label, cand.rot);
       const mini = document.createElement('span');
       mini.className = 'suggestion-icon';
       mini.style.color = penColor;
@@ -365,6 +443,7 @@ export function initDrawMode() {
         const color = penColor;
         objectSvgText(cand.label).then(text => { img.src = objectUri(text, color); }).catch(() => {});
         img.alt = cand.label;
+        if (cand.rot) img.style.transform = `rotate(${cand.rot}deg)`;
         mini.append(img);
       } else {
         const b = shapeBbox(candidateShape);
@@ -381,7 +460,7 @@ export function initDrawMode() {
 
       btn.append(mini, text);
       btn.addEventListener('mouseenter', () => {
-        previewShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label);
+        previewShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label, cand.rot);
         render();
       });
       btn.addEventListener('mouseleave', () => {
@@ -389,7 +468,7 @@ export function initDrawMode() {
         render();
       });
       btn.addEventListener('focus', () => {
-        previewShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label);
+        previewShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label, cand.rot);
         render();
       });
       btn.addEventListener('blur', () => {
@@ -404,8 +483,8 @@ export function initDrawMode() {
   function acceptCandidate(label) {
     if (!activeGroup) return;
     pushHistory();
-    const { group, corners } = activeGroup;
-    const shape = fitShape(group.points, corners, label);
+    const { group, corners, candidates } = activeGroup;
+    const shape = fitShape(group.points, corners, label, candidates.find(c => c.label === label)?.rot);
     const ids = new Set(group.strokeIds);
     const sourceStrokes = strokes.filter(s => ids.has(s.id));
     strokes = strokes.filter(s => !ids.has(s.id));
@@ -439,7 +518,7 @@ export function initDrawMode() {
       if (!pieces) { nextStrokes.push(s); continue; }
       changed = true;
       for (const piece of pieces) {
-        nextStrokes.push({ id: `draw-${Date.now()}-e${eraseSeq++}`, raw: piece, capture: s.capture, color: s.color, provisional: true, m3: { output: piece, detected: [] } });
+        nextStrokes.push({ id: `draw-${Date.now()}-e${eraseSeq++}`, raw: piece, capture: s.capture, color: s.color, provisional: true, m3: { output: piece, detected: [] }, ...(s.formula ? { formula: s.formula } : {}) });
       }
     }
     const nextShapes = [];
@@ -528,6 +607,7 @@ export function initDrawMode() {
     }
 
     // Bút: vẽ nét mới không phải Bỏ qua; gợi ý được tính lại khi nhả chuột (finishPointer).
+    clearTimeout(formulaTimer); // đang viết tiếp công thức: hoãn nhận diện
     previewShape = null;
     selectedShapeId = null;
     activePointer = event.pointerId;
@@ -627,12 +707,19 @@ export function initDrawMode() {
       const id = `draw-${Date.now()}-${strokes.length}`;
       const stroke = { id, points: raw, capture: captureMeta, anchors: [] };
       const m3 = processStroke(stroke, 'hybrid');
-      strokes.push({ id, raw, capture: captureMeta, m3, color: penColor });
+      strokes.push({ id, raw, capture: captureMeta, m3, color: penColor, ...(tool === 'formula' ? { formula: true } : {}) });
       // Allow grouping when user continues drawing the same shape
       dismissedGroupKey = null;
-      computeActiveSuggestions();
-      const top = activeGroup?.candidates?.[0];
-      setStatus(`Đã làm mượt M3 (${m3.detected.length} góc)${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
+      if (tool === 'formula') {
+        // Chưa nhận diện từng nét: chờ người viết dừng tay rồi nhận diện cả công thức một lượt.
+        clearTimeout(formulaTimer);
+        formulaTimer = setTimeout(() => { updateFormula(true); setStatus(`Đã nhận diện: ${$('formula-text').value || '(chưa có ký hiệu)'}`); }, FORMULA_PAUSE);
+        setStatus('Viết tiếp hoặc dừng tay để app nhận diện cả công thức…');
+      } else {
+        computeActiveSuggestions();
+        const top = activeGroup?.candidates?.[0];
+        setStatus(`Đã làm mượt M3 (${m3.detected.length} góc)${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
+      }
       updateButtons();
       render();
     }
@@ -649,6 +736,24 @@ export function initDrawMode() {
     updateButtons();
     render();
     setStatus('Chế độ Gôm: kéo như cục tẩy để xóa từng phần nét hoặc đường viền của hình (ảnh vật thể thì chọn rồi Xóa chọn).');
+  };
+  $('draw-tool-formula').onclick = () => {
+    tool = 'formula';
+    selectedShapeId = null;
+    updateFormula(false);
+    updateButtons();
+    render();
+    setStatus('Chế độ Công thức: viết hàm số (vd y = 2x^2 - 3), dừng tay là app nhận diện và vẽ đồ thị bên phải.');
+  };
+  $('formula-text').oninput = () => { formulaEdited = true; renderGraph(); };
+  $('formula-clear').onclick = () => {
+    pushHistory();
+    strokes = strokes.filter(s => s.formula !== true);
+    formulaEdited = false;
+    computeActiveSuggestions();
+    updateButtons();
+    render();
+    setStatus('Đã xóa bảng viết công thức.');
   };
   $('draw-tool-select').onclick = () => { tool = 'select'; updateButtons(); setStatus('Chế độ Chọn / Sửa (V13): bấm vào hình để kéo thả hoặc co giãn.'); };
   $('draw-show-raw').onchange = render;
@@ -853,6 +958,7 @@ export function initDrawMode() {
     $('draw-theme').textContent = theme === 'dark' ? 'Dark Grid' : 'Paper Mode';
     if (!colorTouched) { penColor = CANVAS_COLORS[theme].processed; $('draw-color').value = penColor; syncPalette(); renderSuggestions(); }
     render();
+    renderGraph();
   };
 
   document.addEventListener('keydown', event => {
@@ -867,6 +973,7 @@ export function initDrawMode() {
   });
 
   new ResizeObserver(() => render()).observe(canvas);
+  new ResizeObserver(() => renderGraph()).observe($('graph-canvas'));
   updateButtons();
   renderSuggestions();
   render();
@@ -884,7 +991,7 @@ export function initDrawMode() {
         computeActiveSuggestions();
         render();
       } else {
-        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + 21 mẫu chuẩn.`);
+        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + 25 mẫu chuẩn.`);
       }
     } catch {
       /* Giữ nguyên bộ mẫu mặc định nếu chạy không kèm dữ liệu Quick, Draw! */

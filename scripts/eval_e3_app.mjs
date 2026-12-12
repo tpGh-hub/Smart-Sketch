@@ -1,6 +1,6 @@
 /**
  * E3 (cấu hình của ứng dụng): đo top-k của $P trên nét chuột thật với đúng tập mẫu mà ứng dụng nạp
- * (21 mẫu mặc định, hoặc cộng tối đa 8 mẫu Quick, Draw! mỗi lớp, như draw.js) và đúng đầu vào mà
+ * (25 mẫu mặc định, hoặc cộng tối đa 8 mẫu Quick, Draw! mỗi lớp, như draw.js) và đúng đầu vào mà
  * ứng dụng đưa cho bộ nhận diện: mỗi nét qua M3 (processStroke 'hybrid'), rồi gộp các nét của mẫu.
  * Đơn giản hóa: coi mọi nét của một mẫu là một nhóm, không chạy lại gom nét.
  * Chạy: node scripts/eval_e3_app.mjs [data/mouse_drawings_dataset.json]
@@ -17,8 +17,8 @@ const samples = dataset.filter(s => Array.isArray(s.strokes) && s.strokes.length
 }));
 const refs = JSON.parse(await readFile('data/quickdraw/templates_ref.json', 'utf8'));
 const configs = {
-  'chỉ 21 mẫu mặc định': getDefaultTemplates(),
-  '21 mặc định + 8 Quick, Draw!/lớp (ứng dụng)': [...getDefaultTemplates(), ...selectTemplatesPerClass(refs, 8)],
+  'chỉ 25 mẫu mặc định': getDefaultTemplates(),
+  '25 mặc định + 8 Quick, Draw!/lớp (ứng dụng)': [...getDefaultTemplates(), ...selectTemplatesPerClass(refs, 8)],
 };
 
 for (const [name, templates] of Object.entries(configs)) {

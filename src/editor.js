@@ -268,7 +268,7 @@ export function resizeShape(shape, handleId, startBox, dx, dy, minSize = 12) {
       return { type: 'path', d: serializePath(cmds) };
     }
     case 'object':
-      return { type: 'object', label: shape.label, x: minX, y: minY, width: newW, height: newH };
+      return { ...shape, x: minX, y: minY, width: newW, height: newH };
     default:
       throw new Error('Shape không hợp lệ.');
   }

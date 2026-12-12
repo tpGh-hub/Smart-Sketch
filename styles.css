@@ -108,6 +108,12 @@ input[type=color] { width: 28px; height: 22px; padding: 0; border: 1px solid var
   gap: 7px;
   flex-shrink: 0;
 }
+.draw-canvas-wrap.formula #draw-canvas { right: 40%; width: 60%; }
+.graph-pane { position: absolute; top: 0; bottom: 0; right: 0; width: 40%; border-left: 1px solid var(--border); background: #161c21; }
+.draw-canvas-wrap .graph-pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; background-image: none; }
+body[data-draw-theme=paper] .graph-pane { background: #fbfcf8; }
+.formula-row { display: flex; gap: 8px; }
+.formula-row input { flex: 1; min-width: 0; background: #162023; color: var(--text, #e6f1ef); border: 1px solid #38504f; border-radius: 6px; padding: 6px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
 .suggestion-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--muted); }
 .suggestion-header button { font-size: 11px; padding: 4px 10px; }
 .suggestion-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; min-height: 46px; align-items: center; }

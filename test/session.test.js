@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serializeDrawing, parseDrawing, validateShape } from '../src/session.js';
 import { exportDrawingToSvg, shapeToSvg } from '../src/fit.js';
+import { compileFormula, plotGraph } from '../src/formula.js';
 
 const pts = [{ x: 0, y: 0, t: 0 }, { x: 10, y: 5, t: 5 }, { x: 20, y: 0, t: 9 }];
 const stroke = (id, extra = {}) => ({ id, raw: pts, capture: { startedAt: 1000 }, m3: { output: pts }, ...extra });
@@ -61,4 +62,19 @@ test('màu nét được lưu và mở lại cho nét và hình; màu sai thì t
   assert.equal('color' in parseDrawing(JSON.parse(JSON.stringify(serializeDrawing([stroke('x')], [])))).strokes[0], false);
   doc.shapes[0].color = 'red';
   assert.throws(() => parseDrawing(JSON.parse(JSON.stringify(doc))), /màu/);
+});
+
+test('Hướng vật thể: góc quay hợp lệ được giữ khi lưu và mở lại, góc lạ bị từ chối', () => {
+  const obj = { type: 'object', label: 'cat', x: 1, y: 2, width: 30, height: 40, rot: 270 };
+  const back = parseDrawing(JSON.parse(JSON.stringify(serializeDrawing([], [{ id: 'a', label: 'cat', shape: obj }]))));
+  assert.equal(back.shapes[0].shape.rot, 270);
+  assert.throws(() => validateShape({ ...obj, rot: 45 }), /góc quay/);
+});
+
+test('Đồ thị hàm số lưu rồi mở lại được (path nhiều đoạn M, nhãn axes và graph)', () => {
+  const g = plotGraph(compileFormula('tan x').fn, { x: 10, y: 20, width: 440, height: 320 });
+  const shapes = [{ id: 'a', label: 'axes', color: '#85e7c5', shape: { type: 'path', d: g.axesD } }, { id: 'b', label: 'graph', color: '#85e7c5', shape: { type: 'path', d: g.graphD } }];
+  const back = parseDrawing(JSON.parse(JSON.stringify(serializeDrawing([], shapes))));
+  assert.equal(back.shapes.length, 2);
+  assert.ok((back.shapes[1].shape.d.match(/M/g) ?? []).length > 2);
 });

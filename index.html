@@ -19,19 +19,21 @@
     <div class="draw-toolbar">
       <div class="segmented" role="group" aria-label="Công cụ vẽ">
         <button id="draw-tool-pen" aria-pressed="true">✎ Bút (M3)</button>
-        <button id="draw-tool-select" aria-pressed="false">⬚ Chọn / Sửa</button>
-        <button id="draw-tool-eraser" aria-pressed="false" title="Cục tẩy: kéo để xóa từng phần nét hoặc đường viền của hình (hoàn tác được)">⌫ Gôm</button>
+        <button id="draw-tool-formula" aria-pressed="false" title="Công thức: viết tay hàm số (vd y = 2x^2 - 3), app nhận diện thành chữ rồi vẽ đồ thị">ƒ Công thức</button>
       </div>
-      <div class="draw-controls">
+      <div id="draw-controls" class="draw-controls">
         <span id="draw-palette" class="palette" role="group" aria-label="Bảng màu"></span>
-        <label class="check-inline" title="Màu nét vẽ; hình gợi ý và hình thay thế dùng đúng màu này. Ở chế độ Chọn / Sửa, đổi màu sẽ đổi màu hình đang chọn.">Màu khác <input id="draw-color" type="color" value="#85e7c5"></label>
+        <label class="check-inline" title="Màu nét vẽ; hình gợi ý và hình thay thế dùng đúng màu này.">Màu khác <input id="draw-color" type="color" value="#85e7c5"></label>
         <label class="check-inline"><input id="draw-show-corners" type="checkbox" checked> Góc M3</label>
         <label class="check-inline"><input id="draw-show-raw" type="checkbox"> Nét gốc</label>
         <label class="check-inline" title="Nét đậm khi vẽ chậm hoặc nhấn mạnh (bút cảm ứng), mảnh khi vẽ nhanh; chỉ đổi cách hiển thị"><input id="draw-show-ink" type="checkbox" checked> Nét ngòi</label>
         <label class="check-inline">Gợi ý <select id="draw-k"><option value="3">Top 3</option><option value="5" selected>Top 5</option></select></label>
-        <button id="draw-theme" aria-pressed="true">Dark Grid</button>
       </div>
       <div class="draw-actions">
+        <div class="segmented" role="group" aria-label="Chỉnh sửa">
+          <button id="draw-tool-select" aria-pressed="false">⬚ Chọn / Sửa</button>
+          <button id="draw-tool-eraser" aria-pressed="false" title="Cục tẩy: kéo để xóa từng phần nét hoặc đường viền của hình (hoàn tác được)">⌫ Gôm</button>
+        </div>
         <button id="draw-undo" disabled>↶ Hoàn tác</button>
         <button id="draw-restore-original" disabled title="Khôi phục nét gốc từ hình đã thay thế">Giữ nét gốc</button>
         <button id="draw-beautify" disabled title="Làm đều hình đang chọn: vuông góc, bằng nhau, nằm ngang hoặc thẳng đứng (chỉ khi hình đã gần đúng)">Làm đều</button>
@@ -40,6 +42,7 @@
         <button id="draw-save-json" disabled>Lưu JSON</button>
         <label class="file-button" for="draw-open-json">Mở JSON<input id="draw-open-json" type="file" accept=".json,application/json"></label>
         <button id="draw-export-svg" class="accent-btn" disabled>Xuất SVG</button>
+        <button id="draw-theme" aria-pressed="true">Dark Grid</button>
       </div>
     </div>
     <div id="suggestion-panel" class="suggestion-panel" aria-label="Gợi ý hình sạch">
@@ -49,8 +52,18 @@
       </div>
       <div id="suggestion-list" class="suggestion-list" role="list"></div>
     </div>
+    <div id="formula-panel" class="suggestion-panel" hidden aria-label="Công thức viết tay">
+      <div class="suggestion-header">
+        <span id="formula-meta">Viết hàm số bằng chuột ở khung trái, ví dụ y = 2x^2 - 3 (số mũ viết nhỏ và cao hơn). Dừng tay một chút là app nhận diện cả công thức và vẽ đồ thị ở khung phải.</span>
+        <button id="formula-clear" disabled>Xóa bảng viết</button>
+      </div>
+      <div class="formula-row">
+        <input id="formula-text" type="text" spellcheck="false" autocomplete="off" placeholder="y = 2x^2 - 3" aria-label="Công thức nhận diện, sửa được">
+      </div>
+    </div>
     <div class="draw-canvas-wrap">
       <canvas id="draw-canvas" width="1000" height="600" aria-label="Vùng vẽ Smart Sketch"></canvas>
+      <div id="graph-pane" class="graph-pane" hidden><canvas id="graph-canvas" aria-label="Đồ thị hàm số"></canvas></div>
       <span class="canvas-corner"><span id="canvas-size">1000 × 600</span> px · M3 + $P + V13</span>
     </div>
     <div class="status-row draw-foot">

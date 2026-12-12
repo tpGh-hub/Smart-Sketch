@@ -22,6 +22,7 @@ export function validateShape(shape) {
     case 'object':
       if (typeof shape.label !== 'string' || !LABEL_PATTERN.test(shape.label)) bad('nhãn vật thể chỉ gồm a-z, 0-9, _ và -');
       if (![shape.x, shape.y, shape.width, shape.height].every(num)) bad('vật thể cần vị trí và kích thước hữu hạn');
+      if (shape.rot !== undefined && ![90, 180, 270].includes(shape.rot)) bad('góc quay vật thể chỉ là 90, 180 hoặc 270');
       break;
     default: bad('loại hình lạ');
   }

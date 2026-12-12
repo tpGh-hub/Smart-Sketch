@@ -75,3 +75,13 @@ test('màu nét: vật thể đổi thành nét một màu, mắt và bánh xe t
   assert.equal(out, '<svg><circle fill="none" stroke="#ff0000"/><circle fill="#ff0000"/><line stroke="#ff0000"/><path fill="none" stroke="#ff0000"/></svg>');
   assert.equal(recolorObjectSvg(svg, 'red'), svg);
 });
+
+test('Hướng vật thể: fitShape giữ rot, xuất SVG quay quanh tâm khung và hoán đổi rộng/cao khi quay 90', () => {
+  const pts = [{ x: 10, y: 20 }, { x: 110, y: 20 }, { x: 110, y: 60 }, { x: 10, y: 60 }];
+  assert.equal(fitShape(pts, [], 'house').rot, undefined);
+  const obj = fitShape(pts, [], 'house', 180);
+  assert.equal(obj.rot, 180);
+  assert.match(shapeToSvg(obj), /<image href="assets\/objects\/house\.svg" x="10" y="20" width="100" height="40" preserveAspectRatio="none" transform="rotate\(180 60 40\)"\/>/);
+  assert.match(shapeToSvg({ ...obj, rot: 90 }), /x="40" y="-10" width="40" height="100" .*transform="rotate\(90 60 40\)"/);
+  assert.doesNotMatch(shapeToSvg({ ...obj, rot: undefined }), /transform/);
+});

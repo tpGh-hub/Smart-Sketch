@@ -66,13 +66,13 @@ function mergeCornerVertices(points, corners, tol) {
 
 /**
  * V7 · Kiệt. Dựng hình sạch từ chuỗi điểm đã làm mượt (M3), các góc ShortStraw và nhãn lớp.
- * - Vật thể (ngoài GEOMETRY_LABELS): khung bao { type: 'object', label, x, y, width, height }.
+ * - Vật thể (ngoài GEOMETRY_LABELS): khung bao { type: 'object', label, x, y, width, height, rot? }; rot (90, 180, 270) là góc quay ảnh mẫu theo hướng nét, khung vẫn là khung bao trên màn hình.
  * - Hình tròn: trọng tâm (mean x, y) và bán kính trung bình tới các điểm.
  * - Đường thẳng: đoạn thẳng nối đầu/cuối.
  * - Đa giác: lấy từ corners (gộp đỉnh trùng <= max(10, 5% đường chéo khung bao)), fallback RDP nếu thiếu góc.
  * - Đường tự do / zigzag: path dùng lệnh tuyệt đối M, L (để V13 kéo thả/co giãn biến đổi được).
  */
-export function fitShape(points, corners, label) {
+export function fitShape(points, corners, label, rot = 0) {
   requirePoints(points);
   if (!Array.isArray(corners) || corners.some(i => !Number.isInteger(i) || !points[i])) {
     throw new Error('corners phải là chỉ số hợp lệ vào points.');
@@ -83,7 +83,7 @@ export function fitShape(points, corners, label) {
   const diag = Math.hypot(b.maxX - b.minX, b.maxY - b.minY);
 
   if (!GEOMETRY_LABELS.includes(label)) {
-    return { type: 'object', label, x: b.minX, y: b.minY, width: b.maxX - b.minX, height: b.maxY - b.minY };
+    return { type: 'object', label, x: b.minX, y: b.minY, width: b.maxX - b.minX, height: b.maxY - b.minY, ...(rot ? { rot } : {}) };
   }
 
   if (label === 'circle') {
@@ -142,7 +142,13 @@ export function shapeToSvg(shape, hrefBase = 'assets/objects/') {
     case 'path': return `<path d="${shape.d}" ${styleOf(shape)}/>`;
     case 'object':
       if (!/^[a-z0-9_-]+$/.test(shape.label)) throw new Error('Nhãn vật thể chỉ gồm a-z, 0-9, _ và -.');
-      return `<image href="${typeof hrefBase === 'function' ? hrefBase(shape.label, shape.color) : `${hrefBase}${shape.label}.svg`}" x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" preserveAspectRatio="none"/>`;
+    { // ảnh quay: x, y, width, height của ảnh chưa quay (đổi chỗ chiều rộng và cao khi quay 90 hoặc 270) rồi quay quanh tâm khung
+      const rot = shape.rot ?? 0, turned = rot === 90 || rot === 270;
+      const w = turned ? shape.height : shape.width, h = turned ? shape.width : shape.height;
+      const cx = shape.x + shape.width / 2, cy = shape.y + shape.height / 2;
+      const href = typeof hrefBase === 'function' ? hrefBase(shape.label, shape.color) : `${hrefBase}${shape.label}.svg`;
+      return `<image href="${href}" x="${turned ? cx - w / 2 : shape.x}" y="${turned ? cy - h / 2 : shape.y}" width="${w}" height="${h}" preserveAspectRatio="none"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''}/>`;
+    }
     default: throw new Error('Shape không hợp lệ.');
   }
 }

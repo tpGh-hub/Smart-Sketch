@@ -2,6 +2,9 @@ import { validatePoints, distance, pathLength } from './geometry.js';
 
 export const CLOUD_SIZE = 32;
 export const GREEDY_EPSILON = 0.5;
+export const ROTATION_GAIN = 0.8;
+// shortcut: fish, moon, sun gần như đối xứng nên đo hướng sai nhiều (25%, 35%, 8% nét thẳng bị xoay); giữ thẳng đứng, bỏ khi có cách đo tốt hơn.
+const ROTATION_SKIP = new Set(['fish', 'moon', 'sun']);
 
 function resampleCloud(rawPoints, n = CLOUD_SIZE) {
   const pts = rawPoints.map(p => ({ x: p.x, y: p.y }));
@@ -119,6 +122,11 @@ function buildDefaultRawTemplates() {
     { label: 'circle', points: regularPoly(36, Math.PI, 50, 42) },
     { label: 'triangle', points: polyPts([[50, 5], [95, 90], [5, 90], [50, 5]]) },
     { label: 'triangle', points: polyPts([[5, 10], [95, 10], [50, 90], [5, 10]]) },
+    // tam giác cao hẹp, rộng thấp và vuông góc: mẫu đều cạnh không khớp các dáng này (nét cao hẹp bị xếp thành mặt trăng, xe)
+    { label: 'triangle', points: polyPts([[50, 5], [78, 90], [22, 90], [50, 5]]) },
+    { label: 'triangle', points: polyPts([[50, 25], [98, 80], [2, 80], [50, 25]]) },
+    { label: 'triangle', points: polyPts([[10, 10], [10, 90], [90, 90], [10, 10]]) },
+    { label: 'triangle', points: polyPts([[90, 10], [90, 90], [10, 90], [90, 10]]) },
     { label: 'square', points: polyPts([[10, 10], [90, 10], [90, 90], [10, 90], [10, 10]]) },
     { label: 'square', points: polyPts([[10, 20], [95, 20], [95, 80], [10, 80], [10, 20]]) },
     { label: 'diamond', points: polyPts([[50, 5], [95, 50], [50, 95], [5, 50], [50, 5]]) },
@@ -177,6 +185,25 @@ export function createDollarPRecognizer(templates = buildDefaultRawTemplates(), 
         .slice(0, k)
         .map(({ label, score }) => ({ label, score }));
     },
+    /**
+     * Hướng vẽ của một vật thể: số độ (0, 90, 180, 270, quay thuận chiều kim đồng hồ trên màn hình) cần quay
+     * ảnh mẫu thẳng đứng để khớp nét. Thử quay nét ngược lại 4 lần và giữ góc có khoảng cách nhỏ nhất tới mẫu
+     * của lớp; chỉ đổi khỏi 0 khi khoảng cách giảm xuống dưới `gain` lần so với 0 (nét lệch nhẹ vẫn thẳng đứng).
+     */
+    rotation(points, label, gain = ROTATION_GAIN) {
+      validatePoints(points);
+      const own = normalized.filter(t => t.label === label);
+      if (!own.length || !points.length || ROTATION_SKIP.has(label)) return 0;
+      const cloud = normalizeCloud(points, n);
+      const dist = [0, 90, 180, 270].map(deg => {
+        const a = -deg * Math.PI / 180, c = Math.round(Math.cos(a)), sn = Math.round(Math.sin(a));
+        const turned = cloud.map(p => ({ x: p.x * c - p.y * sn, y: p.x * sn + p.y * c }));
+        return Math.min(...own.map(t => greedyCloudMatch(turned, t.cloud)));
+      });
+      let best = 0;
+      for (let i = 1; i < 4; i++) if (dist[i] < dist[best]) best = i;
+      return best && dist[best] < gain * dist[0] ? best * 90 : 0;
+    },
   };
 }
 
@@ -217,4 +244,9 @@ export function selectTemplatesPerClass(templates, perClass = 8) {
  */
 export function recognize(points, k = 3) {
   return activeRecognizer.recognize(points, k);
+}
+
+/** Hướng (0, 90, 180, 270 độ) để vẽ ảnh vật thể `label` theo hướng người dùng vẽ nét. */
+export function objectRotation(points, label, gain) {
+  return activeRecognizer.rotation(points, label, gain);
 }

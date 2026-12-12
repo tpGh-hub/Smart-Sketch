@@ -58,3 +58,14 @@ test('A8 ($P): selectTemplatesPerClass trích đúng số mẫu mỗi lớp và 
     assert.equal(rec.recognize(tri, 5)[0].label, 'triangle');
   }
 });
+
+test('Hướng vật thể: nét nhà vẽ thẳng giữ 0 độ, vẽ ngược 180 độ hoặc nằm ngang 90 độ thì nhận ra góc quay; lớp đối xứng giữ 0', () => {
+  const rec = createDollarPRecognizer(getDefaultTemplates());
+  const house = getDefaultTemplates().find(t => t.label === 'house').points;
+  const turn = (pts, deg) => { const a = deg * Math.PI / 180, c = Math.round(Math.cos(a)), s = Math.round(Math.sin(a)); return pts.map(p => ({ x: p.x * c - p.y * s, y: p.x * s + p.y * c })); };
+  assert.equal(rec.rotation(house, 'house'), 0);
+  assert.equal(rec.rotation(turn(house, 180), 'house'), 180);
+  assert.equal(rec.rotation(turn(house, 90), 'house'), 90);
+  assert.equal(rec.rotation(turn(house, 180), 'fish'), 0); // fish thuộc ROTATION_SKIP
+  assert.equal(rec.rotation(house, 'không-có-mẫu'), 0);
+});

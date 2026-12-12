@@ -62,3 +62,9 @@ test('cục tẩy: đa giác, hình tròn, path thành chuỗi điểm; vật th
   // lướt qua giữa hình tròn (không chạm viền) thì không cắt gì
   assert.equal(eraseFromPolyline(shapeToPolylines({ type: 'circle', cx: 0, cy: 0, r: 50 })[0], { x: 0, y: 0 }, 10), null);
 });
+
+test('Hướng vật thể: co giãn và tịnh tiến giữ góc quay', () => {
+  const obj = { type: 'object', label: 'cat', x: 0, y: 0, width: 40, height: 40, rot: 90 };
+  assert.equal(translateShape(obj, 5, 5).rot, 90);
+  assert.equal(resizeShape(obj, 'se', shapeBbox(obj), 20, 10).rot, 90);
+});
