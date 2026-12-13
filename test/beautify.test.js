@@ -81,3 +81,12 @@ test('làm đều: hình chữ nhật vẽ đi xuống trước (cạnh đầu t
   const w = Math.max(...up.shape.points.map(p => p.x)) - Math.min(...up.shape.points.map(p => p.x));
   assert.ok(Math.abs(w - 300) < 3);
 });
+
+test('Làm đều: hai cạnh liên tiếp đều gần ngang giữ cùng một y, không phá cạnh trước; màu của hình được giữ', () => {
+  const poly = { type: 'polygon', color: '#ff0000', points: [{ x: 0, y: 0 }, { x: 50, y: 3 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }] };
+  const out = beautifyShape(poly);
+  assert.equal(out.changed, true);
+  assert.equal(out.shape.color, '#ff0000');
+  assert.equal(out.shape.points[0].y, out.shape.points[1].y);
+  assert.equal(out.shape.points[1].y, out.shape.points[2].y);
+});

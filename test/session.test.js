@@ -78,3 +78,15 @@ test('Đồ thị hàm số lưu rồi mở lại được (path nhiều đoạn
   assert.equal(back.shapes.length, 2);
   assert.ok((back.shapes[1].shape.d.match(/M/g) ?? []).length > 2);
 });
+
+test('Nét công thức: cờ formula được lưu và mở lại, nét thường không bị gắn cờ', () => {
+  const s = [stroke('a', { formula: true }), stroke('b')];
+  const back = parseDrawing(JSON.parse(JSON.stringify(serializeDrawing(s, []))));
+  assert.equal(back.strokes[0].formula, true);
+  assert.equal(back.strokes[1].formula, undefined);
+});
+
+test('Mở JSON: hai nét cùng mã bị từ chối, không để lại trạng thái lẫn lộn', () => {
+  const data = serializeDrawing([stroke('a'), stroke('a')], []);
+  assert.throws(() => parseDrawing(JSON.parse(JSON.stringify(data))), /mã trùng/);
+});

@@ -1,5 +1,5 @@
 /**
- * V9 · Kiệt: Gộp các file JSON thu từ collect.html thành data/mouse_drawings_dataset.json
+ * V9 · Kiệt: Gộp các file JSON thu từ collect_standalone.html thành data/mouse_drawings_dataset.json
  * để chạy trực tiếp cho E1 (nét thật), E3 (eval_e3.mjs) và E4 (eval_e4.mjs).
  *
  * Chạy: node scripts/merge_mouse_dataset.mjs [thư_mục_chứa_json]

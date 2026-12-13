@@ -82,10 +82,16 @@ export function initDrawMode() {
   }
   const objectUri = (text, color) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(recolorObjectSvg(text, color))}`;
 
+  // Ảnh chụp lịch sử nhẹ: nét và đầu ra M3 không bị sửa tại chỗ (chỉ được thay mới) nên dùng chung mảng, bỏ các trường chẩn đoán lớn của processStroke.
+  const slimM3 = m => (m ? { id: m.id, method: m.method, output: m.output, detected: m.detected, protectedSources: m.protectedSources, fallback: m.fallback } : m);
+  const cloneStroke = s => ({ ...s, m3: slimM3(s.m3) });
+  const cloneEntry = e => ({ ...e, shape: structuredClone(e.shape), ...(e.sourceStrokes ? { sourceStrokes: e.sourceStrokes.map(cloneStroke) } : {}) });
   const snapshot = () => ({
-    strokes: structuredClone(strokes),
-    shapes: structuredClone(shapes),
+    strokes: strokes.map(cloneStroke),
+    shapes: shapes.map(cloneEntry),
     selectedShapeId,
+    formulaText: $('formula-text').value,
+    formulaEdited,
   });
 
   function pushHistory() {
@@ -100,7 +106,7 @@ export function initDrawMode() {
 
   function updateButtons() {
     $('draw-undo').disabled = !history.length;
-    $('draw-clear').disabled = !strokes.length && !shapes.length;
+    $('draw-clear').disabled = !strokes.length && !shapes.length && !$('formula-text').value.trim();
     $('draw-delete').disabled = !selectedShapeId;
     $('draw-beautify').disabled = !selectedShapeId;
     $('draw-restore-original').disabled = !selectedShapeId || !shapes.find(s => s.id === selectedShapeId)?.sourceStrokes?.length;
@@ -179,6 +185,15 @@ export function initDrawMode() {
     ctx.stroke(new Path2D(g.graphD));
   }
 
+  // Độ dày nét ngòi chỉ phụ thuộc nét đã làm mượt: tính một lần cho mỗi nét thay vì mỗi khung hình khi đang vẽ.
+  // Khóa theo s.m3 (đổi khi nét được làm mượt lại); mảnh tạm sau khi tẩy chưa có nguồn điểm nên chưa tính độ dày.
+  const widthCache = new WeakMap();
+  const widthsOf = s => {
+    if (s.provisional) return null;
+    if (!widthCache.has(s.m3)) widthCache.set(s.m3, strokeWidths(s.m3.output, s.raw));
+    return widthCache.get(s.m3);
+  };
+
   function computeActiveSuggestions() {
     previewShape = null;
     updateFormula(true);
@@ -238,7 +253,7 @@ export function initDrawMode() {
         img = new Image();
         imageCache.set(key, img);
         img.onload = () => render();
-        objectSvgText(shape.label).then(text => { img.src = objectUri(text, strokeColor); }).catch(() => {});
+        objectSvgText(shape.label).then(text => { img.src = objectUri(text, strokeColor); }).catch(err => setStatus(`Không hiện được vật thể: ${err.message}`));
       }
       if (img.complete && img.naturalWidth) {
         if (dashed) ctx.globalAlpha = 0.6;
@@ -317,7 +332,7 @@ export function initDrawMode() {
         ctx.save();
         ctx.strokeStyle = inkOf(s);
         ctx.lineWidth = 2.4;
-        const widths = $('draw-show-ink').checked ? strokeWidths(pts, s.raw) : null;
+        const widths = $('draw-show-ink').checked ? widthsOf(s) : null;
         if (widths) {
           for (let i = 1; i < pts.length; i++) {
             ctx.lineWidth = (widths[i - 1] + widths[i]) / 2;
@@ -456,7 +471,10 @@ export function initDrawMode() {
 
       const text = document.createElement('span');
       text.className = 'suggestion-text';
-      text.innerHTML = `<strong>${displayLabel(cand.label)}</strong><small>Điểm $P: ${cand.score.toFixed(3)}</small>`;
+      const name = document.createElement('strong'), score = document.createElement('small');
+      name.textContent = displayLabel(cand.label);
+      score.textContent = `Điểm $P: ${cand.score.toFixed(3)}`;
+      text.append(name, score);
 
       btn.append(mini, text);
       btn.addEventListener('mouseenter', () => {
@@ -576,7 +594,7 @@ export function initDrawMode() {
         startPt: pt,
         startBox: shapeBbox(selected.shape),
         originalShape: structuredClone(selected.shape),
-        snapshot: snapshot(),
+        snapshot: null, // chụp ở lần di chuyển đầu tiên: bấm mà không kéo thì không tốn bản chụp
         moved: false,
       };
       canvas.setPointerCapture(activePointer);
@@ -593,7 +611,7 @@ export function initDrawMode() {
           shapeId: hit.id,
           startPt: pt,
           originalShape: structuredClone(hit.shape),
-          snapshot: snapshot(),
+          snapshot: null,
           moved: false,
         };
         canvas.setPointerCapture(activePointer);
@@ -645,6 +663,7 @@ export function initDrawMode() {
       if (Math.hypot(dx, dy) > 0.2) dragState.moved = true;
       const target = shapes.find(s => s.id === dragState.shapeId);
       if (!target) return;
+      if (dragState.moved && !dragState.snapshot) dragState.snapshot = snapshot();
       target.shape = dragState.mode === 'move'
         ? translateShape(dragState.originalShape, dx, dy)
         : resizeShape(dragState.originalShape, dragState.handleId, dragState.startBox, dx, dy);
@@ -655,7 +674,7 @@ export function initDrawMode() {
     if (draft) {
       const events = event.getCoalescedEvents?.() ?? [event];
       for (const e of events.length ? events : [event]) {
-        if (draft.length >= 10000) break;
+        if (draft.length >= 9999) break; // chừa chỗ cho điểm nhả chuột: nét không vượt 10.000 điểm (giới hạn của processStroke)
         draft.push(getCoords(e));
       }
       requestAnimationFrame(render);
@@ -668,22 +687,29 @@ export function initDrawMode() {
     activePointer = null;
 
     if (erasing) {
-      if (erasing.changed) {
-        // Mảnh nét còn lại được làm mượt M3 lại như nét mới.
-        for (const s of strokes) {
-          if (!s.provisional) continue;
-          delete s.provisional;
-          s.m3 = processStroke({ id: s.id, points: s.raw, capture: s.capture, anchors: [] }, 'hybrid');
+      try {
+        if (erasing.changed) {
+          // Mảnh nét còn lại được làm mượt M3 lại như nét mới.
+          for (const s of strokes) {
+            if (!s.provisional) continue;
+            delete s.provisional;
+            try { s.m3 = processStroke({ id: s.id, points: s.raw, capture: s.capture, anchors: [] }, 'hybrid'); } catch {
+              // Mốc thời gian hỏng sau khi cắt: đánh lại theo thứ tự điểm để mảnh vẫn dùng được.
+              s.raw = s.raw.map((p, i) => ({ ...p, t: i }));
+              s.m3 = processStroke({ id: s.id, points: s.raw, capture: s.capture, anchors: [] }, 'hybrid');
+            }
+          }
+          history.push(erasing.snap);
+          if (history.length > 30) history.shift();
+          dismissedGroupKey = null;
+          computeActiveSuggestions();
+          setStatus('Đã tẩy. Hoàn tác để lấy lại.');
         }
-        history.push(erasing.snap);
-        if (history.length > 30) history.shift();
-        dismissedGroupKey = null;
-        computeActiveSuggestions();
-        setStatus('Đã tẩy. Hoàn tác để lấy lại.');
+      } finally {
+        erasing = null; // luôn thoát trạng thái tẩy, kể cả khi xử lý lại nét báo lỗi
+        updateButtons();
+        render();
       }
-      erasing = null;
-      updateButtons();
-      render();
       return;
     }
 
@@ -713,12 +739,12 @@ export function initDrawMode() {
       if (tool === 'formula') {
         // Chưa nhận diện từng nét: chờ người viết dừng tay rồi nhận diện cả công thức một lượt.
         clearTimeout(formulaTimer);
-        formulaTimer = setTimeout(() => { updateFormula(true); setStatus(`Đã nhận diện: ${$('formula-text').value || '(chưa có ký hiệu)'}`); }, FORMULA_PAUSE);
+        formulaTimer = setTimeout(() => { updateFormula(true); if (tool === 'formula') setStatus(`Đã nhận diện: ${$('formula-text').value || '(chưa có ký hiệu)'}`); }, FORMULA_PAUSE);
         setStatus('Viết tiếp hoặc dừng tay để app nhận diện cả công thức…');
       } else {
         computeActiveSuggestions();
         const top = activeGroup?.candidates?.[0];
-        setStatus(`Đã làm mượt M3 (${m3.detected.length} góc)${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
+        setStatus(`${m3.fallback ? 'Giữ nét thô (không làm mượt được)' : `Đã làm mượt M3 (${m3.detected.length} góc)`}${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
       }
       updateButtons();
       render();
@@ -745,7 +771,7 @@ export function initDrawMode() {
     render();
     setStatus('Chế độ Công thức: viết hàm số (vd y = 2x^2 - 3), dừng tay là app nhận diện và vẽ đồ thị bên phải.');
   };
-  $('formula-text').oninput = () => { formulaEdited = true; renderGraph(); };
+  $('formula-text').oninput = () => { formulaEdited = true; renderGraph(); updateButtons(); };
   $('formula-clear').onclick = () => {
     pushHistory();
     strokes = strokes.filter(s => s.formula !== true);
@@ -785,15 +811,6 @@ export function initDrawMode() {
     renderSuggestions();
     render();
   };
-  // Chế độ Chọn / Sửa: đổi màu là đổi màu hình đang chọn (ở chế độ Bút chỉ đổi màu cho nét và gợi ý kế tiếp).
-  $('draw-color').onchange = event => {
-    const target = tool === 'select' ? shapes.find(s => s.id === selectedShapeId) : null;
-    if (!target || target.color === event.target.value) return;
-    pushHistory();
-    target.color = event.target.value;
-    render();
-    setStatus('Đã đổi màu hình đang chọn.');
-  };
   $('draw-k').onchange = () => { dismissedGroupKey = null; computeActiveSuggestions(); render(); };
 
   $('draw-skip').onclick = () => {
@@ -813,6 +830,10 @@ export function initDrawMode() {
     shapes = prev.shapes;
     selectedShapeId = prev.selectedShapeId;
     dismissedGroupKey = null;
+    // Khôi phục cả chữ trong ô công thức (kể cả chữ gõ tay) rồi mới tính lại gợi ý.
+    $('formula-text').value = prev.formulaText ?? '';
+    formulaEdited = prev.formulaEdited ?? false;
+    formulaKey = strokes.filter(s => s.formula === true).map(s => s.id).join('|');
     computeActiveSuggestions();
     updateButtons();
     render();
@@ -862,7 +883,7 @@ export function initDrawMode() {
   };
 
   $('draw-clear').onclick = () => {
-    if (!strokes.length && !shapes.length) return;
+    if (!strokes.length && !shapes.length && !$('formula-text').value.trim()) return;
     pushHistory();
     strokes = [];
     shapes = [];
@@ -870,6 +891,9 @@ export function initDrawMode() {
     activeGroup = null;
     previewShape = null;
     dismissedGroupKey = null;
+    formulaEdited = false; // xóa cả chữ gõ tay trong ô công thức và đồ thị
+    formulaKey = '';
+    updateFormula(true);
     renderSuggestions();
     updateButtons();
     render();
@@ -900,7 +924,9 @@ export function initDrawMode() {
         coords += s.m3.output.length - (1 + 3 * segments); // 1 điểm M + 3 điểm mỗi cung C, so với số điểm của nét
         return { type: 'path', d, ...(s.color ? { color: s.color } : {}) };
       });
-    const allShapes = [...shapes.map(s => (s.color ? { ...s.shape, color: s.color } : s.shape)), ...strokePaths];
+    // Nét một điểm (chấm) vẽ trên canvas thì cũng xuất ra, thành vòng tròn nhỏ.
+    const dots = strokes.filter(s => s.m3.output.length === 1).map(s => ({ type: 'circle', cx: s.m3.output[0].x, cy: s.m3.output[0].y, r: 1.5, ...(s.color ? { color: s.color } : {}) }));
+    const allShapes = [...shapes.map(s => (s.color ? { ...s.shape, color: s.color } : s.shape)), ...strokePaths, ...dots];
     if (!allShapes.length) return;
     try {
       // Nhúng ảnh vật thể dưới dạng data URI để tệp SVG tự chứa, mở ở đâu cũng thấy.
@@ -929,15 +955,28 @@ export function initDrawMode() {
       // Kiểm tra và xử lý xong toàn bộ trước khi thay trạng thái hiện tại.
       const data = JSON.parse(await file.text());
       const parsed = parseDrawing(data);
-      const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid'), ...(s.color ? { color: s.color } : {}) });
+      const toStroke = s => ({ id: s.id, raw: s.points, capture: s.capture, m3: processStroke(s, 'hybrid'), ...(s.color ? { color: s.color } : {}), ...(s.formula === true ? { formula: true } : {}) });
       const nextStrokes = parsed.strokes.map(toStroke);
       const nextShapes = parsed.shapes.map(({ sourceStrokes, ...rest }) => ({ ...rest, ...(sourceStrokes ? { sourceStrokes: sourceStrokes.map(toStroke) } : {}) }));
       pushHistory();
+      const before = { shapes, strokes, selectedShapeId, dismissedGroupKey, tool, formulaEdited, formulaKey };
       shapes = nextShapes;
       strokes = nextStrokes;
       selectedShapeId = null;
       dismissedGroupKey = null;
-      computeActiveSuggestions();
+      // Bản vẽ có nét công thức thì mở ở chế độ Công thức, không thì rời chế độ này để khung đồ thị không che vùng vẽ.
+      if (nextStrokes.some(s => s.formula === true)) tool = 'formula'; else if (tool === 'formula') tool = 'pen';
+      formulaEdited = false;
+      formulaKey = '';
+      try {
+        computeActiveSuggestions();
+      } catch (err) {
+        // Tính gợi ý lỗi thì trả lại đúng bản vẽ cũ, không để trạng thái nửa vời.
+        ({ shapes, strokes, selectedShapeId, dismissedGroupKey, tool, formulaEdited, formulaKey } = before);
+        history.pop();
+        computeActiveSuggestions();
+        throw err;
+      }
       updateButtons();
       render();
       const now = canvasSize();
@@ -956,7 +995,15 @@ export function initDrawMode() {
     document.body.dataset.drawTheme = theme;
     $('draw-theme').setAttribute('aria-pressed', String(theme === 'dark'));
     $('draw-theme').textContent = theme === 'dark' ? 'Dark Grid' : 'Paper Mode';
-    if (!colorTouched) { penColor = CANVAS_COLORS[theme].processed; $('draw-color').value = penColor; syncPalette(); renderSuggestions(); }
+    if (!colorTouched) {
+      // Màu mặc định đổi theo giao diện: nét và hình đã vẽ bằng màu mặc định cũ cũng đổi theo để không biến mất trên nền mới.
+      const old = penColor, next = CANVAS_COLORS[theme].processed;
+      const recolor = list => { for (const s of list) if (s.color === old) s.color = next; };
+      recolor(strokes);
+      recolor(shapes);
+      for (const e of shapes) recolor(e.sourceStrokes ?? []);
+      penColor = next; $('draw-color').value = penColor; syncPalette(); renderSuggestions();
+    }
     render();
     renderGraph();
   };
@@ -991,7 +1038,7 @@ export function initDrawMode() {
         computeActiveSuggestions();
         render();
       } else {
-        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + 25 mẫu chuẩn.`);
+        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + ${getDefaultTemplates().length} mẫu chuẩn.`);
       }
     } catch {
       /* Giữ nguyên bộ mẫu mặc định nếu chạy không kèm dữ liệu Quick, Draw! */

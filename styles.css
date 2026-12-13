@@ -203,15 +203,3 @@ body[data-draw-theme=paper] .canvas-corner { background: #f3f5f0c9; color: #526a
   width: 84px;
   font-size: 11px;
 }
-.collect-prompt-bar { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.collect-prompt-main { display: flex; flex-direction: column; gap: 3px; }
-.collect-prompt-main > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.collect-badge {
-  font: 11px var(--mono);
-  background: #214b3e;
-  color: var(--accent);
-  border: 1px solid #4e9a81;
-  border-radius: 4px;
-  padding: 3px 8px;
-}
-.collect-hint { margin: 0; font-size: 11px; color: var(--muted); }

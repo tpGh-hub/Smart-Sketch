@@ -34,12 +34,12 @@
             "width": {
               "type": "integer",
               "minimum": 1,
-              "description": "Tệp thu nét (collect.html) dùng 1000; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
+              "description": "Tệp thu nét (từ công cụ thu nét chuột cũ, `collect_standalone.html`) dùng 1000; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
             },
             "height": {
               "type": "integer",
               "minimum": 1,
-              "description": "Tệp thu nét (collect.html) dùng 600; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
+              "description": "Tệp thu nét (từ công cụ thu nét chuột cũ, `collect_standalone.html`) dùng 600; tệp bản vẽ của giao diện Vẽ ghi kích thước vùng vẽ (điểm ảnh) lúc lưu."
             }
           }
         },

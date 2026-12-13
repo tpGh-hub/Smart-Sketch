@@ -85,3 +85,16 @@ test('Hướng vật thể: fitShape giữ rot, xuất SVG quay quanh tâm khung
   assert.match(shapeToSvg({ ...obj, rot: 90 }), /x="40" y="-10" width="40" height="100" .*transform="rotate\(90 60 40\)"/);
   assert.doesNotMatch(shapeToSvg({ ...obj, rot: undefined }), /transform/);
 });
+
+test('màu nét: mũi mèo (tô, không viền) không biến mất, thân thuyền (path tô xám có viền) chỉ còn viền, bánh xe tô đặc; cả 15 vật thể vẫn thấy được', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const red = recolorObjectSvg('<polygon fill="#ef4444"/><path fill="#475569" stroke="#1e293b"/><circle fill="#475569" stroke="#1e293b"/>', '#ff0000');
+  assert.equal(red, '<polygon fill="#ff0000"/><path fill="none" stroke="#ff0000"/><circle fill="#ff0000" stroke="#ff0000"/>');
+  for (const f of readdirSync('assets/objects').filter(n => n.endsWith('.svg'))) {
+    const out = recolorObjectSvg(readFileSync(`assets/objects/${f}`, 'utf8'), '#00ff00');
+    for (const tag of out.match(/<(circle|path|polygon|rect|ellipse|line|polyline)\b[^>]*>/g)) {
+      assert.match(tag, /(stroke|fill)="#00ff00"/, `${f}: ${tag} không còn nét nào`);
+      assert.doesNotMatch(tag, /#(?!00ff00)[0-9a-f]{6}/i, `${f}: còn màu cũ trong ${tag}`);
+    }
+  }
+});

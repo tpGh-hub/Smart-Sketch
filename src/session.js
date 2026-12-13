@@ -2,7 +2,7 @@ import { validatePoints } from './geometry.js';
 
 export const LABEL_PATTERN = /^[a-z0-9_-]+$/;
 const PATH_PATTERN = /^[MLC0-9eE+\-., \t]+$/;
-const num = v => Number.isFinite(v);
+const num = v => Number.isFinite(v) && Math.abs(v) <= 1e7; // cùng giới hạn tọa độ như điểm nét (geometry.js)
 const isPoint = p => p && num(p.x) && num(p.y);
 const isColor = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
 
@@ -17,11 +17,12 @@ export function validateShape(shape) {
       if (![shape.cx, shape.cy, shape.r].every(num) || shape.r <= 0) bad('hình tròn cần tâm và bán kính > 0');
       break;
     case 'path':
-      if (typeof shape.d !== 'string' || shape.d.length > 200000 || !PATH_PATTERN.test(shape.d)) bad('đường chỉ gồm lệnh M, L, C và số');
+      if (typeof shape.d !== 'string' || shape.d.length > 200000 || !PATH_PATTERN.test(shape.d) || !/^\s*M/.test(shape.d)) bad('đường phải bắt đầu bằng M và chỉ gồm lệnh M, L, C và số');
       break;
     case 'object':
       if (typeof shape.label !== 'string' || !LABEL_PATTERN.test(shape.label)) bad('nhãn vật thể chỉ gồm a-z, 0-9, _ và -');
       if (![shape.x, shape.y, shape.width, shape.height].every(num)) bad('vật thể cần vị trí và kích thước hữu hạn');
+      if (shape.width < 0 || shape.height < 0) bad('kích thước vật thể không âm');
       if (shape.rot !== undefined && ![90, 180, 270].includes(shape.rot)) bad('góc quay vật thể chỉ là 90, 180 hoặc 270');
       break;
     default: bad('loại hình lạ');
@@ -29,7 +30,7 @@ export function validateShape(shape) {
   return shape;
 }
 
-const strokeOut = s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}), ...(s.color ? { color: s.color } : {}) });
+const strokeOut = s => ({ id: s.id, points: s.raw, anchors: [], ...(s.capture ? { capture: s.capture } : {}), ...(s.color ? { color: s.color } : {}), ...(s.formula === true ? { formula: true } : {}) });
 
 /** Dựng nội dung tệp JSON; nét gốc của hình đã thay thế đi kèm hình (sourceStrokes) để mở lại vẫn khôi phục được. */
 export function serializeDrawing(strokes, shapes, canvas = { width: 1000, height: 600 }) {
@@ -52,7 +53,7 @@ function parseStrokes(list, where) {
     validatePoints(s.points);
     if (!s.points.length) throw new Error(`${where}[${i}] không có điểm.`);
     if (s.color !== undefined && !isColor(s.color)) throw new Error(`${where}[${i}] có màu không hợp lệ.`);
-    return { id: typeof s.id === 'string' && s.id ? s.id : `imp-${where}-${i}`, points: s.points, capture: s.capture, anchors: s.anchors ?? [], ...(s.color ? { color: s.color } : {}) };
+    return { id: typeof s.id === 'string' && s.id ? s.id : `imp-${where}-${i}`, points: s.points, capture: s.capture, anchors: s.anchors ?? [], ...(s.color ? { color: s.color } : {}), ...(s.formula === true ? { formula: true } : {}) };
   });
 }
 
@@ -60,7 +61,11 @@ function parseStrokes(list, where) {
 export function parseDrawing(data) {
   if (data?.version !== 1 || !Array.isArray(data.strokes)) throw new Error('JSON bản vẽ không hợp lệ.');
   const strokes = parseStrokes(data.strokes, 'strokes');
-  const ids = new Set(strokes.map(s => s.id));
+  const ids = new Set();
+  for (const s of strokes) {
+    if (ids.has(s.id)) throw new Error(`strokes có mã trùng: ${s.id}.`);
+    ids.add(s.id);
+  }
   const shapes = (Array.isArray(data.shapes) ? data.shapes : []).map((e, i) => {
     if (!e || typeof e.id !== 'string' || !e.id || ids.has(e.id)) throw new Error(`shapes[${i}] thiếu hoặc trùng mã.`);
     ids.add(e.id);

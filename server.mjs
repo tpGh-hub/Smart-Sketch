@@ -11,7 +11,8 @@ const server = createServer(async (req, res) => {
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const path = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-    if (!path.startsWith(root.endsWith(sep) ? root : root + sep) || pathname.split('/').some(p => p.startsWith('.'))) {
+    // Trên Windows %5C giải mã thành \ và resolve coi nó là dấu phân cách: chặn \ và : để không lọt qua kiểm tra đoạn bắt đầu bằng dấu chấm.
+    if (/[\\:\0]/.test(pathname) || !path.startsWith(root.endsWith(sep) ? root : root + sep) || pathname.split('/').some(p => p.startsWith('.'))) {
       res.writeHead(403); res.end('Forbidden'); return;
     }
     const body = await readFile(path);

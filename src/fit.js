@@ -126,10 +126,14 @@ const styleOf = shape => `fill="none" stroke="${HEX.test(shape.color) ? shape.co
  */
 export function recolorObjectSvg(svg, color) {
   if (!HEX.test(color)) return svg;
-  return svg.replace(/stroke="#[0-9a-fA-F]{6}"/g, `stroke="${color}"`)
-    .replace(/fill="#(1e293b|475569)"/gi, 'fill="DETAIL"')
-    .replace(/fill="#[0-9a-fA-F]{6}"/g, 'fill="none"')
-    .replace(/fill="DETAIL"/g, `fill="${color}"`);
+  // Xử lý từng phần tử: có viền thì bỏ ô tô màu, trừ bánh xe (hình tròn có viền, tô xám đậm) tô đặc; không có viền (mắt, mũi) thì tô đặc bằng màu.
+  return svg.replace(/<(circle|path|polygon|rect|ellipse|line|polyline)\b[^>]*>/g, tag => {
+    const stroked = /\sstroke="#[0-9a-fA-F]{6}"/.test(tag);
+    const wheel = stroked && tag.startsWith('<circle') && /fill="#(1e293b|475569)"/i.test(tag);
+    return tag
+      .replace(/stroke="#[0-9a-fA-F]{6}"/g, `stroke="${color}"`)
+      .replace(/fill="#[0-9a-fA-F]{6}"/g, stroked && !wheel ? 'fill="none"' : `fill="${color}"`);
+  });
 }
 
 /**

@@ -136,6 +136,17 @@ export function eraseFromPolyline(points, pt, r) {
     if (!dead[i]) cur.push(p);
     if (dead[i] || i === pts.length - 1) { if (cur.length > 1) pieces.push(cur); cur = []; }
   });
+  // Đường khép kín (điểm đầu trùng điểm cuối, như đa giác hay hình tròn) mà đầu và cuối còn sống: hai mảnh ở hai đầu là một, nối lại.
+  // Chỉ nối khi mảnh đầu thật sự bắt đầu ở điểm đầu và mảnh cuối kết thúc ở điểm cuối (mảnh 1 điểm ở hai đầu bị bỏ nên phải so tham chiếu).
+  if (pieces.length > 1 && !dead[0] && !dead.at(-1) && distance(pts[0], pts.at(-1)) < 1e-9 && pieces[0][0] === pts[0] && pieces.at(-1).at(-1) === pts.at(-1)) {
+    const head = pieces.shift(), tail = pieces.pop();
+    const merged = [...tail, ...head.slice(1)];
+    // Mốc thời gian phải tăng dần (processStroke từ chối t giảm): đánh lại theo nhịp của mảnh cuối.
+    if (merged.every(p => Number.isFinite(p.t))) {
+      const t0 = tail[0].t, dt = (tail.at(-1).t - t0) / Math.max(1, tail.length - 1) || 1;
+      pieces.push(merged.map((p, i) => ({ ...p, t: t0 + i * dt })));
+    } else pieces.push(merged);
+  }
   return pieces;
 }
 
@@ -217,15 +228,15 @@ export function hitTestShape(shape, pt, tolerance = 10) {
 export function translateShape(shape, dx, dy) {
   switch (shape?.type) {
     case 'polygon':
-      return { type: 'polygon', points: shape.points.map(p => ({ x: p.x + dx, y: p.y + dy })) };
+      return { ...shape, points: shape.points.map(p => ({ x: p.x + dx, y: p.y + dy })) };
     case 'circle':
-      return { type: 'circle', cx: shape.cx + dx, cy: shape.cy + dy, r: shape.r };
+      return { ...shape, cx: shape.cx + dx, cy: shape.cy + dy };
     case 'path': {
       const cmds = parseAbsolutePath(shape.d).map(c => ({
         cmd: c.cmd,
         coords: c.coords.map(p => ({ x: p.x + dx, y: p.y + dy })),
       }));
-      return { type: 'path', d: serializePath(cmds) };
+      return { ...shape, d: serializePath(cmds) };
     }
     case 'object':
       return { ...shape, x: shape.x + dx, y: shape.y + dy };
@@ -248,24 +259,26 @@ export function resizeShape(shape, handleId, startBox, dx, dy, minSize = 12) {
   const oldH = Math.max(startBox.height, 1e-6);
   const newW = Math.max(minSize, maxX - minX);
   const newH = Math.max(minSize, maxY - minY);
+  // Khung bao suy biến (đoạn nằm ngang hoặc dọc): chiều bằng 0 chỉ đổi khi người dùng kéo đúng chiều đó, không thì giữ nguyên tọa độ.
   const mapPoint = p => ({
-    x: startBox.width > 1e-6 ? minX + ((p.x - startBox.minX) / oldW) * newW : minX + newW / 2,
-    y: startBox.height > 1e-6 ? minY + ((p.y - startBox.minY) / oldH) * newH : minY + newH / 2,
+    x: startBox.width > 1e-6 ? minX + ((p.x - startBox.minX) / oldW) * newW : (/[we]/.test(handleId) ? minX + newW / 2 : p.x),
+    y: startBox.height > 1e-6 ? minY + ((p.y - startBox.minY) / oldH) * newH : (/[ns]/.test(handleId) ? minY + newH / 2 : p.y),
   });
 
   switch (shape?.type) {
     case 'polygon':
-      return { type: 'polygon', points: shape.points.map(mapPoint) };
+      return { ...shape, points: shape.points.map(mapPoint) };
     case 'circle': {
-      const radius = Math.max(minSize / 2, Math.min(newW, newH) / 2);
-      return { type: 'circle', cx: minX + newW / 2, cy: minY + newH / 2, r: radius };
+      // Tay nắm cạnh (n, s hoặc e, w) đổi đường kính theo đúng chiều được kéo; tay nắm góc giữ hình tròn trong khung.
+      const radius = Math.max(minSize / 2, (/^[ns]$/.test(handleId) ? newH : /^[we]$/.test(handleId) ? newW : Math.min(newW, newH)) / 2);
+      return { ...shape, cx: minX + newW / 2, cy: minY + newH / 2, r: radius };
     }
     case 'path': {
       const cmds = parseAbsolutePath(shape.d).map(c => ({
         cmd: c.cmd,
         coords: c.coords.map(mapPoint),
       }));
-      return { type: 'path', d: serializePath(cmds) };
+      return { ...shape, d: serializePath(cmds) };
     }
     case 'object':
       return { ...shape, x: minX, y: minY, width: newW, height: newH };

@@ -17,11 +17,15 @@ const MAX_LENGTH = 200;
 
 function tokenize(text) {
   const out = [];
-  const s = text.replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^').replace(/\s+/g, '').toLowerCase();
+  const s = text.replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^').toLowerCase();
   for (let i = 0; i < s.length;) {
+    if (/\s/.test(s[i])) { i++; continue; } // khoảng trắng chỉ ngăn cách token, không dính hai số lại thành một
     const rest = s.slice(i);
-    const num = /^(\d+\.?\d*|\.\d+)/.exec(rest);
-    if (num) { out.push({ t: 'num', v: Number(num[0]) }); i += num[0].length; continue; }
+    const num = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(rest);
+    if (num) {
+      if (out.at(-1)?.t === 'num') throw new Error('Hai số đứng liền nhau.');
+      out.push({ t: 'num', v: Number(num[0]) }); i += num[0].length; continue;
+    }
     if ('+-*/^()'.includes(s[i])) { out.push({ t: s[i] }); i++; continue; }
     const name = NAMES.find(n => rest.startsWith(n));
     if (!name) throw new Error(`Không hiểu ký hiệu "${s[i]}".`);
@@ -223,8 +227,9 @@ export function recognizeSymbol(strokes) {
 }
 
 const boxOf = strokes => {
-  const pts = strokes.flat();
-  const x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x)), y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
+  // Vòng lặp thay cho Math.min(...mảng): nét hàng chục nghìn điểm làm tràn ngăn xếp.
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const s of strokes) for (const p of s) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
   return { x0, x1, y0, y1, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
 };
 

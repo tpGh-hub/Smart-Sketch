@@ -65,13 +65,17 @@ function regular(pts) {
 /** Dựng thẳng các cạnh gần nằm ngang hoặc thẳng đứng (chỉ đổi một tọa độ của hai đầu cạnh về trung bình). */
 function snapEdges(pts, closed) {
   const out = pts.map(p => ({ ...p }));
-  const last = closed ? out.length : out.length - 1;
+  const last = closed ? out.length : out.length - 1, lockedX = new Set(), lockedY = new Set();
   for (let i = 0; i < last; i++) {
-    const a = out[i], b = out[(i + 1) % out.length], e = sub(b, a);
+    const j = (i + 1) % out.length, a = out[i], b = out[j], e = sub(b, a);
     if (!(norm(e) > 0)) continue;
     const off = axisOffset(Math.atan2(e.y, e.x));
     if (Math.abs(off) > AXIS_TOL) continue;
-    if (Math.abs(e.x) >= Math.abs(e.y)) a.y = b.y = (a.y + b.y) / 2; else a.x = b.x = (a.x + b.x) / 2;
+    // Đỉnh đã được cạnh trước dựng thẳng theo cùng trục thì giữ nguyên giá trị đó và kéo đỉnh kia theo, để không phá cạnh trước.
+    const horizontal = Math.abs(e.x) >= Math.abs(e.y), key = horizontal ? 'y' : 'x', locked = horizontal ? lockedY : lockedX;
+    if (locked.has(i) && locked.has(j)) continue;
+    if (locked.has(i)) b[key] = a[key]; else if (locked.has(j)) a[key] = b[key]; else a[key] = b[key] = (a[key] + b[key]) / 2;
+    locked.add(i); locked.add(j);
   }
   return out;
 }
@@ -91,18 +95,18 @@ export function beautifyShape(shape) {
     // ràng buộc đầu tiên mà hình gần đúng quyết định kết quả; nếu đã chuẩn thì giữ nguyên (không ép chữ nhật thành vuông)
     for (const [out, note] of candidates) {
       if (!out) continue;
-      return moved(pts, out) ? { shape: { type: 'polygon', points: out }, changed: true, note } : { shape, changed: false, note: '' };
+      return moved(pts, out) ? { shape: { ...shape, points: out }, changed: true, note } : { shape, changed: false, note: '' };
     }
     const snapped = snapEdges(pts, true);
     return moved(pts, snapped)
-      ? { shape: { type: 'polygon', points: snapped }, changed: true, note: 'dựng thẳng các cạnh gần nằm ngang hoặc thẳng đứng' }
+      ? { shape: { ...shape, points: snapped }, changed: true, note: 'dựng thẳng các cạnh gần nằm ngang hoặc thẳng đứng' }
       : { shape, changed: false, note: '' };
   }
   if (shape?.type === 'path') {
     const cmds = parseAbsolutePath(shape.d);
     if (cmds.length === 2 && cmds[0].cmd === 'M' && cmds[1].cmd === 'L') {
       const pts = [cmds[0].coords[0], cmds[1].coords[0]], snapped = snapEdges(pts, false);
-      if (moved(pts, snapped)) return { shape: { type: 'path', d: `M ${snapped[0].x} ${snapped[0].y} L ${snapped[1].x} ${snapped[1].y}` }, changed: true, note: 'dựng thẳng đoạn gần nằm ngang hoặc thẳng đứng' };
+      if (moved(pts, snapped)) return { shape: { ...shape, d: `M ${snapped[0].x} ${snapped[0].y} L ${snapped[1].x} ${snapped[1].y}` }, changed: true, note: 'dựng thẳng đoạn gần nằm ngang hoặc thẳng đứng' };
     }
   }
   return { shape, changed: false, note: '' };

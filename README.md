@@ -16,7 +16,7 @@
 - **Công thức (nút *ƒ Công thức*, thử nghiệm):** màn hình chia 6:4, bên trái viết tay hàm số một biến (vd `y = 2x^2 - 3`; chữ số, `x`, `y`, `+ - = ( ) /`, số mũ viết nhỏ và cao hơn), bên phải là khung đồ thị có trục x y. Không nhận diện từng nét: dừng tay khoảng 0,9 giây thì app nhận diện cả công thức một lượt (quy hoạch động chia nét thành ký hiệu, khớp mẫu bằng $P, rồi chọn tổ hợp ký hiệu thành công thức hợp lệ), ghi vào ô sửa được và đồ thị vẽ ngay; sửa chữ trong ô thì đồ thị đổi theo. Phân tích công thức không dùng `eval` (`src/formula.js`). Mẫu ký hiệu dựng tay, chưa đo trên chữ viết thật. Chưa có sin, cos, căn, phân số xếp tầng khi viết tay (gõ trong ô thì được); công thức vật lý, hóa học là hướng phát triển.
 - **Panel gợi ý (`B7`):** Luôn hiển thị đủ $k$ ứng viên (Top 3 / Top 5), rê chuột xem trước, bấm thay thế bằng hình sạch (`src/fit.js`, **V7**), bấm **Bỏ qua** hoặc vẽ nét mới để bỏ qua, hỗ trợ **Hoàn tác** và **Giữ nét gốc**.
 - **Chỉnh sửa (`src/editor.js`, V13):** Kéo thả di chuyển và co giãn 8 tay nắm trực tiếp trên hình sạch (`polygon`, `circle`, `path`, `object`).
-- **Xuất SVG (`V8`) & JSON:** Xuất `<polygon>`, `<circle>`, `<path>`, `<image href="assets/objects/<label>.svg">`.
+- **Xuất SVG (`V8`) & JSON:** Xuất `<polygon>`, `<circle>`, `<path>`, `<image href=...>` cho vật thể: xuất từ giao diện thì ảnh được nhúng dạng địa chỉ `data:` (tệp tự chứa), còn gọi `exportDrawingToSvg` mà không truyền cách tra ảnh thì trỏ `assets/objects/<label>.svg`.
 
 ## Chạy ứng dụng
 
@@ -24,9 +24,14 @@
 node server.mjs
 ```
 
-Mở **http://127.0.0.1:4173** (ứng dụng Vẽ) hoặc **http://127.0.0.1:4173/collect.html** (thu thập nét chuột `V9`).
+Mở **http://127.0.0.1:4173** (ứng dụng Vẽ).
 
 Vùng vẽ lấp đầy khung giao diện; 1 đơn vị tọa độ = 1 điểm ảnh CSS, nên tệp JSON và SVG mang kích thước vùng vẽ lúc lưu (góc `canvas` trong JSON). Mở bản vẽ rộng hơn cửa sổ hiện tại thì phần ngoài bị che, ứng dụng báo ở dòng trạng thái; phóng to cửa sổ để thấy đủ.
+
+## Vai trò các module trong `src/`
+
+- **Ứng dụng vẽ** (`index.html` nạp `app.js` rồi `draw.js`): `draw.js` (giao diện, sự kiện, vẽ canvas), `pipeline.js` (thu nhận, làm mượt M3 = ShortStraw + Savitzky–Golay; dùng `corners.js`, `filters.js`, `resample.js`, `flags.js`, `geometry.js`), `grouping.js` (gom nét), `recognizer.js` (nhận diện $P, hướng vật thể), `fit.js` (dựng hình sạch, xuất SVG, đổi màu vật thể), `editor.js` (kéo thả, co giãn, cục tẩy), `beautify.js` (Làm đều), `bezier.js` (khớp Bézier), `ink.js` (nét ngòi), `session.js` (lưu và mở JSON), `view.js` (màu và khung nhìn), `formula.js` (chế độ Công thức), `contracts.js` (hợp đồng giữa các module).
+- **Chỉ dùng cho thử nghiệm và kiểm thử** (ứng dụng vẽ không nạp): `experiment.js`, `metrics.js`, `store.js`, `export.js`, `fixtures.js`, `auto.js`. Chúng phục vụ các script `scripts/eval_*.mjs`, `benchmark.mjs` và thư mục `test/`, nên không xóa.
 
 ## Kiểm thử & Thực nghiệm (E1–E4)
 

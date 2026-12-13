@@ -103,3 +103,16 @@ test('Nhận diện ký hiệu: x viết một nét chữ N, và ký hiệu nhi�
   const three = [[{ x: 0, y: 50 }, { x: 90, y: 50 }], [{ x: 45, y: 0 }, { x: 45, y: 100 }], [{ x: 47, y: 52 }, { x: 48, y: 52 }]];
   assert.doesNotThrow(() => recognizeFormula(three));
 });
+
+test('Công thức viết tay: nét hàng trăm nghìn điểm không làm tràn ngăn xếp', () => {
+  const big = Array.from({ length: 150000 }, (_, i) => ({ x: i % 300, y: Math.floor(i / 300) % 100 }));
+  assert.doesNotThrow(() => recognizeFormula([big]));
+});
+
+test('Công thức: hai số liền nhau, số thập phân sai và ký hiệu khoa học', () => {
+  assert.throws(() => compileFormula('2 3'), /liền nhau/);
+  assert.throws(() => compileFormula('1.2.3'), /liền nhau/);
+  assert.equal(f('1e3', 0), 1000);
+  assert.equal(f('2e^0*x', 3), 6);
+  assert.equal(f('2 x', 3), 6);
+});

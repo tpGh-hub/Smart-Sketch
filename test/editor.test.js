@@ -68,3 +68,39 @@ test('Hướng vật thể: co giãn và tịnh tiến giữ góc quay', () => {
   assert.equal(translateShape(obj, 5, 5).rot, 90);
   assert.equal(resizeShape(obj, 'se', shapeBbox(obj), 20, 10).rot, 90);
 });
+
+test('Gôm: cắt giữa một cạnh của đường khép kín cho đúng một mảnh liên tục, không chẻ đôi tại điểm đầu', () => {
+  const square = shapeToPolylines({ type: 'polygon', points: [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }] })[0];
+  const pieces = eraseFromPolyline(square, { x: 50, y: 100 }, 12); // giữa cạnh dưới, xa đỉnh đầu
+  assert.equal(pieces.length, 1);
+  assert.ok(pieces[0].length > 10);
+  const ring = shapeToPolylines({ type: 'circle', cx: 0, cy: 0, r: 50 })[0];
+  assert.equal(eraseFromPolyline(ring, { x: 0, y: 50 }, 8).length, 1); // phía dưới, xa điểm góc 0 độ
+  assert.equal(eraseFromPolyline(ring, { x: 50, y: 0 }, 8).length, 1); // ngay tại điểm đầu: vẫn một mảnh
+  assert.equal(eraseFromPolyline([{ x: 0, y: 0 }, { x: 100, y: 0 }], { x: 50, y: 0 }, 8).length, 2); // nét hở vẫn tách đôi
+});
+
+test('Gôm: vòng tẩy cắt hai chỗ quanh đỉnh đầu không nối nhầm các mảnh; mốc t của mảnh nối tăng dần', () => {
+  const star = [];
+  for (let i = 0; i <= 10; i++) { const r = i % 2 ? 21 : 50, a = -Math.PI / 2 + i * Math.PI / 5 * 1; star.push({ x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) }); }
+  const closed = [...star.slice(0, 10), star[0]];
+  // tẩy ngay đỉnh nhọn thứ ba, xa đỉnh đầu: các mảnh phải liền mạch (bước giữa hai điểm kề không vượt bước densify cộng dung sai)
+  const pieces = eraseFromPolyline(closed, { x: star[4].x, y: star[4].y }, 12);
+  for (const p of pieces) for (let i = 1; i < p.length; i++) assert.ok(Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y) <= 6.5);
+  // nét tay khép kín đúng điểm đầu, có t tăng dần: sau tẩy t vẫn tăng dần
+  const loop = Array.from({ length: 100 }, (_, i) => ({ x: 100 + 60 * Math.cos(i / 99 * 2 * Math.PI), y: 100 + 60 * Math.sin(i / 99 * 2 * Math.PI), t: i * 10 }));
+  loop[99] = { ...loop[0], t: 990 };
+  const out = eraseFromPolyline(loop, { x: 100, y: 160 }, 12);
+  assert.equal(out.length, 1);
+  for (let i = 1; i < out[0].length; i++) assert.ok(out[0][i].t > out[0][i - 1].t);
+});
+
+test('Co giãn: đoạn thẳng đứng kéo tay nắm trên không lệch ngang; tay nắm cạnh đổi bán kính hình tròn', () => {
+  const seg = { type: 'path', d: 'M 100 0 L 100 100' };
+  const out = resizeShape(seg, 'n', shapeBbox(seg), 0, 10);
+  assert.equal(out.d, 'M 100 10 L 100 100');
+  const circ = { type: 'circle', cx: 100, cy: 100, r: 50 };
+  const grown = resizeShape(circ, 'n', shapeBbox(circ), 0, -60);
+  assert.equal(grown.r, 80); // đường kính mới 160 = chiều cao khung sau khi kéo
+  assert.equal(grown.cy, 70);
+});
