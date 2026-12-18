@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SmartSketch: làm mượt nét chuột (M3), gom nét, nhận diện $P, dựng hình sạch và xuất SVG.">
+  <meta name="description" content="SmartSketch: vẽ tay bằng chuột, làm mượt nét, gợi ý hình sạch và xuất ảnh SVG.">
   <title>SmartSketch</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
@@ -12,19 +12,19 @@
 <body data-draw-theme="dark">
   <a class="skip" href="#draw-workspace">Đến vùng vẽ</a>
   <header class="app-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">S<span>∿</span></span><div><strong>SmartSketch</strong><small>DIGITAL INK · M3 + $P + SVG</small></div></div>
-    <div class="header-actions"><span class="local-badge"><i></i> LOCAL APP</span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S<span>∿</span></span><div><strong>SmartSketch</strong><small>VẼ PHÁC THÔNG MINH · LÀM MƯỢT &amp; XUẤT SVG</small></div></div>
+    <div class="header-actions"><span class="local-badge"><i></i> BẢN CHẠY TRÊN MÁY</span></div>
   </header>
   <main id="draw-workspace" class="draw-workspace" aria-label="Bảng vẽ Smart Sketch">
     <div class="draw-toolbar">
       <div class="segmented" role="group" aria-label="Công cụ vẽ">
-        <button id="draw-tool-pen" aria-pressed="true">✎ Bút (M3)</button>
+        <button id="draw-tool-pen" aria-pressed="true">✎ Bút vẽ</button>
         <button id="draw-tool-formula" aria-pressed="false" title="Công thức: viết tay hàm số (vd y = 2x^2 - 3), app nhận diện thành chữ rồi vẽ đồ thị">ƒ Công thức</button>
       </div>
       <div id="draw-controls" class="draw-controls">
         <span id="draw-palette" class="palette" role="group" aria-label="Bảng màu"></span>
         <label class="check-inline" title="Màu nét vẽ; hình gợi ý và hình thay thế dùng đúng màu này.">Màu khác <input id="draw-color" type="color" value="#85e7c5"></label>
-        <label class="check-inline"><input id="draw-show-corners" type="checkbox" checked> Góc M3</label>
+        <label class="check-inline"><input id="draw-show-corners" type="checkbox" checked> Điểm góc</label>
         <label class="check-inline"><input id="draw-show-raw" type="checkbox"> Nét gốc</label>
         <label class="check-inline" title="Nét đậm khi vẽ chậm hoặc nhấn mạnh (bút cảm ứng), mảnh khi vẽ nhanh; chỉ đổi cách hiển thị"><input id="draw-show-ink" type="checkbox" checked> Nét ngòi</label>
         <label class="check-inline">Gợi ý <select id="draw-k"><option value="3">Top 3</option><option value="5" selected>Top 5</option></select></label>
@@ -39,15 +39,15 @@
         <button id="draw-beautify" disabled title="Làm đều hình đang chọn: vuông góc, bằng nhau, nằm ngang hoặc thẳng đứng (chỉ khi hình đã gần đúng)">Làm đều</button>
         <button id="draw-delete" disabled>Xóa chọn</button>
         <button id="draw-clear" disabled>Xóa hết</button>
-        <button id="draw-save-json" disabled>Lưu JSON</button>
-        <label class="file-button" for="draw-open-json">Mở JSON<input id="draw-open-json" type="file" accept=".json,application/json"></label>
+        <button id="draw-save-json" disabled title="Lưu lại toàn bộ nét vẽ và hình để lần sau mở lên sửa tiếp">Lưu bản vẽ</button>
+        <label class="file-button" for="draw-open-json" title="Mở lại tệp bản vẽ đã lưu trước đó để vẽ hoặc sửa tiếp">Mở bản vẽ<input id="draw-open-json" type="file" accept=".json,application/json"></label>
         <button id="draw-export-svg" class="accent-btn" disabled>Xuất SVG</button>
         <button id="draw-theme" aria-pressed="true">Dark Grid</button>
       </div>
     </div>
     <div id="suggestion-panel" class="suggestion-panel" aria-label="Gợi ý hình sạch">
       <div class="suggestion-header">
-        <span id="suggestion-meta">Vẽ nét bằng chuột (tự làm mượt M3) · gợi ý $P sẽ hiện ở đây.</span>
+        <span id="suggestion-meta">Vẽ tự do bằng chuột · các hình gợi ý sẽ hiện ở đây.</span>
         <button id="draw-skip" disabled>Bỏ qua</button>
       </div>
       <div id="suggestion-list" class="suggestion-list" role="list"></div>
@@ -64,11 +64,11 @@
     <div class="draw-canvas-wrap">
       <canvas id="draw-canvas" width="1000" height="600" aria-label="Vùng vẽ Smart Sketch"></canvas>
       <div id="graph-pane" class="graph-pane" hidden><canvas id="graph-canvas" aria-label="Đồ thị hàm số"></canvas></div>
-      <span class="canvas-corner"><span id="canvas-size">1000 × 600</span> px · M3 + $P + V13</span>
+      <span class="canvas-corner"><span id="canvas-size">1000 × 600</span> px</span>
     </div>
     <div class="status-row draw-foot">
-      <p id="draw-status" role="status" aria-live="polite">Sẵn sàng · Vẽ tam giác 3 nét hoặc hình cơ bản để nhận gợi ý $P.</p>
-      <span class="draw-note">Điểm $P là độ tương đồng mẫu tham chiếu, không phải xác suất đúng.</span>
+      <p id="draw-status" role="status" aria-live="polite">Sẵn sàng · Hãy vẽ hình cơ bản hoặc vật thể để nhận gợi ý hình sạch.</p>
+      <span class="draw-note">Di chuột qua gợi ý để xem trước, bấm vào để thay thế.</span>
     </div>
   </main>
 </body>

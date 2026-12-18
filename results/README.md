@@ -11,7 +11,7 @@ Cập nhật 10/12/2026. Chạy lại bằng các lệnh ở `README.md` gốc. 
 | `m3_smoothed_fixtures.json`, `e2_metrics.csv`, `e2_summary.md`, `e2_comparison.png` | `scripts/export_m3_for_e2.mjs`, `experiments/experiment.py`, `experiments/build_e2_report.py` | E2 (thời gian đo lại 10/12/2026) |
 | `metrics.csv` | `experiments/experiment.py` | Thử nghiệm sơ bộ V6 (RDP và Bézier trên 7 nét mẫu), các số "nhóm đo" ở Chương 2 |
 | `e3_quickdraw_metrics.json`, `e3_summary.md`, `e3_confusion.png`, `e3_rerun_10-12.txt` | `scripts/eval_e3.mjs`, `experiments/build_e3_report.py` | E3 trên Quick, Draw!. Khóa `mouseResult` trong json là phép thử phụ (50 mẫu mỗi lớp, tính trên nét thô), **không** phải số của báo cáo |
-| `e3_app.txt` | `scripts/eval_e3_app.mjs` | E3 theo cấu hình của ứng dụng (24 lớp, 213 mẫu) trên 42 mẫu vẽ chuột (top-5 90,5%) |
+| `e3_app.txt` | `scripts/eval_e3_app.mjs` | E3 theo cấu hình của ứng dụng (24 lớp, 217 mẫu) trên 42 mẫu vẽ chuột (top-5 90,5%) |
 | `e4_summary.md` | tóm tắt kết quả của `scripts/eval_e4.mjs` (script chỉ in ra màn hình, file này được ghi lại từ kết quả chạy) | E4 (gom nét) |
 
 File sao lưu và bản cũ nằm ở `_luu_tru_10-12-2026/` (ngoài thư mục mã nguồn).

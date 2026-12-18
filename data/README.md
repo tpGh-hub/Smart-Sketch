@@ -13,7 +13,7 @@
   Script lưu từng lớp vào `data/quickdraw/<label>.json`, kèm `manifest.json` ghi rõ số mẫu tham chiếu/kiểm thử mỗi lớp.
 
 ## 2. Kịch bản thu thập nét chuột thật (`V9` · Kiệt)
-- **Số người vẽ:** 5–8 người (chia tập train / validation / test **theo người vẽ**, không chia ngẫu nhiên theo nét).
+- **Số người vẽ đã thu:** 3 người vẽ (`w01`, `w02`, `w03`), gồm 42 mẫu (14 lớp đầu) và 9 kịch bản vẽ hai hình liên tiếp cho **E4**; do số người còn ít nên chưa chia tập train / validation / test theo người vẽ.
 - **Lớp thu thập:** 9 lớp hình học + 5 lớp vật thể + **kịch bản vẽ hai hình liên tiếp** (ví dụ: vẽ tam giác 3 nét, nghỉ tự nhiên hoặc vẽ tiếp hình vuông ở vị trí khác) để đánh giá **E4 (`groupStrokes`)**.
 - **Nhãn bắt buộc:**
   - `label`: lớp hình dự định vẽ.
@@ -21,12 +21,11 @@
   - `capture.startedAt` (ms epoch) và `t` (ms từ đầu nét) để đo khoảng nghỉ giữa các nét.
 - **Thỏa thuận người tham gia:** Chỉ ghi tọa độ `(x, y, t)` ẩn danh theo mã `writerId`, không thu thập thông tin định danh cá nhân.
 
-### Thu nhanh bằng trang `collect.html` (hoặc 1 file `collect_standalone.html`)
-1. **Cách tiện nhất cho Kiệt / Dũng / bạn bè:** tải đúng 1 file **`collect_standalone.html`** về máy, bấm đúp mở trực tiếp bằng trình duyệt (không cần cài Node.js hay bật server).
-   *(Hoặc chạy `node server.mjs` tại `Code/Smart-Sketch` và mở **http://127.0.0.1:4173/collect.html**).*
+### Thu bằng file độc lập `collect_standalone.html`
+1. Mở trực tiếp `collect_standalone.html` bằng trình duyệt (không cần cài Node.js hay chạy server).
 2. Nhập `writerId` (vd `w01`, `w02`, `w03`), chọn gói **Gọn (17 lượt)** hoặc **Đầy đủ (45 lượt)**, vẽ hết rồi tải về `mouse_drawings_<writerId>.json`.
 3. Đặt các file thu được vào `data/mouse_raw/` rồi chạy:
    ```powershell
    node scripts/merge_mouse_dataset.mjs
    ```
-   Lệnh tạo `data/mouse_drawings_dataset.json` để chạy trực tiếp `npm run eval:e4` và `npm run eval:e3`.
+   Lệnh tạo `data/mouse_drawings_dataset.json` để chạy trực tiếp `npm.cmd run eval:e4` và `node scripts/eval_e3_app.mjs`.

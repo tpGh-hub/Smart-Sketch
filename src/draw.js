@@ -435,7 +435,7 @@ export function initDrawMode() {
     if (!activeGroup) {
       info.textContent = strokes.length
         ? 'Đã bỏ qua gợi ý cho nhóm hiện tại · vẽ tiếp hoặc chọn hình để chỉnh.'
-        : 'Vẽ nét bằng chuột (tự làm mượt M3) · gợi ý $P sẽ hiện ở đây.';
+        : 'Vẽ tự do bằng chuột · các hình gợi ý sẽ hiện ở đây.';
       $('draw-skip').disabled = true;
       return;
     }
@@ -443,7 +443,7 @@ export function initDrawMode() {
     $('draw-skip').disabled = false;
     info.textContent = `Nhóm ${activeGroup.group.strokeIds.length} nét (${activeGroup.group.points.length} điểm) · chọn hình để thay thế, bấm Bỏ qua, hoặc vẽ tiếp để thêm nét vào nhóm`;
 
-    for (const cand of activeGroup.candidates) {
+    activeGroup.candidates.forEach((cand, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'suggestion-chip';
@@ -471,10 +471,10 @@ export function initDrawMode() {
 
       const text = document.createElement('span');
       text.className = 'suggestion-text';
-      const name = document.createElement('strong'), score = document.createElement('small');
+      const name = document.createElement('strong'), rank = document.createElement('small');
       name.textContent = displayLabel(cand.label);
-      score.textContent = `Điểm $P: ${cand.score.toFixed(3)}`;
-      text.append(name, score);
+      rank.textContent = `Top ${idx + 1}`;
+      text.append(name, rank);
 
       btn.append(mini, text);
       btn.addEventListener('mouseenter', () => {
@@ -495,7 +495,7 @@ export function initDrawMode() {
       });
       btn.addEventListener('click', () => acceptCandidate(cand.label));
       bar.append(btn);
-    }
+    });
   }
 
   function acceptCandidate(label) {
@@ -744,7 +744,7 @@ export function initDrawMode() {
       } else {
         computeActiveSuggestions();
         const top = activeGroup?.candidates?.[0];
-        setStatus(`${m3.fallback ? 'Giữ nét thô (không làm mượt được)' : `Đã làm mượt M3 (${m3.detected.length} góc)`}${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
+        setStatus(`${m3.fallback ? 'Giữ nguyên nét gốc' : 'Đã làm mượt nét'}${top ? ` · Gợi ý hàng đầu: ${displayLabel(top.label)}` : ''}.`);
       }
       updateButtons();
       render();
@@ -755,7 +755,7 @@ export function initDrawMode() {
   canvas.addEventListener('pointerup', finishPointer);
   canvas.addEventListener('pointercancel', finishPointer);
 
-  $('draw-tool-pen').onclick = () => { tool = 'pen'; updateButtons(); setStatus('Chế độ Bút (M3): vẽ tự do bằng chuột.'); };
+  $('draw-tool-pen').onclick = () => { tool = 'pen'; updateButtons(); setStatus('Chế độ Bút vẽ: vẽ tự do bằng chuột.'); };
   $('draw-tool-eraser').onclick = () => {
     tool = 'eraser';
     selectedShapeId = null;
@@ -781,7 +781,7 @@ export function initDrawMode() {
     render();
     setStatus('Đã xóa bảng viết công thức.');
   };
-  $('draw-tool-select').onclick = () => { tool = 'select'; updateButtons(); setStatus('Chế độ Chọn / Sửa (V13): bấm vào hình để kéo thả hoặc co giãn.'); };
+  $('draw-tool-select').onclick = () => { tool = 'select'; updateButtons(); setStatus('Chế độ Chọn / Sửa: bấm vào hình để di chuyển hoặc đổi kích thước.'); };
   $('draw-show-raw').onchange = render;
   $('draw-show-ink').onchange = render;
   $('draw-show-corners').onchange = render;
@@ -820,7 +820,7 @@ export function initDrawMode() {
     previewShape = null;
     renderSuggestions();
     render();
-    setStatus('Đã bỏ qua gợi ý; nét M3 vẫn được giữ nguyên.');
+    setStatus('Đã bỏ qua gợi ý; nét vẽ của bạn vẫn được giữ nguyên.');
   };
 
   $('draw-undo').onclick = () => {
@@ -938,7 +938,7 @@ export function initDrawMode() {
       const { width, height } = canvasSize();
       const svg = exportDrawingToSvg(allShapes, width, height, (label, color) => uris[`${label}|${color ?? ''}`]);
       downloadBlob('smartsketch-drawing.svg', svg, 'image/svg+xml');
-      setStatus(`Đã xuất SVG (${shapes.length} hình sạch, ${strokePaths.length} nét M3 dạng Bézier${coords > 0 ? `, bớt ${coords} tọa độ` : coords < 0 ? `, thêm ${-coords} tọa độ` : ''}).`);
+      setStatus(`Đã xuất ảnh SVG (${shapes.length} hình sạch, ${strokePaths.length} nét tự do).`);
     } catch (err) {
       setStatus(`Không xuất được SVG: ${err.message}`);
     }
@@ -985,7 +985,7 @@ export function initDrawMode() {
         ? `Đã mở ${file.name}, nhưng bản vẽ rộng ${data.canvas.width} × ${data.canvas.height} lớn hơn vùng vẽ hiện tại (${now.width} × ${now.height}); phóng to cửa sổ để thấy đủ.`
         : `Đã mở ${file.name}.`);
     } catch (err) {
-      setStatus(`Không mở được JSON: ${err.message}`);
+      setStatus(`Không mở được bản vẽ: ${err.message}`);
     }
     event.target.value = '';
   };
@@ -1038,7 +1038,7 @@ export function initDrawMode() {
         computeActiveSuggestions();
         render();
       } else {
-        setStatus(`Sẵn sàng · Đã nạp ${subset.length} mẫu Quick, Draw! (8 mẫu/lớp) + ${getDefaultTemplates().length} mẫu chuẩn.`);
+        setStatus('Sẵn sàng · Đã tải xong bộ nhận diện 24 loại hình (hình học & vật thể).');
       }
     } catch {
       /* Giữ nguyên bộ mẫu mặc định nếu chạy không kèm dữ liệu Quick, Draw! */
