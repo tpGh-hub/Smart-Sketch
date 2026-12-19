@@ -39,6 +39,22 @@ const LABEL_VI = {
 
 const displayLabel = label => LABEL_VI[label] ? `${LABEL_VI[label]} (${label})` : label;
 
+// Tính khoảng cách màu cảm nhận (redmean RGB) để tự chọn màu nét gốc luôn tương phản với màu bút.
+const parseHexRgb = hex => {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex || '').trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map(c => c + c).join('') : m[1];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+};
+
+const colorDistance = (a, b) => {
+  const rMean = (a[0] + b[0]) / 2;
+  const dr = a[0] - b[0];
+  const dg = a[1] - b[1];
+  const db = a[2] - b[2];
+  return Math.sqrt((2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db);
+};
+
 export function initDrawMode() {
   const $ = id => document.getElementById(id);
   const canvas = $('draw-canvas');
@@ -68,6 +84,27 @@ export function initDrawMode() {
   let penColor = CANVAS_COLORS[theme].processed;
   let colorTouched = false;
   const inkOf = item => item.color ?? CANVAS_COLORS[theme].processed;
+
+  // Chọn màu phủ cho lớp "Nét gốc": ưu tiên màu đỏ nổi bật, nhưng nếu màu bút đang gần đỏ/cam/hồng thì tự đổi sang màu tương phản nhất (vd xanh cyan trên nền tối, xanh lam đậm trên nền giấy).
+  function rawOverlayColorFor(inkHex) {
+    const candidates = theme === 'dark'
+      ? ['#ff5c5c', '#38d9ff', '#ffd43b', '#ff77e9']
+      : ['#e03131', '#1c7ed6', '#9c36b5', '#0ca678'];
+    const ink = parseHexRgb(inkHex);
+    if (!ink) return candidates[0];
+    const preferred = parseHexRgb(candidates[0]);
+    if (colorDistance(ink, preferred) >= 260) return candidates[0];
+    let best = candidates[0];
+    let bestDist = -1;
+    for (const c of candidates) {
+      const d = colorDistance(ink, parseHexRgb(c));
+      if (d > bestDist) {
+        bestDist = d;
+        best = c;
+      }
+    }
+    return best;
+  }
 
   // Vật thể là tranh nhiều màu; vẽ lại thành nét một màu theo màu đã chọn.
   const objectTexts = new Map();
@@ -315,24 +352,15 @@ export function initDrawMode() {
 
     // Draw unreplaced M3 strokes
     for (const s of strokes) {
-      if (showRaw && s.raw.length) {
-        ctx.save();
-        ctx.strokeStyle = colors.raw;
-        ctx.globalAlpha = 0.4;
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([5, 5]);
-        ctx.beginPath();
-        s.raw.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-        ctx.stroke();
-        ctx.restore();
-      }
-
+      const strokeColor = inkOf(s);
       const pts = s.m3.output;
       if (pts.length) {
         ctx.save();
-        ctx.strokeStyle = inkOf(s);
-        ctx.lineWidth = 2.4;
-        const widths = $('draw-show-ink').checked ? widthsOf(s) : null;
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = showRaw ? 2.8 : 2.4;
+        // Khi bật "Nét gốc": hạ độ đậm nét mượt thành lớp nền trong suốt (một đường liền, không đè đoạn) để đối chiếu rõ với nét tay gốc.
+        if (showRaw) ctx.globalAlpha = 0.42;
+        const widths = !showRaw && $('draw-show-ink').checked ? widthsOf(s) : null;
         if (widths) {
           for (let i = 1; i < pts.length; i++) {
             ctx.lineWidth = (widths[i - 1] + widths[i]) / 2;
@@ -347,11 +375,24 @@ export function initDrawMode() {
           ctx.stroke();
         }
         if (pts.length === 1) {
-          ctx.fillStyle = inkOf(s);
+          ctx.fillStyle = strokeColor;
           ctx.beginPath();
           ctx.arc(pts[0].x, pts[0].y, 3, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.restore();
+      }
+
+      // Chồng lớp nét gốc ĐÈ LÊN TRÊN nét mượt với màu tự động tương phản.
+      if (showRaw && s.raw.length) {
+        ctx.save();
+        ctx.strokeStyle = rawOverlayColorFor(strokeColor);
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        s.raw.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -374,10 +415,28 @@ export function initDrawMode() {
     // Draw replaced clean shapes
     for (const item of shapes) {
       const isSelected = item.id === selectedShapeId;
+      const shapeColor = item.color ?? (theme === 'dark' ? '#eef5f4' : '#10251e');
       renderShapeElement(ctx, item.shape, {
-        strokeColor: item.color ?? (theme === 'dark' ? '#eef5f4' : '#10251e'),
+        strokeColor: shapeColor,
         lineWidth: isSelected ? 3 : 2.5,
       });
+
+      // Khi bật "Nét gốc", chồng luôn nét tay gốc lên hình sạch đã thay thế để so sánh trực tiếp.
+      if (showRaw && item.sourceStrokes?.length) {
+        ctx.save();
+        ctx.strokeStyle = rawOverlayColorFor(shapeColor);
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 4]);
+        for (const src of item.sourceStrokes) {
+          if (!src.raw?.length) continue;
+          ctx.beginPath();
+          src.raw.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       if (isSelected) {
         const b = shapeBbox(item.shape);
         ctx.save();
