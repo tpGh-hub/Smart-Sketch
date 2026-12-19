@@ -428,6 +428,12 @@ export function initDrawMode() {
     }
   }
 
+  const isDarkColor = hex => {
+    const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
+    if (!m) return false;
+    return (parseInt(m[1], 16) * 299 + parseInt(m[2], 16) * 587 + parseInt(m[3], 16) * 114) / 1000 < 140;
+  };
+
   function renderSuggestions() {
     const bar = $('suggestion-list');
     const info = $('suggestion-meta');
@@ -451,7 +457,7 @@ export function initDrawMode() {
 
       const candidateShape = fitShape(activeGroup.group.points, activeGroup.corners, cand.label, cand.rot);
       const mini = document.createElement('span');
-      mini.className = 'suggestion-icon';
+      mini.className = `suggestion-icon ${isDarkColor(penColor) ? 'on-light' : 'on-dark'}`;
       mini.style.color = penColor;
       if (candidateShape.type === 'object') {
         const img = document.createElement('img');
@@ -465,7 +471,7 @@ export function initDrawMode() {
         const pad = 6;
         const vbW = Math.max(b.width + pad * 2, 20);
         const vbH = Math.max(b.height + pad * 2, 20);
-        const el = shapeToSvg(candidateShape).replace(/stroke="black"/g, 'stroke="currentColor"').replace(/stroke-width="2"/g, `stroke-width="${Math.max(2, vbW / 18)}"`);
+        const el = shapeToSvg(candidateShape).replace(/stroke="black"/g, 'stroke="currentColor"').replace(/stroke-width="2"/g, `stroke-width="${Math.max(2.5, vbW / 14)}"`);
         mini.innerHTML = `<svg viewBox="${b.minX - pad} ${b.minY - pad} ${vbW} ${vbH}" aria-hidden="true">${el}</svg>`;
       }
 
