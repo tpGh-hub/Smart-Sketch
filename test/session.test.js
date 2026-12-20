@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { serializeDrawing, parseDrawing, validateShape } from '../src/session.js';
-import { exportDrawingToSvg, shapeToSvg } from '../src/fit.js';
-import { compileFormula, plotGraph } from '../src/formula.js';
+import { serializeDrawing, parseDrawing, validateShape } from '../src/core/session.js';
+import { exportDrawingToSvg, shapeToSvg } from '../src/core/fit.js';
+import { compileFormula, plotGraph } from '../src/core/formula.js';
 
 const pts = [{ x: 0, y: 0, t: 0 }, { x: 10, y: 5, t: 5 }, { x: 20, y: 0, t: 9 }];
 const stroke = (id, extra = {}) => ({ id, raw: pts, capture: { startedAt: 1000 }, m3: { output: pts }, ...extra });

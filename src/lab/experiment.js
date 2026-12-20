@@ -1,4 +1,4 @@
-import { METHODS, validateOptions, processStroke } from './pipeline.js';
+import { METHODS, validateOptions, processStroke } from '../core/pipeline.js';
 import { evaluateSketch, percentile, samplingDifference } from './metrics.js';
 import { validateSketch } from './store.js';
 import { selectAutomatic } from './auto.js';

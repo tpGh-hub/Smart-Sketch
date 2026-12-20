@@ -3,8 +3,8 @@
  * để chạy experiment.py (RDP vs Adaptive Cubic Bezier) trên dữ liệu sau làm mượt.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import { createFixture, CASES } from '../src/fixtures.js';
-import { processStroke } from '../src/pipeline.js';
+import { createFixture, CASES } from '../src/lab/fixtures.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 const selectedCases = ['corners', 'line', 'jagged', 'curve', 'detail', 'sampling', 'endpoints', 'junction'];
 const strokes = [];

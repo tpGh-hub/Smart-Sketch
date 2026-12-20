@@ -3,8 +3,8 @@
  * Chạy: node scripts/eval_e1.mjs
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import { createFixture, CASES } from '../src/fixtures.js';
-import { runExperiment } from '../src/experiment.js';
+import { createFixture, CASES } from '../src/lab/fixtures.js';
+import { runExperiment } from '../src/lab/experiment.js';
 
 const rows = [];
 for (const [name] of CASES) {

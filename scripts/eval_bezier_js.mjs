@@ -1,13 +1,13 @@
 /**
- * Đo khớp Bézier của ứng dụng (src/bezier.js) trên 4 nét tổng hợp của bộ B5 sau khi qua M3, và một nét lượn sóng trơn:
+ * Đo khớp Bézier của ứng dụng (src/core/bezier.js) trên 4 nét tổng hợp của bộ B5 sau khi qua M3, và một nét lượn sóng trơn:
  * số điểm M3 (kèm việc M3 có lùi về nét thô không), số cung, số tọa độ lưu (1 + 3 × cung, so với số điểm), sai số lớn nhất
  * từ điểm M3 đến đường cong (phải ≤ eps) và thời gian.
  * Cần results/b5_cases.json (experiments/dump_b5_cases.py). Chạy: node scripts/eval_bezier_js.mjs [eps=2]
  */
 import { readFileSync } from 'node:fs';
-import { processStroke } from '../src/pipeline.js';
-import { strokeCorners } from '../src/contracts.js';
-import { fitCubic } from '../src/bezier.js';
+import { processStroke } from '../src/core/pipeline.js';
+import { strokeCorners } from '../src/core/contracts.js';
+import { fitCubic } from '../src/core/bezier.js';
 
 const eps = Number(process.argv[2] ?? 2);
 const cases = JSON.parse(readFileSync('results/b5_cases.json', 'utf8'));

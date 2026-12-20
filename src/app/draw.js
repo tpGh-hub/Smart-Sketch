@@ -1,14 +1,14 @@
-import { processStroke } from './pipeline.js';
-import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from './contracts.js';
-import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass, objectRotation } from './recognizer.js';
-import { exportDrawingToSvg, recolorObjectSvg, GEOMETRY_LABELS } from './fit.js';
-import { bezierPath } from './bezier.js';
-import { beautifyShape } from './beautify.js';
-import { strokeWidths } from './ink.js';
-import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from './editor.js';
+import { processStroke } from '../core/pipeline.js';
+import { groupStrokes, recognize, fitShape, shapeToSvg, strokeCorners } from '../core/contracts.js';
+import { getDefaultTemplates, setRecognizerTemplates, selectTemplatesPerClass, objectRotation } from '../core/recognizer.js';
+import { exportDrawingToSvg, recolorObjectSvg, GEOMETRY_LABELS } from '../core/fit.js';
+import { bezierPath } from '../core/bezier.js';
+import { beautifyShape } from '../core/beautify.js';
+import { strokeWidths } from '../core/ink.js';
+import { shapeBbox, resizeHandles, hitTestHandle, hitTestShape, translateShape, resizeShape, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from '../core/editor.js';
 import { fillCoordinates, CANVAS_COLORS } from './view.js';
-import { serializeDrawing, parseDrawing } from './session.js';
-import { compileFormula, plotGraph, recognizeFormula } from './formula.js';
+import { serializeDrawing, parseDrawing } from '../core/session.js';
+import { compileFormula, plotGraph, recognizeFormula } from '../core/formula.js';
 
 const LABEL_VI = {
   circle: 'Hình tròn',

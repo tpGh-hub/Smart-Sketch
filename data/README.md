@@ -21,8 +21,8 @@
   - `capture.startedAt` (ms epoch) và `t` (ms từ đầu nét) để đo khoảng nghỉ giữa các nét.
 - **Thỏa thuận người tham gia:** Chỉ ghi tọa độ `(x, y, t)` ẩn danh theo mã `writerId`, không thu thập thông tin định danh cá nhân.
 
-### Thu bằng file độc lập `collect_standalone.html`
-1. Mở trực tiếp `collect_standalone.html` bằng trình duyệt (không cần cài Node.js hay chạy server).
+### Thu bằng file độc lập `tools/collect_standalone.html`
+1. Mở trực tiếp `tools/collect_standalone.html` bằng trình duyệt (không cần cài Node.js hay chạy server).
 2. Nhập `writerId` (vd `w01`, `w02`, `w03`), chọn gói **Gọn (17 lượt)** hoặc **Đầy đủ (45 lượt)**, vẽ hết rồi tải về `mouse_drawings_<writerId>.json`.
 3. Đặt các file thu được vào `data/mouse_raw/` rồi chạy:
    ```powershell

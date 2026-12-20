@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compileFormula, plotGraph, recognizeFormula } from '../src/formula.js';
+import { compileFormula, plotGraph, recognizeFormula } from '../src/core/formula.js';
 
 const f = (text, x) => compileFormula(text).fn(x);
 

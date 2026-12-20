@@ -18,4 +18,4 @@ File sao lưu và bản cũ nằm ở `_luu_tru_10-12-2026/` (ngoài thư mục 
 
 Thư mục `e3_14_lop/` giữ kết quả E3 lần đo trên 14 lớp (trước 11/12/2026, 210 mẫu kiểm thử, top-5 93,8% đến 97,1%), để đối chiếu; báo cáo dùng bản 24 lớp ở thư mục này.
 
-`e2_bezier_js.txt` (`scripts/eval_bezier_js.mjs`): khớp Bézier của ứng dụng (src/bezier.js, eps = 2) trên 4 nét B5 sau M3 và một nét lượn sóng trơn (số tọa độ Bézier so với số điểm); thêm ngày 11/12/2026. Đây là số đo của mã JavaScript trong ứng dụng, khác bảng E2 (Python, 7 nét).
+`e2_bezier_js.txt` (`scripts/eval_bezier_js.mjs`): khớp Bézier của ứng dụng (src/core/bezier.js, eps = 2) trên 4 nét B5 sau M3 và một nét lượn sóng trơn (số tọa độ Bézier so với số điểm); thêm ngày 11/12/2026. Đây là số đo của mã JavaScript trong ứng dụng, khác bảng E2 (Python, 7 nét).

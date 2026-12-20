@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitShape, shapeToSvg, exportDrawingToSvg, countSvgShapes, recolorObjectSvg } from '../src/fit.js';
+import { fitShape, shapeToSvg, exportDrawingToSvg, countSvgShapes, recolorObjectSvg } from '../src/core/fit.js';
 
 test('V7: dựng hình tròn từ trọng tâm và bán kính trung bình', () => {
   const cx = 300, cy = 220, r = 75;

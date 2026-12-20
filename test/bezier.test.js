@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitCubic, bezierPath } from '../src/bezier.js';
-import { parseAbsolutePath } from '../src/editor.js';
+import { fitCubic, bezierPath } from '../src/core/bezier.js';
+import { parseAbsolutePath } from '../src/core/editor.js';
 
 const curveDistance = (pt, cubics) => {
   let best = Infinity;

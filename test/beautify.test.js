@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { beautifyShape } from '../src/beautify.js';
+import { beautifyShape } from '../src/core/beautify.js';
 
 const deg = (a, b, c) => { // góc tại b giữa ba và bc, độ
   const u = { x: a.x - b.x, y: a.y - b.y }, v = { x: c.x - b.x, y: c.y - b.y };

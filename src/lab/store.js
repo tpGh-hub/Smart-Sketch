@@ -1,4 +1,4 @@
-import { validatePoints } from './geometry.js';
+import { validatePoints } from '../core/geometry.js';
 
 export function validateSketch(sketch) {
   if (!sketch || sketch.version !== 1 || !Array.isArray(sketch.strokes) || sketch.strokes.length > 1000)

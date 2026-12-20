@@ -5,7 +5,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { createDollarPRecognizer, getDefaultTemplates } from '../src/recognizer.js';
+import { createDollarPRecognizer, getDefaultTemplates } from '../src/core/recognizer.js';
 
 function parseArgs(argv) {
   const out = { perClassTest: 15 };

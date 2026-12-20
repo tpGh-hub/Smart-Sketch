@@ -1,4 +1,4 @@
-import { mapRaw, atArc, distance } from './geometry.js';
+import { mapRaw, atArc, distance } from '../core/geometry.js';
 
 export function canvasViewport(width, height, view = { zoom: 1, centerX: 500, centerY: 300 }) {
   const scale = Math.min(width / 1000, height / 600) * view.zoom;

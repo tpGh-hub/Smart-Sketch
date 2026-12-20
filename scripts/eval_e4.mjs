@@ -4,7 +4,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { groupStrokes } from '../src/contracts.js';
+import { groupStrokes } from '../src/core/contracts.js';
 
 function buildSyntheticTwoShapeScenarios() {
   const edge = (id, a, b, startedAt) => ({

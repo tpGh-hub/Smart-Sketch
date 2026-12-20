@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shapeBbox, translateShape, resizeShape, hitTestShape, hitTestHandle, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from '../src/editor.js';
-import { shapeToSvg } from '../src/fit.js';
+import { shapeBbox, translateShape, resizeShape, hitTestShape, hitTestHandle, parseAbsolutePath, eraseFromPolyline, shapeToPolylines } from '../src/core/editor.js';
+import { shapeToSvg } from '../src/core/fit.js';
 
 test('V13: kéo thả (translateShape) và co giãn (resizeShape) cho polygon, circle, path (M/L/C), object', () => {
   const poly = { type: 'polygon', points: [{ x: 100, y: 100 }, { x: 200, y: 100 }, { x: 150, y: 200 }] };

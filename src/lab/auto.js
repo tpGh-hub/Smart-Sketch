@@ -1,4 +1,4 @@
-import { distance, pathLength } from './geometry.js';
+import { distance, pathLength } from '../core/geometry.js';
 
 // Heuristic for this prototype; thresholds require validation on real mouse strokes.
 export function selectAutomatic(stroke, candidates) {

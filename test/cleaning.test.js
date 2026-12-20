@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterKernel, smooth, SG5, MA5 } from '../src/filters.js';
-import { stableCorner } from '../src/corners.js';
-import { mapRaw } from '../src/geometry.js';
-import { processStroke, validateOptions } from '../src/pipeline.js';
-import { createFixture } from '../src/fixtures.js';
-import { runExperiment } from '../src/experiment.js';
+import { filterKernel, smooth, SG5, MA5 } from '../src/core/filters.js';
+import { stableCorner } from '../src/core/corners.js';
+import { mapRaw } from '../src/core/geometry.js';
+import { processStroke, validateOptions } from '../src/core/pipeline.js';
+import { createFixture } from '../src/lab/fixtures.js';
+import { runExperiment } from '../src/lab/experiment.js';
 
 test('All wider SG kernels reproduce quadratics, preserve mass and match SG5', () => {
   filterKernel('sg', 5).forEach((v, i) => assert.ok(Math.abs(v - SG5[i]) < 1e-14));

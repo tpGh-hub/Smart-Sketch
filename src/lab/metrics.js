@@ -1,4 +1,4 @@
-import { distance, mapRaw, atSource, atArc, pathLength, correspondenceErrors } from './geometry.js';
+import { distance, mapRaw, atSource, atArc, pathLength, correspondenceErrors } from '../core/geometry.js';
 
 export function roughness(points) {
   let turning = 0;

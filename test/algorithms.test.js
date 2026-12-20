@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mapRaw, correspondenceErrors } from '../src/geometry.js';
-import { resample } from '../src/resample.js';
-import { SG5, MA5, smooth } from '../src/filters.js';
-import { shortStraw, minimumIndex } from '../src/corners.js';
-import { processStroke } from '../src/pipeline.js';
-import { createFixture, CASES } from '../src/fixtures.js';
-import { evaluateStroke } from '../src/metrics.js';
-import { snapshot, addStroke, emptySketch, toggleAnchor, validateSketch } from '../src/store.js';
-import { runExperiment } from '../src/experiment.js';
+import { mapRaw, correspondenceErrors } from '../src/core/geometry.js';
+import { resample } from '../src/core/resample.js';
+import { SG5, MA5, smooth } from '../src/core/filters.js';
+import { shortStraw, minimumIndex } from '../src/core/corners.js';
+import { processStroke } from '../src/core/pipeline.js';
+import { createFixture, CASES } from '../src/lab/fixtures.js';
+import { evaluateStroke } from '../src/lab/metrics.js';
+import { snapshot, addStroke, emptySketch, toggleAnchor, validateSketch } from '../src/lab/store.js';
+import { runExperiment } from '../src/lab/experiment.js';
 
 const stroke = points => ({ id: 's', points });
 const line = Array.from({ length: 7 }, (_, x) => ({ x, y: 0 }));

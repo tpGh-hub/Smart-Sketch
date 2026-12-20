@@ -4,8 +4,8 @@
  * Chạy: node scripts/m3_illustration.mjs, rồi python experiments/plot_m3_illustration.py
  */
 import { writeFile } from 'node:fs/promises';
-import { createFixture } from '../src/fixtures.js';
-import { processStroke } from '../src/pipeline.js';
+import { createFixture } from '../src/lab/fixtures.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 const xy = pts => pts.map(p => [Number(p.x.toFixed(2)), Number(p.y.toFixed(2))]);
 const out = {};

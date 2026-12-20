@@ -4,7 +4,7 @@
  * In trung bình ± độ lệch chuẩn, trung vị, RMSE, số lần M3 tệ nhất và số góc phát hiện; ghi results/e1_b5_seeds.txt.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { processStroke } from '../src/pipeline.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 const seeds = JSON.parse(readFileSync('results/b5_seeds.json', 'utf8'));
 const W = 5;

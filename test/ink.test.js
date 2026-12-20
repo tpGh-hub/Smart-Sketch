@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { strokeWidths } from '../src/ink.js';
+import { strokeWidths } from '../src/core/ink.js';
 
 const line = (n, dt) => Array.from({ length: n }, (_, i) => ({ x: i * 2, y: 0, t: i * dt, source: i }));
 

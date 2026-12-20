@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectAutomatic } from '../src/auto.js';
-import { runExperiment, benchmark } from '../src/experiment.js';
-import { createFixture, CASES } from '../src/fixtures.js';
-import { METHODS } from '../src/pipeline.js';
+import { selectAutomatic } from '../src/lab/auto.js';
+import { runExperiment, benchmark } from '../src/lab/experiment.js';
+import { createFixture, CASES } from '../src/lab/fixtures.js';
+import { METHODS } from '../src/core/pipeline.js';
 
 const straight = { points: Array.from({ length: 10 }, (_, x) => ({ x, y: 0 })) };
 const candidates = () => Object.fromEntries(Object.keys(METHODS).map(key => [key,

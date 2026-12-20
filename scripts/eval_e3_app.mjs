@@ -6,8 +6,8 @@
  * Chạy: node scripts/eval_e3_app.mjs [data/mouse_drawings_dataset.json]
  */
 import { readFile } from 'node:fs/promises';
-import { createDollarPRecognizer, getDefaultTemplates, selectTemplatesPerClass } from '../src/recognizer.js';
-import { processStroke } from '../src/pipeline.js';
+import { createDollarPRecognizer, getDefaultTemplates, selectTemplatesPerClass } from '../src/core/recognizer.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 const mousePath = process.argv[2] ?? 'data/mouse_drawings_dataset.json';
 const dataset = JSON.parse(await readFile(mousePath, 'utf8')).samples ?? [];

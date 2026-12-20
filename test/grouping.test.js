@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupStrokes } from '../src/grouping.js';
+import { groupStrokes } from '../src/core/grouping.js';
 
 const lineStroke = (id, a, b, startedAt) => ({
   id,

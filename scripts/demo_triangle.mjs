@@ -2,8 +2,8 @@
  * Ví dụ minh họa Mục 3.5 và 3.7 của báo cáo: tam giác tổng hợp ba nét (mỗi nét 21 điểm, nhiễu ~1 đơn vị)
  * qua recognize() rồi fitShape(). Không phải kết quả đo. Chạy: node scripts/demo_triangle.mjs
  */
-import { recognize } from '../src/recognizer.js';
-import { fitShape } from '../src/fit.js';
+import { recognize } from '../src/core/recognizer.js';
+import { fitShape } from '../src/core/fit.js';
 
 const line = (a, b, n = 20) => Array.from({ length: n + 1 }, (_, i) => ({
   x: a[0] + (b[0] - a[0]) * i / n + Math.sin(i * 7) * 0.8,

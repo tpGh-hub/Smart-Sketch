@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GEOMETRY_LABELS, makeGroup, strokeCorners, groupStrokes, recognize, fitShape, shapeToSvg } from '../src/contracts.js';
-import { processStroke } from '../src/pipeline.js';
+import { GEOMETRY_LABELS, makeGroup, strokeCorners, groupStrokes, recognize, fitShape, shapeToSvg } from '../src/core/contracts.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 // Kiểm hợp đồng, không kiểm giá trị giả của stub: bản thật thay vào vẫn phải qua.
 const tri = [{ x: 0, y: 0, t: 0 }, { x: 50, y: 0, t: 10 }, { x: 25, y: 40, t: 20 }, { x: 0, y: 0, t: 30 }];

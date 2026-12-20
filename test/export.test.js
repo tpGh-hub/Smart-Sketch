@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emptySketch, addStroke } from '../src/store.js';
-import { runExperiment } from '../src/experiment.js';
-import { exportSketch } from '../src/export.js';
+import { emptySketch, addStroke } from '../src/lab/store.js';
+import { runExperiment } from '../src/lab/experiment.js';
+import { exportSketch } from '../src/lab/export.js';
 
 test('document export preserves raw and separates SVG and configuration', () => {
   const raw = addStroke(emptySketch(), [{ x: 1, y: 2, t: 0 }, { x: 3, y: 4, t: 10 }]);

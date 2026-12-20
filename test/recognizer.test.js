@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { recognize, getDefaultTemplates, createDollarPRecognizer, selectTemplatesPerClass } from '../src/recognizer.js';
+import { recognize, getDefaultTemplates, createDollarPRecognizer, selectTemplatesPerClass } from '../src/core/recognizer.js';
 
 test('A8 ($P): mọi mẫu tham chiếu mặc định đều nhận đúng chính nó ở vị trí top-1', () => {
   const templates = getDefaultTemplates();

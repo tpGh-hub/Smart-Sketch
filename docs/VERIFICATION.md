@@ -6,7 +6,7 @@ Kiểm tra ngày **20/10/2026 (Asia/Saigon)**. Artifact benchmark dùng ISO UTC 
 
 - `npm.cmd test`: prototype gốc **19/19 tests pass**; sau cập nhật dashboard **23/23 tests pass**, thêm bốn tests cho viewport, Diff và numeric inputs. Test runner Node, không phải kết quả chạy notebook tham khảo.
 - `node --check` cho ES modules: đã qua. ES modules thuật toán được dùng chung trong Node và browser Worker.
-- `npm.cmd run bench`: đã chạy, lưu [benchmark-results.json](benchmark-results.json), gồm raw samples của 20 runs/method/case, 3 warmups và thông tin môi trường.
+- `npm.cmd run bench`: đã chạy, lưu [benchmark-results.json](../results/benchmark-results.json), gồm raw samples của 20 runs/method/case, 3 warmups và thông tin môi trường.
 - Browser Chromium qua Playwright: mở ứng dụng qua HTTP localhost, không có page errors trong hai lượt kiểm tra tương tác. Đã xem screenshot desktop.
 - PDF/source tham khảo không được sửa; trạng thái Git của `shortstraw/` sạch. Chỉ thêm `prototype/` và ghi chú giai đoạn triển khai ở cuối `Docs/implementation_plan.md`.
 
@@ -100,7 +100,7 @@ Outlier chỉ gắn cờ; threshold MAD là heuristic. ShortStraw có thể nh�
 
 ### WASD / mũi tên khi zoom
 
-Chromium self-check có assertions: W/S và A/D di chuyển đúng và trả về tâm ban đầu; ArrowRight/Left và nút ↑ hoạt động khi không bật chế độ kéo. Bốn nút hướng luôn hiện. Dropdown ArrowDown và Ctrl+A không bị biến thành pan; raw localStorage không đổi; mobile 375 px không overflow ngang, không page errors. `node --check src/app.js` pass. Không chạy lại benchmark hoặc unit suite vì thay đổi ở mapping sự kiện UI; chưa kiểm Firefox/Safari.
+Chromium self-check có assertions: W/S và A/D di chuyển đúng và trả về tâm ban đầu; ArrowRight/Left và nút ↑ hoạt động khi không bật chế độ kéo. Bốn nút hướng luôn hiện. Dropdown ArrowDown và Ctrl+A không bị biến thành pan; raw localStorage không đổi; mobile 375 px không overflow ngang, không page errors. `node --check src/app/app.js` pass. Không chạy lại benchmark hoặc unit suite vì thay đổi ở mapping sự kiện UI; chưa kiểm Firefox/Safari.
 
 ### Mở rộng canvas
 

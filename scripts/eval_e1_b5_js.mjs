@@ -7,7 +7,7 @@
  * được nội suy theo chỉ số điểm thô (trường `source`) thay vì theo chỉ số trong mảng đầu ra.
  */
 import { readFileSync } from 'node:fs';
-import { processStroke } from '../src/pipeline.js';
+import { processStroke } from '../src/core/pipeline.js';
 
 const V = JSON.parse(readFileSync('results/b5_cases.json', 'utf8'))['Góc chữ V'];
 const N = V.raw.length, MID = N >> 1, W = 5;

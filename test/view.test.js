@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canvasViewport, canvasCoordinates, fillCoordinates, zoomCanvas, differenceVectors, numericParameter, differenceProfile, magnifiedDifference } from '../src/view.js';
-import { mapRaw } from '../src/geometry.js';
+import { canvasViewport, canvasCoordinates, fillCoordinates, zoomCanvas, differenceVectors, numericParameter, differenceProfile, magnifiedDifference } from '../src/app/view.js';
+import { mapRaw } from '../src/core/geometry.js';
 
 test('responsive canvas preserves aspect ratio and reverses pointer coordinates', () => {
   for (const [width, height] of [[500, 300], [600, 200], [300, 600], [1920, 1080]]) {
