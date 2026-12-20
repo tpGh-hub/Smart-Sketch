@@ -165,11 +165,14 @@ export function initDrawMode() {
   // Chế độ Công thức: nét viết (formula === true) được nhận diện cả một lượt thành chuỗi hàm số khi người viết dừng tay.
   const FORMULA_PAUSE = 900; // ms không viết thêm thì mới nhận diện
   let formulaTimer = null;
+  let formulaCache = { sig: null, res: null };
   function updateFormula(overwrite) {
     clearTimeout(formulaTimer);
     const live = strokes.filter(s => s.formula === true);
-    const { text, symbols, valid } = recognizeFormula(live.map(s => s.raw));
     const key = live.map(s => s.id).join('|');
+    const sig = live.map(s => `${s.id}:${s.raw.length}`).join('|'); // đổi khi nét được thêm, cắt tẩy hoặc thay
+    if (formulaCache.sig !== sig) formulaCache = { sig, res: recognizeFormula(live.map(s => s.raw)) };
+    const { text, symbols, valid } = formulaCache.res;
     if (overwrite && key !== formulaKey) formulaEdited = false; // chỉ ghi đè chữ người dùng sửa khi tập nét viết đổi
     if (!formulaEdited) $('formula-text').value = text;
     formulaKey = key;
@@ -310,6 +313,9 @@ export function initDrawMode() {
     ctx.restore();
   }
 
+  // Bảng viết công thức tách khỏi bản vẽ: chế độ Công thức chỉ thấy nét công thức, các chế độ khác chỉ thấy nét và hình thường.
+  const onBoard = s => (tool === 'formula') === (s.formula === true);
+
   function render() {
     const colors = CANVAS_COLORS[theme];
     const rect = canvas.getBoundingClientRect();
@@ -335,7 +341,7 @@ export function initDrawMode() {
     const showCorners = $('draw-show-corners').checked && tool !== 'formula'; // ở chế độ Công thức bỏ ô vuông góc cho đỡ rối chữ viết
 
     // Highlight active grouped strokes
-    if (activeGroup?.group?.points?.length) {
+    if (tool !== 'formula' && activeGroup?.group?.points?.length) {
       const pts = activeGroup.group.points;
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       for (const p of pts) {
@@ -352,6 +358,7 @@ export function initDrawMode() {
 
     // Draw unreplaced M3 strokes
     for (const s of strokes) {
+      if (!onBoard(s)) continue;
       const strokeColor = inkOf(s);
       const pts = s.m3.output;
       if (pts.length) {
@@ -413,7 +420,7 @@ export function initDrawMode() {
     }
 
     // Draw replaced clean shapes
-    for (const item of shapes) {
+    for (const item of tool === 'formula' ? [] : shapes) {
       const isSelected = item.id === selectedShapeId;
       const shapeColor = item.color ?? (theme === 'dark' ? '#eef5f4' : '#10251e');
       renderShapeElement(ctx, item.shape, {
@@ -597,7 +604,7 @@ export function initDrawMode() {
     const nextStrokes = [];
     let changed = false;
     for (const s of strokes) {
-      const pieces = eraseFromPolyline(s.raw, pt, ERASER_RADIUS);
+      const pieces = onBoard(s) ? eraseFromPolyline(s.raw, pt, ERASER_RADIUS) : null;
       if (!pieces) { nextStrokes.push(s); continue; }
       changed = true;
       for (const piece of pieces) {
@@ -792,7 +799,8 @@ export function initDrawMode() {
 
     if (draft && draft.length) {
       if (event.type !== 'pointercancel') draft.push(getCoords(event));
-      const raw = draft;
+      // Bấm chuột không kéo: mọi điểm trùng nhau thì chỉ giữ một điểm (chấm), nếu không nét hai điểm trùng sẽ vô hình.
+      const raw = draft.length > 1 && draft.every(q => Math.hypot(q.x - draft[0].x, q.y - draft[0].y) < 0.5) ? [draft[0]] : draft;
       draft = null;
       pushHistory();
       const id = `draw-${Date.now()}-${strokes.length}`;
@@ -975,14 +983,15 @@ export function initDrawMode() {
   }
 
   const canvasSize = () => {
-    const r = canvas.getBoundingClientRect();
+    const r = canvas.parentElement.getBoundingClientRect(); // khung chứa luôn đủ rộng; canvas chỉ chiếm 60% ở chế độ Công thức
     return { width: Math.round(r.width), height: Math.round(r.height) };
   };
 
   $('draw-export-svg').onclick = async () => {
     // Nét tự do xuất thành đường Bézier bậc ba (cắt tại các góc M3) thay cho chuỗi đoạn thẳng dày.
     let coords = 0;
-    const strokePaths = strokes
+    const inkStrokes = strokes.filter(s => !s.formula); // nét viết công thức không phải một phần của bản vẽ
+    const strokePaths = inkStrokes
       .filter(s => s.m3.output.length >= 2)
       .map(s => {
         const { d, segments } = bezierPath(s.m3.output, strokeCorners(s.m3, 0));
@@ -990,7 +999,7 @@ export function initDrawMode() {
         return { type: 'path', d, ...(s.color ? { color: s.color } : {}) };
       });
     // Nét một điểm (chấm) vẽ trên canvas thì cũng xuất ra, thành vòng tròn nhỏ.
-    const dots = strokes.filter(s => s.m3.output.length === 1).map(s => ({ type: 'circle', cx: s.m3.output[0].x, cy: s.m3.output[0].y, r: 1.5, ...(s.color ? { color: s.color } : {}) }));
+    const dots = inkStrokes.filter(s => s.m3.output.length === 1).map(s => ({ type: 'circle', cx: s.m3.output[0].x, cy: s.m3.output[0].y, r: 1.5, ...(s.color ? { color: s.color } : {}) }));
     const allShapes = [...shapes.map(s => (s.color ? { ...s.shape, color: s.color } : s.shape)), ...strokePaths, ...dots];
     if (!allShapes.length) return;
     try {
